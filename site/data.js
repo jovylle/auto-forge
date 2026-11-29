@@ -7249,12 +7249,45 @@ export const projects = [
       "palette"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-11-28T01:00:34.033Z",
-    "updatedAt": "2026-11-28T01:13:34.127Z",
+    "updatedAt": "2026-11-28T01:14:11.311Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/beam-free"
+  },
+  {
+    "slug": "spectral-hue-weaver",
+    "title": "Spectral Hue Weaver",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "memphis",
+    "theme": "color",
+    "constraints": [
+      "must react to scroll"
+    ],
+    "description": "Paint with shifting color fields that evolve from cursor movement and time.",
+    "features": [
+      "Live hue-shifting canvas",
+      "Cursor-driven color trails",
+      "Export PNG palette",
+      "Ambient gradient backdrop"
+    ],
+    "tags": [
+      "color",
+      "generative",
+      "canvas",
+      "palette",
+      "gradient"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-11-29T01:00:31.533Z",
+    "updatedAt": "2026-11-29T01:02:16.245Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/beam-free"
   }
 ];
-export const stats = { total: 229, done: 220, counts: {"done":220,"needs-human":9} };
+export const stats = { total: 230, done: 221, counts: {"done":221,"needs-human":9} };

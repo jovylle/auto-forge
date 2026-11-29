@@ -1,0 +1,31 @@
+{
+  "slug": "spectral-hue-weaver",
+  "title": "Spectral Hue Weaver",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "memphis",
+  "theme": "color",
+  "constraints": [
+    "must react to scroll"
+  ],
+  "model": "opencode-go/beam-free",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Spectral Hue Weaver — memphis generative color field with cursor trails, scroll-reactive hue, ambient gradient, PNG export.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Live hue-shifting canvas",
+      "Cursor-driven color trails",
+      "Export PNG palette",
+      "Ambient gradient backdrop"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 103161,
+  "at": "2026-11-29T01:02:16.250Z"
+}

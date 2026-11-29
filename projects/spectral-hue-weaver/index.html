@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spectral Hue Weaver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="confetti" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="hero">
+    <div class="badge">EST. 2026 · GENERATIVE</div>
+    <h1>SPECTRAL<br>HUE<br>WEAVER</h1>
+    <p class="sub">Paint with shifting color fields that evolve from cursor movement and time.</p>
+    <div class="hero__row">
+      <button id="exportBtn" class="btn btn--pink">Export PNG</button>
+      <button id="clearBtn" class="btn btn--yellow">Clear</button>
+      <span class="hint">move · scroll · watch the hue breathe</span>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel__card">
+      <h2>Live Canvas</h2>
+      <p>The field shifts hue with time and scroll. Drag your cursor to weave trails.</p>
+      <canvas id="main" width="800" height="500"></canvas>
+    </div>
+    <div class="panel__card">
+      <h2>Palette</h2>
+      <p>Sampled from the current field.</p>
+      <div id="swatches" class="swatches"></div>
+      <button id="exportPalBtn" class="btn btn--cyan">Export PNG Palette</button>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="info__block"><b>Scroll</b><span>drives hue rotation & field scale</span></div>
+    <div class="info__block"><b>Cursor</b><span>weaves color trails</span></div>
+    <div class="info__block"><b>Time</b><span>breathes the gradient</span></div>
+  </section>
+  <section class="scrollspace" aria-hidden="true">
+    <div class="scrollspace__label">scroll to shift the spectrum</div>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
