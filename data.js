@@ -7282,12 +7282,45 @@ export const projects = [
       "gradient"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-11-29T01:00:31.533Z",
-    "updatedAt": "2026-11-29T01:02:16.245Z",
+    "updatedAt": "2026-11-29T01:02:34.778Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/beam-free"
+  },
+  {
+    "slug": "chroma-bloom-garden",
+    "title": "Chroma Bloom Garden",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "vaporwave",
+    "theme": "color",
+    "constraints": [
+      "must be playable in 30 seconds",
+      "sound on interaction (WebAudio, no assets)"
+    ],
+    "description": "Cultivate living color blooms that evolve and fade across an infinite canvas.",
+    "features": [
+      "interactive color blooms",
+      "evolving palettes",
+      "save and share gardens",
+      "ambient drift mode"
+    ],
+    "tags": [
+      "color",
+      "generative",
+      "canvas",
+      "palette"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-11-30T01:01:13.875Z",
+    "updatedAt": "2026-11-30T01:06:52.076Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/beam-free"
   }
 ];
-export const stats = { total: 230, done: 221, counts: {"done":221,"needs-human":9} };
+export const stats = { total: 231, done: 222, counts: {"done":222,"needs-human":9} };
