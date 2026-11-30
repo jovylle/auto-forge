@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Chroma Bloom Garden</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Chroma Bloom Garden canvas"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="brand">
+      <h1>CHROMA BLOOM</h1>
+      <p>Garden / vaporwave generative canvas</p>
+    </div>
+    <nav class="controls" aria-label="Garden controls">
+      <button id="driftBtn" type="button" aria-pressed="false">Drift</button>
+      <button id="paletteBtn" type="button">Palette</button>
+      <button id="saveBtn" type="button">Save</button>
+      <button id="loadBtn" type="button">Load</button>
+      <button id="shareBtn" type="button">Share</button>
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound</button>
+    </nav>
+  </header>
+
+  <section class="palette" aria-live="polite">
+    <span id="paletteName">Vapor Dawn</span>
+    <div id="swatches" aria-hidden="true"></div>
+  </section>
+
+  <footer class="status">
+    <span id="count">0 blooms</span>
+    <span id="hint">click to plant · drag to pan · wheel to zoom</span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

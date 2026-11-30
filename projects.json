@@ -7289,6 +7289,39 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/beam-free"
+    },
+    {
+      "slug": "chroma-bloom-garden",
+      "title": "Chroma Bloom Garden",
+      "category": "generative",
+      "stack": "html",
+      "stackReason": "keyword html (generative)",
+      "aesthetic": "vaporwave",
+      "theme": "color",
+      "constraints": [
+        "must be playable in 30 seconds",
+        "sound on interaction (WebAudio, no assets)"
+      ],
+      "description": "Cultivate living color blooms that evolve and fade across an infinite canvas.",
+      "features": [
+        "interactive color blooms",
+        "evolving palettes",
+        "save and share gardens",
+        "ambient drift mode"
+      ],
+      "tags": [
+        "color",
+        "generative",
+        "canvas",
+        "palette"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-11-30T01:01:13.875Z",
+      "updatedAt": "2026-11-30T01:07:10.146Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/beam-free"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"
