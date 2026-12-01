@@ -7315,12 +7315,46 @@ export const projects = [
       "palette"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-11-30T01:01:13.875Z",
-    "updatedAt": "2026-11-30T01:06:52.076Z",
+    "updatedAt": "2026-11-30T01:07:10.146Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/beam-free"
+  },
+  {
+    "slug": "prism-palette-snapper",
+    "title": "Prism Palette Snapper",
+    "category": "viz",
+    "stack": "vite",
+    "stackReason": "keyword vite (app)",
+    "aesthetic": "japanese-cyberpunk",
+    "theme": "color",
+    "constraints": [
+      "must have an easter egg",
+      "no images — CSS/canvas only"
+    ],
+    "description": "Capture any image and remix its colors into living gradients and palette swatches.",
+    "features": [
+      "sample colors from any image",
+      "generate gradient ramps",
+      "export palette swatches",
+      "live color perception preview"
+    ],
+    "tags": [
+      "color",
+      "palette",
+      "gradient",
+      "image",
+      "viz"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-01T01:01:11.571Z",
+    "updatedAt": "2026-12-01T01:12:37.292Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/beam-free"
   }
 ];
-export const stats = { total: 231, done: 222, counts: {"done":222,"needs-human":9} };
+export const stats = { total: 232, done: 223, counts: {"done":223,"needs-human":9} };

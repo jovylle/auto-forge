@@ -1,8 +1,8 @@
 {
-  "slug": "chroma-bloom-garden",
-  "title": "Chroma Bloom Garden",
-  "stack": "html",
-  "aesthetic": "vaporwave",
+  "slug": "prism-palette-snapper",
+  "title": "Prism Palette Snapper",
+  "stack": "vite",
+  "aesthetic": "japanese-cyberpunk",
   "model": "opencode-go/beam-free",
   "modelVia": "chain",
   "verifyLine": null,
@@ -10,6 +10,6 @@
   "verify": {
     "ok": true
   },
-  "elapsedMs": 336078,
-  "at": "2026-11-30T01:06:52.082Z"
+  "elapsedMs": 673610,
+  "at": "2026-12-01T01:12:37.294Z"
 }
