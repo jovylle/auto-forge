@@ -1,0 +1,32 @@
+{
+  "slug": "prism-palette-snapper",
+  "title": "Prism Palette Snapper",
+  "stack": "vite",
+  "stackReason": "keyword vite (app)",
+  "aesthetic": "japanese-cyberpunk",
+  "theme": "color",
+  "constraints": [
+    "must have an easter egg",
+    "no images — CSS/canvas only"
+  ],
+  "model": "opencode-go/beam-free",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Prism Palette Snapper built with Vite+React+TS+Tailwind. Features: image color sampling, gradient ramps, swatch export (CSS/JSON/PNG), live color perception preview. Easter egg via Konami/typed sakura/logo clicks. CSS/canvas only.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "sample colors from any image",
+      "generate gradient ramps",
+      "export palette swatches",
+      "live color perception preview"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 673610,
+  "at": "2026-12-01T01:12:37.294Z"
+}

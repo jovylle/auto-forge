@@ -7322,6 +7322,40 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/beam-free"
+    },
+    {
+      "slug": "prism-palette-snapper",
+      "title": "Prism Palette Snapper",
+      "category": "viz",
+      "stack": "vite",
+      "stackReason": "keyword vite (app)",
+      "aesthetic": "japanese-cyberpunk",
+      "theme": "color",
+      "constraints": [
+        "must have an easter egg",
+        "no images — CSS/canvas only"
+      ],
+      "description": "Capture any image and remix its colors into living gradients and palette swatches.",
+      "features": [
+        "sample colors from any image",
+        "generate gradient ramps",
+        "export palette swatches",
+        "live color perception preview"
+      ],
+      "tags": [
+        "color",
+        "palette",
+        "gradient",
+        "image",
+        "viz"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-01T01:01:11.571Z",
+      "updatedAt": "2026-12-01T01:12:56.881Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/beam-free"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"
