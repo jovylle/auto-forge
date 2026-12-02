@@ -7356,6 +7356,36 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/beam-free"
+    },
+    {
+      "slug": "nixie-pond-pavilion",
+      "title": "Nixie Pond Pavilion",
+      "category": "generative",
+      "stack": "html",
+      "stackReason": "seed stack (dedup guard)",
+      "aesthetic": "grunge",
+      "theme": "color",
+      "constraints": [
+        "must work with keyboard only"
+      ],
+      "description": "Nixie Pond Pavilion",
+      "features": [
+        "core interaction",
+        "polished UI",
+        "share/export"
+      ],
+      "tags": [
+        "pavilion",
+        "pond",
+        "canvas"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-02T01:01:02.142Z",
+      "updatedAt": "2026-12-02T01:22:12.687Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"

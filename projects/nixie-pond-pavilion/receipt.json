@@ -1,0 +1,30 @@
+{
+  "slug": "nixie-pond-pavilion",
+  "title": "Nixie Pond Pavilion",
+  "stack": "html",
+  "stackReason": "seed stack (dedup guard)",
+  "aesthetic": "grunge",
+  "theme": "color",
+  "constraints": [
+    "must work with keyboard only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Nixie Pond Pavilion — a generative grunge pond where a keyboard-carried lantern wakes nixies, ripples spread from stones, and the current scene exports as a stamped PNG plate or a seed share link.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 1227369,
+  "at": "2026-12-02T01:21:34.195Z"
+}

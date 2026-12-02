@@ -7349,12 +7349,42 @@ export const projects = [
       "viz"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-01T01:01:11.571Z",
-    "updatedAt": "2026-12-01T01:12:37.292Z",
+    "updatedAt": "2026-12-01T01:12:56.881Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/beam-free"
+  },
+  {
+    "slug": "nixie-pond-pavilion",
+    "title": "Nixie Pond Pavilion",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "seed stack (dedup guard)",
+    "aesthetic": "grunge",
+    "theme": "color",
+    "constraints": [
+      "must work with keyboard only"
+    ],
+    "description": "Nixie Pond Pavilion",
+    "features": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ],
+    "tags": [
+      "pavilion",
+      "pond",
+      "canvas"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-02T01:01:02.142Z",
+    "updatedAt": "2026-12-02T01:21:34.193Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 232, done: 223, counts: {"done":223,"needs-human":9} };
+export const stats = { total: 233, done: 224, counts: {"done":224,"needs-human":9} };
