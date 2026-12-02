@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "runs": [
+    {
+      "slug": "nixie-pond-pavilion",
+      "title": "Nixie Pond Pavilion",
+      "stack": "html",
+      "aesthetic": "grunge",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "modelVia": "chain",
+      "verifyLine": null,
+      "buildPassed": true,
+      "verify": {
+        "ok": true
+      },
+      "elapsedMs": 1227369,
+      "at": "2026-12-02T01:21:34.196Z"
+    }
+  ],
+  "updatedAt": "2026-12-02T01:21:34.196Z"
+}

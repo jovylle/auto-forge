@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nixie Pond Pavilion</title>
+  <meta name="description" content="A generative grunge pond. Carry a lantern over black water, wake the nixies, drop stones, export a plate." />
+  <meta name="theme-color" content="#040805" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23061009'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23cbff62'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f4ffe0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="pond" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="masthead-wrap">
+    <header class="masthead">
+      <p class="kicker"><span>Specimen 07 · pond study</span><span id="seedMini">seed ——</span></p>
+      <h1>Nixie Pond <em>Pavilion</em></h1>
+      <p class="dek">A lantern drifts over black water. Whatever lives under it comes up to look.</p>
+    </header>
+  </div>
+
+  <aside class="readout" aria-label="Pond readout">
+    <div class="row"><span>Seed</span><b id="seedOut">——</b></div>
+    <div class="row"><span>Depth</span><b id="depthOut">0.0 m</b></div>
+    <div class="row"><span>Nixies</span><b id="nixieOut">00</b></div>
+    <div class="row"><span>Ripples</span><b id="rippleOut">00</b></div>
+  </aside>
+
+  <p class="spine" aria-hidden="true">field notes from the drowned pavilion</p>
+
+  <p class="hint" id="hint"><span class="hint-wide">Carry the lantern with <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> · <kbd>space</kbd> drops a stone</span><span class="hint-tight">Arrows carry the lantern · Space drops a stone</span></p>
+
+  <footer class="console">
+    <ul class="keys" aria-label="Keyboard controls">
+      <li><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> drift</li>
+      <li><kbd>shift</kbd> hurry</li>
+      <li><kbd>space</kbd> drop stone</li>
+      <li><kbd>e</kbd> export plate</li>
+      <li><kbd>c</kbd> copy link</li>
+      <li><kbd>r</kbd> new pond</li>
+    </ul>
+    <div class="actions">
+      <button type="button" data-act="ripple">Drop stone <kbd>space</kbd></button>
+      <button type="button" data-act="export" class="primary">Export plate <kbd>e</kbd></button>
+      <button type="button" data-act="share">Copy link <kbd>c</kbd></button>
+      <button type="button" data-act="reseed">New pond <kbd>r</kbd></button>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

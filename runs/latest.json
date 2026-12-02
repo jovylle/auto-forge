@@ -1,15 +1,15 @@
 {
-  "slug": "prism-palette-snapper",
-  "title": "Prism Palette Snapper",
-  "stack": "vite",
-  "aesthetic": "japanese-cyberpunk",
-  "model": "opencode-go/beam-free",
+  "slug": "nixie-pond-pavilion",
+  "title": "Nixie Pond Pavilion",
+  "stack": "html",
+  "aesthetic": "grunge",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "verifyLine": null,
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 673610,
-  "at": "2026-12-01T01:12:37.294Z"
+  "elapsedMs": 1227369,
+  "at": "2026-12-02T01:21:34.196Z"
 }
