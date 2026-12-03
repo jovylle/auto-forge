@@ -1,0 +1,31 @@
+{
+  "slug": "vetch-starling-studio",
+  "title": "Vetch Starling Studio",
+  "stack": "html",
+  "stackReason": "seed stack (dedup guard)",
+  "aesthetic": "swiss",
+  "theme": "typography",
+  "constraints": [
+    "no images — CSS/canvas only",
+    "single HTML file if html stack, single component if vite"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Vetch Starling Studio — a Swiss generative type study where a typed phrase becomes a live murmuration. Boids-driven letters drift, scatter on drag/click, tune by density, tempo and palette, and export as a 1080×1350 poster or a URL-encoded share link.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 1596285,
+  "at": "2026-12-03T01:27:39.017Z"
+}

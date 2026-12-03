@@ -1,7 +1,7 @@
 {
   "opencode/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-02T01:00:58.950Z",
+    "lastFail": "2026-12-03T01:00:55.766Z",
     "lastError": "Model unavailable"
   },
   "opencode-go/deepseek-v4.1-flash#high": {
@@ -11,7 +11,7 @@
   },
   "opencode-go/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-02T01:00:58.948Z",
+    "lastFail": "2026-12-03T01:00:55.764Z",
     "lastError": "Model unavailable"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "slug": "nixie-pond-pavilion",
-  "title": "Nixie Pond Pavilion",
+  "slug": "vetch-starling-studio",
+  "title": "Vetch Starling Studio",
   "stack": "html",
-  "aesthetic": "grunge",
+  "aesthetic": "swiss",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "verifyLine": null,
@@ -10,6 +10,6 @@
   "verify": {
     "ok": true
   },
-  "elapsedMs": 1227369,
-  "at": "2026-12-02T01:21:34.196Z"
+  "elapsedMs": 1596285,
+  "at": "2026-12-03T01:27:39.018Z"
 }
