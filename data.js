@@ -7379,12 +7379,43 @@ export const projects = [
       "canvas"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-02T01:01:02.142Z",
-    "updatedAt": "2026-12-02T01:21:34.193Z",
+    "updatedAt": "2026-12-02T01:22:12.687Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "vetch-starling-studio",
+    "title": "Vetch Starling Studio",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "seed stack (dedup guard)",
+    "aesthetic": "swiss",
+    "theme": "typography",
+    "constraints": [
+      "no images — CSS/canvas only",
+      "single HTML file if html stack, single component if vite"
+    ],
+    "description": "Vetch Starling Studio",
+    "features": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ],
+    "tags": [
+      "studio",
+      "starling",
+      "audio"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-03T01:00:59.453Z",
+    "updatedAt": "2026-12-03T01:27:39.013Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 233, done: 224, counts: {"done":224,"needs-human":9} };
+export const stats = { total: 234, done: 225, counts: {"done":225,"needs-human":9} };

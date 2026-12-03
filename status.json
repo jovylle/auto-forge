@@ -1,7 +1,7 @@
 {
-  "total": 233,
+  "total": 234,
   "counts": {
-    "done": 224,
+    "done": 225,
     "needs-human": 9
   },
   "projects": [
@@ -5142,7 +5142,29 @@
         "pond",
         "canvas"
       ],
-      "updatedAt": "2026-12-02T01:21:34.193Z",
+      "updatedAt": "2026-12-02T01:22:12.687Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "vetch-starling-studio",
+      "title": "Vetch Starling Studio",
+      "status": "done",
+      "stack": "html",
+      "stackReason": "seed stack (dedup guard)",
+      "category": "generative",
+      "aesthetic": "swiss",
+      "theme": "typography",
+      "constraints": [
+        "no images — CSS/canvas only",
+        "single HTML file if html stack, single component if vite"
+      ],
+      "tags": [
+        "studio",
+        "starling",
+        "audio"
+      ],
+      "updatedAt": "2026-12-03T01:27:39.013Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
@@ -5151,13 +5173,13 @@
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-01T01:12:56.883Z",
-    "lastSlug": "prism-palette-snapper"
+    "lastRun": "2026-12-02T01:22:12.688Z",
+    "lastSlug": "nixie-pond-pavilion"
   },
   "health": {
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-02T01:00:58.950Z",
+      "lastFail": "2026-12-03T01:00:55.766Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -5167,7 +5189,7 @@
     },
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-02T01:00:58.948Z",
+      "lastFail": "2026-12-03T01:00:55.764Z",
       "lastError": "Model unavailable"
     }
   },
@@ -5188,5 +5210,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-02T01:21:34.781Z"
+  "updatedAt": "2026-12-03T01:27:39.907Z"
 }

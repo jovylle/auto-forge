@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "runs": [
+    {
+      "slug": "vetch-starling-studio",
+      "title": "Vetch Starling Studio",
+      "stack": "html",
+      "aesthetic": "swiss",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "modelVia": "chain",
+      "verifyLine": null,
+      "buildPassed": true,
+      "verify": {
+        "ok": true
+      },
+      "elapsedMs": 1596285,
+      "at": "2026-12-03T01:27:39.018Z"
+    }
+  ],
+  "updatedAt": "2026-12-03T01:27:39.018Z"
+}
