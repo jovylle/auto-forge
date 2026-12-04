@@ -7410,12 +7410,42 @@ export const projects = [
       "audio"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-03T01:00:59.453Z",
-    "updatedAt": "2026-12-03T01:27:39.013Z",
+    "updatedAt": "2026-12-03T01:27:57.710Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "quarry-wren-gala",
+    "title": "Quarry Wren Gala",
+    "category": "social",
+    "stack": "html",
+    "stackReason": "seed stack (dedup guard)",
+    "aesthetic": "biomorphic",
+    "theme": "typography",
+    "constraints": [
+      "single HTML file if html stack, single component if vite"
+    ],
+    "description": "Quarry Wren Gala",
+    "features": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ],
+    "tags": [
+      "gala",
+      "wren",
+      "social"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-04T01:01:02.007Z",
+    "updatedAt": "2026-12-04T01:14:00.833Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 234, done: 225, counts: {"done":225,"needs-human":9} };
+export const stats = { total: 235, done: 226, counts: {"done":226,"needs-human":9} };

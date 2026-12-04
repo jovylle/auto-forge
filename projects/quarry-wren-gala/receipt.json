@@ -1,0 +1,30 @@
+{
+  "slug": "quarry-wren-gala",
+  "title": "Quarry Wren Gala",
+  "stack": "html",
+  "stackReason": "seed stack (dedup guard)",
+  "aesthetic": "biomorphic",
+  "theme": "typography",
+  "constraints": [
+    "single HTML file if html stack, single component if vite"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Quarry Wren Gala — a biomorphic social seating experiment in one self-contained index.html. Twelve wrens (each with a fondness and a feud) are dragged or tapped into three morphing stone tables; a live harmony meter, hover relationship highlights, and a poetic whisper line respond. Shuffle-the-flock searches 160 random seatings for a strong arrangement, arrangements persist in localStorage, Copy invite encodes the seating in a #gala= URL, and Save portrait exports a 1080x1350 PNG drawn on canvas. Verified headless at 1280px and emulated 375px: drag, tap-to-seat, unseat, shuffle, copy/restore, PNG export, zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 773252,
+  "at": "2026-12-04T01:14:00.836Z"
+}

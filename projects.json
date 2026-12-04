@@ -7417,6 +7417,36 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "quarry-wren-gala",
+      "title": "Quarry Wren Gala",
+      "category": "social",
+      "stack": "html",
+      "stackReason": "seed stack (dedup guard)",
+      "aesthetic": "biomorphic",
+      "theme": "typography",
+      "constraints": [
+        "single HTML file if html stack, single component if vite"
+      ],
+      "description": "Quarry Wren Gala",
+      "features": [
+        "core interaction",
+        "polished UI",
+        "share/export"
+      ],
+      "tags": [
+        "gala",
+        "wren",
+        "social"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-04T01:01:02.007Z",
+      "updatedAt": "2026-12-04T01:14:36.721Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"
