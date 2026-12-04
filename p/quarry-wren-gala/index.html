@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Quarry Wren Gala — seat twelve wrens at three stone tables and hear how the evening hums." />
+<meta property="og:title" content="Quarry Wren Gala" />
+<meta property="og:description" content="Twelve wrens, three stone tables, one long evening. Seat them where the gala hums." />
+<title>Quarry Wren Gala</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300;400;500;600&display=swap');
+
+:root{
+  --bone:#efe9dc;
+  --card:#f8f3e8;
+  --card-hi:#fdf9f0;
+  --ink:#20302a;
+  --ink-2:#4e6055;
+  --ink-3:#7f8c81;
+  --moss:#41603f;
+  --clay:#b35f43;
+  --plum:#684a60;
+  --ochre:#b8832f;
+  --line:rgba(32,48,42,.14);
+  --shadow:0 22px 44px -26px rgba(32,48,42,.5);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:'Karla',ui-sans-serif,system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  background:
+    radial-gradient(1100px 720px at 6% -12%, #dfe6cf 0%, rgba(223,230,207,0) 62%),
+    radial-gradient(900px 620px at 102% -6%, #f0dccd 0%, rgba(240,220,205,0) 58%),
+    radial-gradient(1000px 820px at 62% 112%, #e5dce6 0%, rgba(229,220,230,0) 62%),
+    var(--bone);
+  overflow-x:hidden;
+}
+
+/* ---------- atmosphere ---------- */
+.spore{position:fixed;z-index:0;pointer-events:none;filter:blur(64px);opacity:.55;border-radius:48% 52% 46% 54%/50% 46% 54% 50%}
+.spore-a{width:420px;height:380px;top:-120px;left:-110px;background:radial-gradient(circle at 40% 40%, rgba(147,170,114,.75), rgba(147,170,114,0) 70%);animation:drift 26s ease-in-out infinite alternate}
+.spore-b{width:460px;height:400px;right:-150px;top:38vh;background:radial-gradient(circle at 55% 45%, rgba(179,95,67,.45), rgba(179,95,67,0) 70%);animation:drift 31s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(46px,34px,0) rotate(18deg)}}
+
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.wrap{width:min(1180px, 100% - 40px);margin-inline:auto;position:relative;z-index:1}
+
+/* ---------- masthead ---------- */
+.masthead .wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 240px;
+  gap:36px;
+  align-items:center;
+  padding:56px 0 30px;
+}
+.eyebrow{
+  margin:0 0 14px;
+  display:flex;align-items:center;gap:9px;
+  font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--ink-2);font-weight:600;
+}
+.eyebrow .pip{
+  width:11px;height:11px;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;
+  background:var(--moss);display:inline-block;
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);border-radius:48% 52% 55% 45%/52% 46% 54% 48%}50%{transform:scale(1.18);border-radius:55% 45% 48% 52%/46% 56% 44% 54%}}
+
+h1{
+  margin:0;
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:500;
+  font-size:clamp(46px, 7.4vw, 94px);
+  line-height:.92;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+h1 em{
+  font-style:italic;font-weight:400;color:var(--moss);
+  letter-spacing:-.02em;
+}
+.lede{
+  margin:22px 0 0;
+  max-width:47ch;
+  color:var(--ink-2);
+  font-size:16.5px;
+  line-height:1.55;
+}
+
+/* the hum stone */
+.hum-wrap{
+  justify-self:end;width:238px;
+  display:flex;flex-direction:column;align-items:center;gap:13px;
+}
+.hum{
+  width:100%;min-height:176px;
+  padding:26px 24px 24px;
+  display:flex;flex-direction:column;justify-content:center;
+  text-align:center;
+  background:linear-gradient(158deg, var(--card-hi), #ece5d4);
+  border:1px solid rgba(32,48,42,.1);
+  border-radius:42% 58% 48% 52%/52% 44% 56% 48%;
+  box-shadow:var(--shadow);
+  animation:morph-a 20s ease-in-out infinite alternate;
+}
+.hum-cap{display:block;font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.hum strong{
+  display:block;margin:6px 0 2px;
+  font-family:'Fraunces',Georgia,serif;font-weight:500;
+  font-size:50px;line-height:1;letter-spacing:-.03em;
+}
+.hum strong .pc{font-size:21px;color:var(--ink-3);margin-left:2px}
+#humWord{display:block;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15px;color:var(--moss);min-height:20px}
+.hum-track{width:84%;height:6px;border-radius:99px;background:rgba(32,48,42,.12);overflow:hidden}
+#humFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--moss),#8aa06a,#c08a45);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- tables ---------- */
+main{padding-bottom:8px}
+.tables{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:start;
+  margin-top:12px;
+}
+.table{
+  outline:none;
+  border-radius:40px;
+}
+.table:nth-child(2){margin-top:34px}
+.table:nth-child(3){margin-top:14px}
+.table-skin{
+  position:relative;
+  padding:44px 30px 30px;
+  background:
+    radial-gradient(120% 90% at 30% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    linear-gradient(165deg, var(--tint), var(--shade));
+  border:1px solid rgba(32,48,42,.09);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.6);
+  border-radius:44% 56% 52% 48%/46% 42% 58% 54%;
+  animation:morph-a 18s ease-in-out infinite alternate;
+  transition:transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
+}
+.table:nth-child(1) .table-skin{animation-duration:17s}
+.table:nth-child(2) .table-skin{animation-duration:22s;animation-delay:-5s}
+.table:nth-child(3) .table-skin{animation-duration:19s;animation-delay:-10s}
+
+.table:focus-visible .table-skin{box-shadow:0 0 0 2px var(--moss), var(--shadow)}
+.table.is-armed .table-skin{box-shadow:0 0 0 2px rgba(65,96,63,.22), var(--shadow)}
+.table.is-over .table-skin{
+  transform:translateY(-6px) scale(1.012);
+  box-shadow:0 36px 58px -28px rgba(32,48,42,.55), inset 0 0 0 2px rgba(65,96,63,.35);
+}
+
+.table-head{text-align:center}
+.table-head h3{
+  margin:0;
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:500;font-size:24px;letter-spacing:-.015em;
+}
+.table-head p{
+  margin:7px 0 0;
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);font-weight:600;
+}
+.seats{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  margin-top:20px;
+}
+.seat{
+  min-height:84px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:26px 20px 28px 18px;
+}
+.seat.is-empty{border:1.5px dashed rgba(32,48,42,.2)}
+.seat.is-empty:nth-child(2n){border-radius:20px 28px 18px 26px}
+.table-waits{
+  margin:14px 0 0;text-align:center;
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-size:13px;color:var(--ink-3);
+}
+
+/* ---------- wrens ---------- */
+.wren{
+  font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;
+  cursor:grab;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+}
+.wren:active{cursor:grabbing}
+.wren.is-dragging{opacity:.3}
+.wren.is-selected{box-shadow:0 0 0 2px var(--moss), 0 14px 24px -16px rgba(32,48,42,.7)}
+
+.pebble{
+  width:34px;height:34px;flex:none;
+  display:grid;place-items:center;
+  border-radius:46% 54% 55% 45%/50% 48% 52% 50%;
+  background:radial-gradient(120% 120% at 30% 22%, rgba(255,255,255,.34), rgba(255,255,255,0) 55%), var(--c);
+  color:#fbf5e8;
+  font-family:'Fraunces',Georgia,serif;font-size:13px;letter-spacing:.02em;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.2), inset 0 2px 3px rgba(255,255,255,.18);
+  transition:outline-color .15s ease, transform .15s ease;
+}
+.wren:hover .pebble{transform:rotate(-4deg) scale(1.04)}
+.wren.is-loved .pebble{outline:2.5px solid var(--moss);outline-offset:2px}
+.wren.is-spurned .pebble{outline:2.5px dashed var(--clay);outline-offset:2px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#fbf7ee;
+  border:1px solid rgba(32,48,42,.13);
+  border-radius:18px 22px 20px 24px;
+  padding:6px 15px 6px 6px;
+  box-shadow:0 8px 18px -16px rgba(32,48,42,.6);
+}
+.chip:hover{
+  transform:translateY(-2px) rotate(-.5deg);
+  background:var(--card-hi);
+  box-shadow:0 16px 26px -18px rgba(32,48,42,.6);
+}
+.chip-meta{display:flex;flex-direction:column;line-height:1.12;text-align:left}
+.chip-meta b{font-size:13px;font-weight:600;letter-spacing:.005em}
+.chip-meta small{font-size:10.5px;color:var(--ink-3);margin-top:2px;letter-spacing:.01em}
+
+.seated{display:flex;flex-direction:column;align-items:center;gap:7px;padding:5px 4px;border-radius:20px}
+.seated .pebble{width:40px;height:40px;font-size:15px}
+.seat-name{
+  font-size:10.5px;line-height:1.12;text-align:center;color:var(--ink-2);
+  max-width:98px;letter-spacing:.005em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* ---------- tray ---------- */
+.tray{
+  margin-top:30px;
+  padding:20px 22px 22px;
+  background:linear-gradient(180deg, rgba(253,249,240,.92), rgba(244,238,225,.92));
+  border:1px solid var(--line);
+  border-radius:34px;
+  box-shadow:var(--shadow);
+}
+.tray-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tray-head h2{
+  margin:0;font-family:'Fraunces',Georgia,serif;font-weight:500;
+  font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;
+}
+.tray-head h2::before{
+  content:'';width:12px;height:12px;border-radius:52% 48% 44% 56%/48% 54% 46% 52%;
+  background:var(--clay);display:inline-block;
+  animation:breathe 6s ease-in-out infinite;
+}
+#trayCount{
+  font-size:11px;font-weight:600;letter-spacing:.08em;
+  background:rgba(32,48,42,.08);color:var(--ink-2);
+  padding:3px 10px;border-radius:99px;
+}
+.roster{display:flex;flex-wrap:wrap;gap:9px;margin:-6px;padding:6px;border-radius:22px;transition:background .2s ease}
+.roster.is-over{background:rgba(179,95,67,.07);outline:2px dashed rgba(179,95,67,.32);outline-offset:-2px}
+.roster-empty{
+  margin:4px 0 2px;font-family:'Fraunces',Georgia,serif;font-style:italic;
+  color:var(--ink-2);font-size:16px;
+}
+
+/* ---------- console ---------- */
+.console{
+  margin-top:26px;padding:22px 0 46px;
+  border-top:1px solid rgba(32,48,42,.1);
+}
+.console-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 26px}
+.whisper{
+  margin:0;max-width:46ch;
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-size:18px;line-height:1.4;color:var(--ink-2);
+}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{
+  font:inherit;font-size:13.5px;font-weight:500;letter-spacing:.005em;
+  padding:11px 18px;
+  color:var(--ink);
+  background:var(--card-hi);
+  border:1px solid rgba(32,48,42,.16);
+  border-radius:15px 20px 17px 22px;
+  cursor:pointer;
+  box-shadow:0 8px 18px -14px rgba(32,48,42,.7);
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 22px -14px rgba(32,48,42,.7)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-primary{background:var(--moss);color:#f6f1e3;border-color:transparent}
+.btn-primary:hover{background:#355034}
+.btn-quiet{background:transparent;border-color:transparent;color:var(--ink-3);box-shadow:none}
+.btn-quiet:hover{color:var(--clay);background:rgba(179,95,67,.07);transform:none}
+.hint{
+  flex-basis:100%;margin:0;
+  font-size:11.5px;letter-spacing:.02em;color:var(--ink-3);
+}
+
+/* ---------- toast, pollen ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:60;
+  transform:translate(-50%,18px);
+  max-width:calc(100% - 32px);
+  text-align:center;
+  padding:11px 20px;
+  background:rgba(32,48,42,.96);
+  color:#f4efe2;
+  font-size:13px;letter-spacing:.01em;
+  border-radius:16px 20px 14px 22px;
+  opacity:0;pointer-events:none;
+  transition:opacity .28s ease, transform .28s ease;
+  box-shadow:0 18px 32px -18px rgba(0,0,0,.6);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+.pollen{position:fixed;inset:0;z-index:70;pointer-events:none}
+.pollen i{
+  position:absolute;width:10px;height:10px;
+  margin:-5px 0 0 -5px;
+  border-radius:52% 48% 44% 56%;
+  background:var(--c);
+  animation:pollenFly 1.45s cubic-bezier(.15,.65,.35,1) forwards;
+}
+@keyframes pollenFly{
+  from{transform:translate(0,0) scale(1);opacity:.95}
+  to{transform:translate(var(--dx),var(--dy)) scale(.25) rotate(160deg);opacity:0}
+}
+
+/* ---------- drag ---------- */
+.drag-ghost{
+  position:fixed;z-index:100;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-3deg) scale(1.04);
+  box-shadow:0 22px 44px -18px rgba(32,48,42,.55) !important;
+  opacity:.96;
+}
+body.is-dragging{cursor:grabbing;user-select:none}
+
+/* ---------- animations ---------- */
+@keyframes morph-a{
+  0%{border-radius:44% 56% 52% 48%/46% 42% 58% 54%}
+  50%{border-radius:56% 44% 46% 54%/54% 56% 44% 46%}
+  100%{border-radius:48% 52% 58% 42%/42% 50% 50% 58%}
+}
+@keyframes dealIn{
+  from{opacity:0;transform:translateY(16px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.tables.deal .table{animation:dealIn .5s cubic-bezier(.2,.8,.2,1) both}
+.tables.deal .table:nth-child(2){animation-delay:.07s}
+.tables.deal .table:nth-child(3){animation-delay:.14s}
+
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .masthead .wrap{grid-template-columns:1fr;gap:26px;padding-top:40px}
+  .hum-wrap{justify-self:start;width:min(100%,340px)}
+  .tables{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .table:nth-child(n){margin-top:0}
+  .table-skin{padding:38px 26px 26px}
+}
+@media (max-width: 520px){
+  .wrap{width:calc(100% - 28px)}
+  .masthead .wrap{padding-top:34px}
+  h1{font-size:clamp(42px, 13vw, 60px)}
+  .lede{font-size:15.5px;margin-top:18px}
+  .tray{padding:17px 16px 18px;border-radius:26px}
+  .table-skin{padding:34px 18px 24px}
+  .seats{gap:7px;margin-top:16px}
+  .seat{min-height:80px}
+  .seat-name{font-size:10px;max-width:84px}
+  .chip{padding:5px 12px 5px 5px}
+  .chip-meta b{font-size:12.5px}
+  .chip-meta small{font-size:10px}
+  .console-inner{gap:14px}
+  .whisper{font-size:16px}
+  .actions{width:100%}
+  .btn{flex:1 1 auto;text-align:center;padding:11px 14px}
+  .btn-quiet{flex:0 0 auto}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="spore spore-a" aria-hidden="true"></div>
+<div class="spore spore-b" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="pip" aria-hidden="true"></span> The Quarry · MMXXVI</p>
+      <h1>Quarry Wren <em>Gala</em></h1>
+      <p class="lede">Twelve wrens. Three stone tables. One evening the valley will discuss for years. Seat them where the night hums — the quarry keeps score.</p>
+    </div>
+    <div class="hum-wrap" role="status" aria-live="polite" aria-label="Gala harmony">
+      <div class="hum">
+        <span class="hum-cap">the gala hums at</span>
+        <strong id="humPct">0<span class="pc">%</span></strong>
+        <span id="humWord">waiting</span>
+      </div>
+      <div class="hum-track" aria-hidden="true"><div id="humFill"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="tables" id="tables" aria-label="Stone tables"></section>
+
+  <section class="tray" aria-label="Unseated wrens">
+    <div class="tray-head">
+      <h2>The Unseated</h2>
+      <span id="trayCount" aria-hidden="true">12</span>
+    </div>
+    <div class="roster" id="roster" data-drop="roster"></div>
+  </section>
+</main>
+
+<footer class="console wrap">
+  <div class="console-inner">
+    <p class="whisper" id="whisper">The tables are bare. Drag a wren over, or let the flock shuffle.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="shuffle" type="button">Shuffle the flock</button>
+      <button class="btn" id="copy" type="button">Copy invite</button>
+      <button class="btn" id="save" type="button">Save portrait</button>
+      <button class="btn btn-quiet" id="clear" type="button">Clear</button>
+    </div>
+    <p class="hint">Drag a wren onto a table — or tap one, then tap a table. Hover a wren to see who it adores and who it cannot abide.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">This gala needs JavaScript to seat its wrens.</p></noscript>
+
+<script>
+(() => {
+  'use strict';
+
+  const CAP = 4;
+
+  const GUESTS = [
+    { id:'marrow', name:'Marrow Quill', note:'archivist of small stones', loves:'tamsin', spurns:'cinder', color:'#b35f43' },
+    { id:'tamsin', name:'Tamsin Bog',   note:'laughs before the joke',   loves:'marrow', spurns:'fable',  color:'#46664c' },
+    { id:'pell',   name:'Pell Ashgrove',note:'brings the good jam',      loves:'june',   spurns:'bell',   color:'#684a60' },
+    { id:'june',   name:'June Ash',     note:'weeps at architecture',    loves:'fable',  spurns:'nettle', color:'#9c5f5d' },
+    { id:'wren',   name:'Wren Osprey',  note:'hosts, allegedly',         loves:'hollis', spurns:'pip',    color:'#b8832f' },
+    { id:'hollis', name:'Hollis Rue',   note:'dances in doorways only',  loves:'wren',   spurns:'sorrel', color:'#526e79' },
+    { id:'cinder', name:'Cinder Vane',  note:'talks to the fire',        loves:'hollis', spurns:'nettle', color:'#9d5038' },
+    { id:'bell',   name:'Bell Maddox',  note:'collects lost gloves',     loves:'sorrel', spurns:'fable',  color:'#65703e' },
+    { id:'sorrel', name:'Sorrel Fitch', note:'knows a shortcut',         loves:'bell',   spurns:'june',   color:'#46706a' },
+    { id:'nettle', name:'Nettle Crowe', note:'weather in her knees',     loves:'pip',    spurns:'marrow', color:'#7d9459' },
+    { id:'pip',    name:'Pip Sparrow',  note:'early in, late out',       loves:'nettle', spurns:'cinder', color:'#35533f' },
+    { id:'fable',  name:'Fable Odum',   note:'hums the wrong harmony',   loves:'pell',   spurns:'tamsin', color:'#74523a' }
+  ];
+
+  const TABLES = [
+    { id:'quarry', name:'The Quarry', mood:'loud stories, hot stones', tint:'#ecdbcb', shade:'#e2cbb8', seed:1.7 },
+    { id:'roost',  name:'The Wren Roost', mood:'soft bread, quiet gossip', tint:'#efe3c7', shade:'#e6d6b4', seed:3.1 },
+    { id:'moss',   name:'The Moss', mood:'long sighs, longer walks', tint:'#e1e6d0', shade:'#d5ddbe', seed:4.6 }
+  ];
+
+  const byId = id => GUESTS.find(g => g.id === id);
+  const tableName = id => (TABLES.find(t => t.id === id) || {}).name || 'the table';
+  const guestIndex = new Map(GUESTS.map((g, i) => [g.id, i]));
+  const STORE = 'quarry.wren.gala.v1';
+
+  const tablesEl = document.getElementById('tables');
+  const rosterEl = document.getElementById('roster');
+  const whisperEl = document.getElementById('whisper');
+  const toastEl = document.getElementById('toast');
+  const humPct = document.getElementById('humPct');
+  const humWord = document.getElementById('humWord');
+  const humFill = document.getElementById('humFill');
+  const trayCount = document.getElementById('trayCount');
+
+  let layout = emptyLayout();
+  let selected = null;
+  let baseWhisper = '';
+  let lastPct = 0;
+  let suppressClickUntil = 0;
+  let drag = null;
+  let toastTimer = 0;
+
+  function emptyLayout() {
+    return { quarry: [], roost: [], moss: [] };
+  }
+
+  /* ---------------- state helpers ---------------- */
+
+  function validate(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    const out = emptyLayout();
+    const seen = new Set();
+    for (const t of TABLES) {
+      const arr = obj[t.id];
+      if (!Array.isArray(arr) || arr.length > CAP) return null;
+      for (const id of arr) {
+        if (typeof id !== 'string' || !guestIndex.has(id) || seen.has(id)) return null;
+        seen.add(id);
+        out[t.id].push(id);
+      }
+    }
+    return out;
+  }
+
+  function fromCode(code) {
+    const groups = String(code).split('-');
+    if (groups.length !== TABLES.length) return null;
+    const obj = emptyLayout();
+    for (let i = 0; i < TABLES.length; i++) {
+      for (const ch of groups[i]) {
+        const n = parseInt(ch, 36);
+        if (!Number.isInteger(n) || n < 0 || n >= GUESTS.length) return null;
+        obj[TABLES[i].id].push(GUESTS[n].id);
+      }
+    }
+    return validate(obj);
+  }
+
+  function toCode() {
+    return TABLES.map(t =>
+      layout[t.id].map(id => guestIndex.get(id).toString(36)).join('')
+    ).join('-');
+  }
+
+  function readHash() {
+    const m = location.hash.match(/^#gala=([0-9a-z-]*)$/i);
+    return m ? fromCode(m[1]) : null;
+  }
+
+  function readStore() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      return raw ? validate(JSON.parse(raw)) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(layout)); } catch (_) {}
+  }
+
+  function seatOf(id) {
+    return TABLES.find(t => layout[t.id].includes(id)) || null;
+  }
+
+  function seatedCount() {
+    return TABLES.reduce((n, t) => n + layout[t.id].length, 0);
+  }
+
+  /* ---------------- rendering ---------------- */
+
+  function initials(name) {
+    const parts = name.trim().split(/\s+/);
+    return (parts.length > 1
+      ? parts[0][0] + parts[parts.length - 1][0]
+      : parts[0].slice(0, 2)
+    ).toUpperCase();
+  }
+
+  function pebble(g) {
+    return `<span class="pebble" style="--c:${g.color}" aria-hidden="true">${initials(g.name)}</span>`;
+  }
+
+  function wrenMarkup(g, seated) {
+    const label = `${g.name}, ${g.note}. Adores ${byId(g.loves).name}; cannot abide ${byId(g.spurns).name}.`;
+    const isSel = selected === g.id;
+    const body = seated
+      ? `${pebble(g)}<span class="seat-name">${g.name}</span>`
+      : `${pebble(g)}<span class="chip-meta"><b>${g.name}</b><small>${g.note}</small></span>`;
+    return `<button class="wren ${seated ? 'seated' : 'chip'}${isSel ? ' is-selected' : ''}" type="button"
+      data-wren="${g.id}" aria-pressed="${isSel}" aria-label="${label}">${body}</button>`;
+  }
+
+  function renderTables() {
+    tablesEl.innerHTML = TABLES.map(t => {
+      const ids = layout[t.id];
+      const seats = [];
+      for (let i = 0; i < CAP; i++) {
+        const g = ids[i] ? byId(ids[i]) : null;
+        seats.push(g
+          ? `<div class="seat is-filled">${wrenMarkup(g, true)}</div>`
+          : `<div class="seat is-empty" aria-hidden="true"></div>`);
+      }
+      return `<article class="table${selected ? ' is-armed' : ''}" data-drop="${t.id}" tabindex="0" role="group"
+        aria-label="${t.name}: ${ids.length} of ${CAP} seated"
+        style="--tint:${t.tint};--shade:${t.shade}">
+        <div class="table-skin">
+          <div class="table-head"><h3>${t.name}</h3><p>${t.mood}</p></div>
+          <div class="seats">${seats.join('')}</div>
+          ${ids.length ? '' : '<p class="table-waits">the table waits</p>'}
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderRoster() {
+    const taken = new Set();
+    TABLES.forEach(t => layout[t.id].forEach(id => taken.add(id)));
+    const rest = GUESTS.filter(g => !taken.has(g.id));
+    trayCount.textContent = rest.length;
+    rosterEl.innerHTML = rest.length
+      ? rest.map(g => wrenMarkup(g, false)).join('')
+      : '<p class="roster-empty">Everyone is seated. The quarry is full of conversation.</p>';
+  }
+
+  function refreshSelection() {
+    document.querySelectorAll('[data-wren]').forEach(el => {
+      const on = el.dataset.wren === selected;
+      el.classList.toggle('is-selected', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.table').forEach(el => el.classList.toggle('is-armed', !!selected));
+  }
+
+  function render() {
+    renderTables();
+    renderRoster();
+    updateMeter();
+  }
+
+  function statsOf(obj) {
+    const out = { seated: 0, happy: 0, feuds: 0, pct: 0 };
+    TABLES.forEach(t => {
+      const ids = obj[t.id];
+      out.seated += ids.length;
+      ids.forEach(id => {
+        const g = byId(id);
+        if (ids.includes(g.loves)) out.happy++;
+        if (ids.includes(g.spurns)) out.feuds++;
+      });
+    });
+    out.pct = out.seated
+      ? Math.max(0, Math.min(100, Math.round(((out.happy - out.feuds + out.seated) / (2 * GUESTS.length)) * 100)))
+      : 0;
+    return out;
+  }
+
+  function updateMeter() {
+    const stat = statsOf(layout);
+    const seated = stat.seated;
+    const happy = stat.happy;
+    const feuds = stat.feuds;
+    const pct = stat.pct;
+
+    humFill.style.width = pct + '%';
+    humPct.innerHTML = `${pct}<span class="pc">%</span>`;
+    humWord.textContent =
+      pct >= 96 ? 'euphoric' :
+      pct >= 75 ? 'glowing' :
+      pct >= 50 ? 'warm' :
+      pct >= 25 ? 'polite' :
+      seated ? 'still arriving' : 'waiting';
+
+    const unseated = GUESTS.length - seated;
+    baseWhisper = seated
+      ? `${happy} wren${happy === 1 ? '' : 's'} glowing · ${feuds} feud${feuds === 1 ? '' : 's'} smouldering · ${unseated} still adrift.`
+      : 'The tables are bare. Drag a wren over, or let the flock shuffle.';
+    whisperEl.textContent = baseWhisper;
+
+    if (pct >= 96 && lastPct < 96) pollen();
+    lastPct = pct;
+  }
+
+  /* ---------------- actions ---------------- */
+
+  function place(id, target) {
+    const from = seatOf(id);
+    if (from && from.id === target) {
+      selected = null;
+      refreshSelection();
+      return;
+    }
+    if (!layout[target]) return;
+    if (layout[target].length >= CAP) {
+      toast(`${tableName(target)} is full.`);
+      return;
+    }
+    if (from) layout[from.id] = layout[from.id].filter(x => x !== id);
+    layout[target].push(id);
+    selected = null;
+    save();
+    render();
+  }
+
+  function unseat(id) {
+    TABLES.forEach(t => { layout[t.id] = layout[t.id].filter(x => x !== id); });
+    selected = null;
+    save();
+    render();
+  }
+
+  function selectWren(id) {
+    selected = selected === id ? null : id;
+    refreshSelection();
+  }
+
+  function shuffleFlock() {
+    const ids = GUESTS.map(g => g.id);
+    let best = null;
+    let bestPct = -1;
+    for (let n = 0; n < 160; n++) {
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      const next = emptyLayout();
+      TABLES.forEach((t, i) => { next[t.id] = ids.slice(i * CAP, i * CAP + CAP); });
+      const p = statsOf(next).pct;
+      if (p > bestPct) { bestPct = p; best = next; }
+    }
+    layout = best;
+    selected = null;
+    save();
+    render();
+    tablesEl.classList.remove('deal');
+    void tablesEl.offsetWidth;
+    tablesEl.classList.add('deal');
+    toast(bestPct >= 88
+      ? 'The flock finds its shape. The quarry glows.'
+      : 'The flock has been rearranged. The quarry murmurs.');
+  }
+
+  function clearTables() {
+    layout = emptyLayout();
+    selected = null;
+    save();
+    render();
+    toast('The tables are bare again.');
+  }
+
+  async function copyInvite() {
+    const code = toCode();
+    const url = location.href.split('#')[0] + '#gala=' + code;
+    try { history.replaceState(null, '', '#gala=' + code); } catch (_) {}
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(url); copied = true; } catch (_) {}
+    }
+    if (!copied) copied = legacyCopy(url);
+    toast(copied
+      ? 'Invitation copied. The wrens await.'
+      : 'The link is in the address bar — copy it from there.');
+  }
+
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-100px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
+
+  /* ---------------- toast & pollen ---------------- */
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2400);
+  }
+
+  function pollen() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const host = document.createElement('div');
+    host.className = 'pollen';
+    host.setAttribute('aria-hidden', 'true');
+    const r = tablesEl.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + Math.min(r.height / 2, 260);
+    for (let i = 0; i < 26; i++) {
+      const dot = document.createElement('i');
+      const a = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * 240;
+      dot.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+      dot.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+      dot.style.setProperty('--c', GUESTS[i % GUESTS.length].color);
+      dot.style.left = cx + 'px';
+      dot.style.top = cy + 'px';
+      dot.style.animationDelay = (Math.random() * 0.18) + 's';
+      host.appendChild(dot);
+    }
+    document.body.appendChild(host);
+    setTimeout(() => host.remove(), 1800);
+  }
+
+  /* ---------------- hover whispers ---------------- */
+
+  function highlight(g, on) {
+    if (!g) return;
+    document.querySelectorAll('[data-wren]').forEach(el => {
+      const h = byId(el.dataset.wren);
+      if (!h) return;
+      const loved = h.id === g.loves || g.id === h.loves;
+      const spurned = h.id === g.spurns || g.id === h.spurns;
+      el.classList.toggle('is-loved', on && loved);
+      el.classList.toggle('is-spurned', on && spurned);
+    });
+  }
+
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest('[data-wren]');
+    if (!el) return;
+    if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+    const g = byId(el.dataset.wren);
+    if (!g) return;
+    highlight(g, true);
+    whisperEl.textContent = `${g.name} adores ${byId(g.loves).name}, cannot abide ${byId(g.spurns).name}.`;
+  });
+
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest('[data-wren]');
+    if (!el) return;
+    if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+    highlight(byId(el.dataset.wren), false);
+    whisperEl.textContent = baseWhisper;
+  });
+
+  /* ---------------- drag & drop ---------------- */
+
+  function dropTargetAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest('[data-drop]') : null;
+  }
+
+  function markDrop(x, y) {
+    const target = dropTargetAt(x, y);
+    document.querySelectorAll('[data-drop].is-over').forEach(el => el.classList.remove('is-over'));
+    if (target) target.classList.add('is-over');
+  }
+
+  function clearDropMarks() {
+    document.querySelectorAll('[data-drop].is-over').forEach(el => el.classList.remove('is-over'));
+  }
+
+  function startGhost(x, y) {
+    const ghost = drag.el.cloneNode(true);
+    ghost.classList.add('drag-ghost');
+    ghost.removeAttribute('data-wren');
+    ghost.removeAttribute('aria-pressed');
+    ghost.style.left = x + 'px';
+    ghost.style.top = y + 'px';
+    document.body.appendChild(ghost);
+    drag.ghost = ghost;
+    drag.el.classList.add('is-dragging');
+    document.body.classList.add('is-dragging');
+  }
+
+  function endGhost(d) {
+    if (d.ghost) d.ghost.remove();
+    if (d.el) d.el.classList.remove('is-dragging');
+    document.body.classList.remove('is-dragging');
+  }
+
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const el = e.target.closest('[data-wren]');
+    if (!el) return;
+    drag = { id: el.dataset.wren, x0: e.clientX, y0: e.clientY, active: false, el, ghost: null };
+  });
+
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.active) {
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 10) return;
+      drag.active = true;
+      startGhost(e.clientX, e.clientY);
+    }
+    if (drag.ghost) {
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }
+    markDrop(e.clientX, e.clientY);
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.active) return;
+    const target = dropTargetAt(e.clientX, e.clientY);
+    endGhost(d);
+    clearDropMarks();
+    suppressClickUntil = Date.now() + 350;
+    if (!target) return;
+    if (target.dataset.drop === 'roster') unseat(d.id);
+    else place(d.id, target.dataset.drop);
+  });
+
+  document.addEventListener('pointercancel', () => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (d.active) { endGhost(d); clearDropMarks(); }
+  });
+
+  /* ---------------- click / keyboard ---------------- */
+
+  document.addEventListener('click', e => {
+    if (Date.now() < suppressClickUntil) return;
+
+    const wren = e.target.closest('[data-wren]');
+    if (wren) {
+      e.stopPropagation();
+      selectWren(wren.dataset.wren);
+      return;
+    }
+
+    const drop = e.target.closest('[data-drop]');
+    if (drop && selected) {
+      if (drop.dataset.drop === 'roster') unseat(selected);
+      else place(selected, drop.dataset.drop);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (selected) {
+        selected = null;
+        refreshSelection();
+      }
+      return;
+    }
+    const table = e.target.closest && e.target.closest('.table');
+    if (!table || e.target !== table) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (selected) place(selected, table.dataset.drop);
+      else toast('Pick a wren first.');
+    }
+  });
+
+  /* ---------------- portrait export ---------------- */
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function roundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function blobPath(ctx, cx, cy, rx, ry, seed) {
+    const n = 9;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const wob = 1 + 0.09 * Math.sin(seed * 2.7 + i * 1.9) + 0.045 * Math.cos(seed + i * 0.7);
+      pts.push([cx + Math.cos(a) * rx * wob, cy + Math.sin(a) * ry * wob]);
+    }
+    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const first = mid(pts[n - 1], pts[0]);
+    ctx.beginPath();
+    ctx.moveTo(first[0], first[1]);
+    for (let i = 0; i < n; i++) {
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % n];
+      const m = mid(p1, p2);
+      ctx.quadraticCurveTo(p1[0], p1[1], m[0], m[1]);
+    }
+    ctx.closePath();
+  }
+
+  async function savePortrait() {
+    toast('Pressing the evening into paper…');
+    try { await document.fonts.ready; } catch (_) {}
+
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { toast('Canvas is unavailable in this browser.'); return; }
+
+    // ground
+    ctx.fillStyle = '#efe9dc';
+    ctx.fillRect(0, 0, W, H);
+
+    let g = ctx.createRadialGradient(150, 70, 20, 150, 70, 760);
+    g.addColorStop(0, 'rgba(147,170,114,.34)');
+    g.addColorStop(1, 'rgba(147,170,114,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    g = ctx.createRadialGradient(W - 70, H - 60, 60, W - 70, H - 60, 780);
+    g.addColorStop(0, 'rgba(179,95,67,.24)');
+    g.addColorStop(1, 'rgba(179,95,67,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // speckles
+    const rnd = mulberry32(42);
+    for (let i = 0; i < 70; i++) {
+      const px = rnd() * W;
+      const py = rnd() * H;
+      const r = 1 + rnd() * 4;
+      ctx.fillStyle = rnd() > 0.5 ? 'rgba(32,48,42,.07)' : 'rgba(179,95,67,.09)';
+      ctx.beginPath();
+      ctx.ellipse(px, py, r, r * 0.8, rnd() * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // text
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#4e6055';
+    ctx.font = '600 23px Karla, ui-sans-serif, sans-serif';
+    ctx.fillText('T H E   Q U A R R Y   ·   M M X X V I', 84, 118);
+
+    ctx.fillStyle = '#20302a';
+    ctx.font = '600 96px Fraunces, Georgia, serif';
+    ctx.fillText('Quarry Wren', 84, 240);
+    const lead = ctx.measureText('Quarry Wren').width;
+    ctx.fillStyle = '#41603f';
+    ctx.font = 'italic 400 104px Fraunces, Georgia, serif';
+    ctx.fillText('Gala', 84 + lead + 28, 242);
+
+    ctx.fillStyle = '#4e6055';
+    ctx.font = '400 27px Karla, ui-sans-serif, sans-serif';
+    ctx.fillText('Twelve wrens · three stone tables · one long evening.', 84, 304);
+
+    // harmony pill
+    roundedRect(ctx, 84, 346, 470, 62, 31);
+    ctx.fillStyle = '#e2e8d5';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(32,48,42,.1)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#41603f';
+    ctx.font = '600 21px Karla, ui-sans-serif, sans-serif';
+    ctx.fillText(`THE GALA HUMS AT ${lastPct}%`, 116, 386);
+
+    // tables
+    const frames = [
+      { t: TABLES[0], cx: 308, cy: 696, rx: 232, ry: 188, seed: 1.7 },
+      { t: TABLES[1], cx: 772, cy: 696, rx: 232, ry: 188, seed: 3.1 },
+      { t: TABLES[2], cx: 540, cy: 1054, rx: 304, ry: 170, seed: 4.6 }
+    ];
+
+    frames.forEach(f => {
+      blobPath(ctx, f.cx, f.cy, f.rx, f.ry, f.seed);
+      ctx.fillStyle = f.t.tint;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(32,48,42,.12)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const names = layout[f.t.id].map(byId);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#20302a';
+      ctx.font = '600 35px Fraunces, Georgia, serif';
+      ctx.fillText(f.t.name, f.cx, f.cy - 76);
+
+      ctx.fillStyle = '#7f8c81';
+      ctx.font = '600 15px Karla, ui-sans-serif, sans-serif';
+      ctx.fillText(f.t.mood.toUpperCase(), f.cx, f.cy - 44);
+
+      if (!names.length) {
+        ctx.fillStyle = 'rgba(32,48,42,.42)';
+        ctx.font = 'italic 400 26px Fraunces, Georgia, serif';
+        ctx.fillText('the table waits', f.cx, f.cy + 28);
+      } else {
+        names.forEach((guest, i) => {
+          const yy = f.cy + 12 + i * 44;
+          ctx.fillStyle = guest.color;
+          ctx.beginPath();
+          ctx.arc(f.cx - 108, yy - 9, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#20302a';
+          ctx.font = '400 25px Karla, ui-sans-serif, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(guest.name, f.cx - 88, yy);
+          ctx.textAlign = 'center';
+        });
+      }
+    });
+
+    // footer
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#7f8c81';
+    ctx.font = '400 19px Karla, ui-sans-serif, sans-serif';
+    const where = /^https?:/.test(location.protocol) ? location.host : 'quarry wren gala · seat twelve, hum once';
+    ctx.fillText(where, W / 2, 1306);
+
+    canvas.toBlob(blob => {
+      if (!blob) { toast('The portrait would not set. Try again.'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'quarry-wren-gala.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      toast('Portrait saved. Hang it in the quarry.');
+    }, 'image/png');
+  }
+
+  /* ---------------- wiring ---------------- */
+
+  document.getElementById('shuffle').addEventListener('click', shuffleFlock);
+  document.getElementById('clear').addEventListener('click', clearTables);
+  document.getElementById('copy').addEventListener('click', copyInvite);
+  document.getElementById('save').addEventListener('click', savePortrait);
+
+  // Boot
+  const invited = readHash();
+  const stored = invited ? null : readStore();
+  layout = invited || stored || emptyLayout();
+  render();
+
+  if (invited && seatedCount()) {
+    setTimeout(() => toast('An invitation opens. The wrens are already seated.'), 600);
+  }
+})();
+</script>
+</body>
+</html>

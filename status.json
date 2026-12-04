@@ -1,7 +1,7 @@
 {
-  "total": 234,
+  "total": 235,
   "counts": {
-    "done": 225,
+    "done": 226,
     "needs-human": 9
   },
   "projects": [
@@ -5164,7 +5164,28 @@
         "starling",
         "audio"
       ],
-      "updatedAt": "2026-12-03T01:27:39.013Z",
+      "updatedAt": "2026-12-03T01:27:57.710Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "quarry-wren-gala",
+      "title": "Quarry Wren Gala",
+      "status": "done",
+      "stack": "html",
+      "stackReason": "seed stack (dedup guard)",
+      "category": "social",
+      "aesthetic": "biomorphic",
+      "theme": "typography",
+      "constraints": [
+        "single HTML file if html stack, single component if vite"
+      ],
+      "tags": [
+        "gala",
+        "wren",
+        "social"
+      ],
+      "updatedAt": "2026-12-04T01:14:00.833Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
@@ -5173,13 +5194,13 @@
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-02T01:22:12.688Z",
-    "lastSlug": "nixie-pond-pavilion"
+    "lastRun": "2026-12-03T01:27:57.711Z",
+    "lastSlug": "vetch-starling-studio"
   },
   "health": {
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-03T01:00:55.766Z",
+      "lastFail": "2026-12-04T01:00:56.279Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -5189,7 +5210,7 @@
     },
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-03T01:00:55.764Z",
+      "lastFail": "2026-12-04T01:00:56.278Z",
       "lastError": "Model unavailable"
     }
   },
@@ -5210,5 +5231,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-03T01:27:39.907Z"
+  "updatedAt": "2026-12-04T01:14:01.814Z"
 }
