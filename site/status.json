@@ -1,8 +1,9 @@
 {
-  "total": 235,
+  "total": 236,
   "counts": {
     "done": 226,
-    "needs-human": 9
+    "needs-human": 9,
+    "needs-iteration": 1
   },
   "projects": [
     {
@@ -5185,33 +5186,55 @@
         "wren",
         "social"
       ],
-      "updatedAt": "2026-12-04T01:14:00.833Z",
+      "updatedAt": "2026-12-04T01:14:36.721Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "larkspur-seal-salon",
+      "title": "Larkspur Seal Salon",
+      "status": "needs-iteration",
+      "stack": "vite",
+      "stackReason": "seed stack (dedup guard)",
+      "category": "viz",
+      "aesthetic": "cyberpunk",
+      "theme": "typography",
+      "constraints": [
+        "must react to scroll",
+        "must be playable in 30 seconds"
+      ],
+      "tags": [
+        "salon",
+        "seal",
+        "canvas"
+      ],
+      "updatedAt": "2026-12-05T01:13:11.245Z",
+      "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n",
+      "lastModel": "opencode-go/beam-free"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-03T01:27:57.711Z",
-    "lastSlug": "vetch-starling-studio"
+    "lastRun": "2026-12-04T01:14:36.722Z",
+    "lastSlug": "quarry-wren-gala"
   },
   "health": {
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-04T01:00:56.279Z",
+      "lastFail": "2026-12-05T01:00:59.416Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
-      "failStreak": 0,
-      "lastFail": null,
-      "lastError": ""
+      "failStreak": 1,
+      "lastFail": "2026-12-05T01:13:08.240Z",
+      "lastError": "UnknownError"
     },
     "opencode-go/beam-free": {
-      "failStreak": 2,
-      "lastFail": "2026-12-04T01:00:56.278Z",
-      "lastError": "Model unavailable"
+      "failStreak": 3,
+      "lastFail": "2026-12-05T01:13:11.242Z",
+      "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n"
     }
   },
   "logs": [
@@ -5231,5 +5254,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-04T01:14:01.814Z"
+  "updatedAt": "2026-12-05T01:13:11.830Z"
 }

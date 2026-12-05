@@ -1,0 +1,31 @@
+{
+  "slug": "larkspur-seal-salon",
+  "title": "Larkspur Seal Salon",
+  "stack": "vite",
+  "stackReason": "seed stack (dedup guard)",
+  "aesthetic": "cyberpunk",
+  "theme": "typography",
+  "constraints": [
+    "must react to scroll",
+    "must be playable in 30 seconds"
+  ],
+  "model": "opencode-go/beam-free",
+  "modelVia": "fallback retry",
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Larkspur Seal Salon — a cyberpunk seal-forging parlour: a seeded procedural canvas seal with four glyph families, drag-to-spin and tap-to-stamp, a persistent impression ledger, scroll-linked rotation/progress, and PNG export plus hash share links and native share.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ]
+  },
+  "buildPassed": false,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 310,
+  "at": "2026-12-05T01:13:11.246Z"
+}

@@ -1,15 +1,15 @@
 {
-  "slug": "quarry-wren-gala",
-  "title": "Quarry Wren Gala",
-  "stack": "html",
-  "aesthetic": "biomorphic",
-  "model": "opencode-go/deepseek-v4.1-flash#high",
-  "modelVia": "chain",
+  "slug": "larkspur-seal-salon",
+  "title": "Larkspur Seal Salon",
+  "stack": "vite",
+  "aesthetic": "cyberpunk",
+  "model": "opencode-go/beam-free",
+  "modelVia": "fallback retry",
   "verifyLine": null,
-  "buildPassed": true,
+  "buildPassed": false,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 773252,
-  "at": "2026-12-04T01:14:00.838Z"
+  "elapsedMs": 310,
+  "at": "2026-12-05T01:13:11.248Z"
 }

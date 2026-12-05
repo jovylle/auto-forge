@@ -7440,12 +7440,44 @@ export const projects = [
       "social"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-04T01:01:02.007Z",
-    "updatedAt": "2026-12-04T01:14:00.833Z",
+    "updatedAt": "2026-12-04T01:14:36.721Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "larkspur-seal-salon",
+    "title": "Larkspur Seal Salon",
+    "category": "viz",
+    "stack": "vite",
+    "stackReason": "seed stack (dedup guard)",
+    "aesthetic": "cyberpunk",
+    "theme": "typography",
+    "constraints": [
+      "must react to scroll",
+      "must be playable in 30 seconds"
+    ],
+    "description": "Larkspur Seal Salon",
+    "features": [
+      "core interaction",
+      "polished UI",
+      "share/export"
+    ],
+    "tags": [
+      "salon",
+      "seal",
+      "canvas"
+    ],
+    "status": "needs-iteration",
+    "deployed": false,
+    "createdAt": "2026-12-05T01:01:08.538Z",
+    "updatedAt": "2026-12-05T01:13:11.245Z",
+    "buildPassed": false,
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n",
+    "retries": 1,
+    "lastModel": "opencode-go/beam-free"
   }
 ];
-export const stats = { total: 235, done: 226, counts: {"done":226,"needs-human":9} };
+export const stats = { total: 236, done: 226, counts: {"done":226,"needs-human":9,"needs-iteration":1} };
