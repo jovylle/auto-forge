@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "runs": [
+    {
+      "slug": "larkspur-seal-salon",
+      "title": "Larkspur Seal Salon",
+      "stack": "vite",
+      "aesthetic": "cyberpunk",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "modelVia": "chain",
+      "verifyLine": null,
+      "buildPassed": true,
+      "verify": {
+        "ok": true
+      },
+      "elapsedMs": 147582,
+      "at": "2026-12-06T01:03:31.598Z"
+    }
+  ],
+  "updatedAt": "2026-12-06T01:03:31.598Z"
+}

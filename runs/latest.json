@@ -3,13 +3,13 @@
   "title": "Larkspur Seal Salon",
   "stack": "vite",
   "aesthetic": "cyberpunk",
-  "model": "opencode-go/beam-free",
-  "modelVia": "fallback retry",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
   "verifyLine": null,
-  "buildPassed": false,
+  "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 310,
-  "at": "2026-12-05T01:13:11.248Z"
+  "elapsedMs": 147582,
+  "at": "2026-12-06T01:03:31.598Z"
 }
