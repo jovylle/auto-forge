@@ -9,23 +9,25 @@
     "must react to scroll",
     "must be playable in 30 seconds"
   ],
-  "model": "opencode-go/beam-free",
-  "modelVia": "fallback retry",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
   "verifyLine": null,
   "workerResult": {
     "status": "pass",
-    "summary": "Larkspur Seal Salon — a cyberpunk seal-forging parlour: a seeded procedural canvas seal with four glyph families, drag-to-spin and tap-to-stamp, a persistent impression ledger, scroll-linked rotation/progress, and PNG export plus hash share links and native share.",
+    "summary": "Larkspur Seal Salon — a cyberpunk holo-seal parlour. A seeded canvas seal generator with four glyph families, drag-to-spin and tap/space-to-stamp, ink hue and ring-density controls, a localStorage impression ledger, scroll-linked seal rotation plus progress rail, and share/export via a composed 1080x1350 PNG, URL-hash share links that reopen the exact seal, and the native share sheet. Rebuild verified: build exits 0, relative ./assets paths, preview serves html/js/css 200.",
     "buildPassed": true,
     "featuresImplemented": [
       "core interaction",
       "polished UI",
-      "share/export"
+      "share/export",
+      "reacts to scroll",
+      "playable in 30 seconds"
     ]
   },
-  "buildPassed": false,
+  "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 310,
-  "at": "2026-12-05T01:13:11.246Z"
+  "elapsedMs": 147582,
+  "at": "2026-12-06T01:03:31.596Z"
 }

@@ -7471,14 +7471,14 @@
         "seal",
         "canvas"
       ],
-      "status": "needs-iteration",
-      "deployed": false,
+      "status": "done",
+      "deployed": true,
       "createdAt": "2026-12-05T01:01:08.538Z",
-      "updatedAt": "2026-12-05T01:13:11.245Z",
-      "buildPassed": false,
-      "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n",
+      "updatedAt": "2026-12-06T01:03:50.291Z",
+      "buildPassed": true,
+      "lastError": null,
       "retries": 1,
-      "lastModel": "opencode-go/beam-free"
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"

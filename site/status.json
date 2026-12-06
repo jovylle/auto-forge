@@ -1,9 +1,8 @@
 {
   "total": 236,
   "counts": {
-    "done": 226,
-    "needs-human": 9,
-    "needs-iteration": 1
+    "done": 227,
+    "needs-human": 9
   },
   "projects": [
     {
@@ -5193,7 +5192,7 @@
     {
       "slug": "larkspur-seal-salon",
       "title": "Larkspur Seal Salon",
-      "status": "needs-iteration",
+      "status": "done",
       "stack": "vite",
       "stackReason": "seed stack (dedup guard)",
       "category": "viz",
@@ -5208,33 +5207,33 @@
         "seal",
         "canvas"
       ],
-      "updatedAt": "2026-12-05T01:13:11.245Z",
-      "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n",
-      "lastModel": "opencode-go/beam-free"
+      "updatedAt": "2026-12-06T01:03:31.595Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-04T01:14:36.722Z",
-    "lastSlug": "quarry-wren-gala"
+    "lastRun": "2026-12-05T01:13:29.427Z",
+    "lastSlug": "larkspur-seal-salon"
   },
   "health": {
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-05T01:00:59.416Z",
+      "lastFail": "2026-12-06T01:00:54.944Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
-      "failStreak": 1,
-      "lastFail": "2026-12-05T01:13:08.240Z",
-      "lastError": "UnknownError"
+      "failStreak": 0,
+      "lastFail": null,
+      "lastError": ""
     },
     "opencode-go/beam-free": {
-      "failStreak": 3,
-      "lastFail": "2026-12-05T01:13:11.242Z",
-      "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n"
+      "failStreak": 2,
+      "lastFail": "2026-12-06T01:00:54.942Z",
+      "lastError": "Model unavailable"
     }
   },
   "logs": [
@@ -5254,5 +5253,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-05T01:13:11.830Z"
+  "updatedAt": "2026-12-06T01:03:32.227Z"
 }

@@ -1,17 +1,17 @@
 {
   "opencode/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-05T01:00:59.416Z",
+    "lastFail": "2026-12-06T01:00:54.944Z",
     "lastError": "Model unavailable"
   },
   "opencode-go/deepseek-v4.1-flash#high": {
-    "failStreak": 1,
-    "lastFail": "2026-12-05T01:13:08.240Z",
-    "lastError": "UnknownError"
+    "failStreak": 0,
+    "lastFail": null,
+    "lastError": ""
   },
   "opencode-go/beam-free": {
-    "failStreak": 3,
-    "lastFail": "2026-12-05T01:13:11.242Z",
-    "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n"
+    "failStreak": 2,
+    "lastFail": "2026-12-06T01:00:54.942Z",
+    "lastError": "Model unavailable"
   }
 }

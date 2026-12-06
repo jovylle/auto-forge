@@ -7470,14 +7470,14 @@ export const projects = [
       "seal",
       "canvas"
     ],
-    "status": "needs-iteration",
+    "status": "done",
     "deployed": false,
     "createdAt": "2026-12-05T01:01:08.538Z",
-    "updatedAt": "2026-12-05T01:13:11.245Z",
-    "buildPassed": false,
-    "lastError": "{\"type\":\"error\",\"timestamp\":1796433190079,\"sessionID\":\"ses_dbc3ce37dffe3j0CJMTeGw71dL\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n",
+    "updatedAt": "2026-12-06T01:03:31.595Z",
+    "buildPassed": true,
+    "lastError": null,
     "retries": 1,
-    "lastModel": "opencode-go/beam-free"
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 236, done: 226, counts: {"done":226,"needs-human":9,"needs-iteration":1} };
+export const stats = { total: 236, done: 227, counts: {"done":227,"needs-human":9} };

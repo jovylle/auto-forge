@@ -54,10 +54,11 @@ function circleText(
   text: string,
   radius: number,
   color: string,
+  size: number,
 ) {
   ctx.save()
   ctx.fillStyle = color
-  ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace'
+  ctx.font = `500 ${Math.max(6, Math.round(size * 0.016))}px "JetBrains Mono", ui-monospace, monospace`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   const step = TAU / text.length
@@ -154,6 +155,7 @@ export function drawSeal(
     `LARKSPUR SEAL SALON · GLYPH ${code} · NOT VALID WITHOUT LIGHT · `.repeat(3),
     S * 0.475,
     'hsl(52 30% 82% / 0.72)',
+    S,
   )
   ctx.restore()
 
@@ -277,6 +279,7 @@ export function drawSeal(
   ctx.shadowBlur = 16
   ctx.fillText(code.split('-')[0], 0, S * 0.005)
   ctx.shadowBlur = 0
+  ctx.letterSpacing = '0px'
   ctx.fillStyle = 'hsl(50 40% 90% / 0.7)'
   ctx.font = '500 7px "JetBrains Mono", ui-monospace, monospace'
   ctx.fillText('HOLO SEAL', 0, S * 0.045)

@@ -164,6 +164,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  // keep the address bar shareable as the seal changes
+  useEffect(() => {
+    const h = cfgHash(cfg)
+    if (window.location.hash !== h) window.history.replaceState(null, '', h)
+  }, [cfg])
+
   // reveal on scroll
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('[data-reveal]'))
@@ -256,6 +262,13 @@ export default function App() {
     ping()
     say(`IMPRESSION LOGGED · ${sealCode(snap)}`)
   }, [ping, say])
+
+  const reroll = useCallback(() => {
+    const next = randomCfg(cfgRef.current)
+    setCfg(next)
+    pulsesRef.current.push({ t0: performance.now() })
+    say(`WALK-IN FORGED · GLYPH ${sealCode(next)}`)
+  }, [say])
 
   const onStageKey = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -471,7 +484,7 @@ export default function App() {
                 <span className="press-shadow" aria-hidden="true" />
                 <span className="press-face">PULL THE PRESS</span>
               </a>
-              <button className="linkbtn" onClick={() => setCfg(randomCfg(cfg))}>
+              <button className="linkbtn" onClick={reroll}>
                 ⤳ WALK-IN (RANDOM SEAL)
               </button>
             </div>
@@ -605,7 +618,7 @@ export default function App() {
               <button className="minibtn" onClick={() => setSpin((s) => !s)} aria-pressed={spin}>
                 {spin ? '◼ HOLD STILL' : '▶ LET IT SPIN'}
               </button>
-              <button className="minibtn" onClick={() => setCfg(randomCfg(cfg))}>
+              <button className="minibtn" onClick={reroll}>
                 ⟳ NEW SEAL
               </button>
               <button className="minibtn" onClick={() => setCfg(initial)}>
