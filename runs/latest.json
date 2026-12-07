@@ -1,15 +1,16 @@
 {
-  "slug": "larkspur-seal-salon",
-  "title": "Larkspur Seal Salon",
+  "slug": "tansy-newt-nook-dqbh",
+  "title": "Tansy Newt Nook",
   "stack": "vite",
-  "aesthetic": "cyberpunk",
-  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "aesthetic": "sci-fi-terminal",
+  "model": "opencode-go/beam-free",
   "modelVia": "chain",
   "verifyLine": null,
-  "buildPassed": true,
+  "buildPassed": false,
   "verify": {
-    "ok": true
+    "ok": false,
+    "reason": "index.html missing"
   },
-  "elapsedMs": 147582,
-  "at": "2026-12-06T01:03:31.598Z"
+  "elapsedMs": 119,
+  "at": "2026-12-07T01:01:01.327Z"
 }
