@@ -1,0 +1,22 @@
+{
+  "slug": "tansy-newt-nook-dqbh",
+  "title": "Tansy Newt Nook",
+  "stack": "vite",
+  "stackReason": "keyword vite (tool)",
+  "aesthetic": "sci-fi-terminal",
+  "theme": "typography",
+  "constraints": [
+    "3 colors max (plus black/white)"
+  ],
+  "model": "opencode-go/beam-free",
+  "modelVia": "chain",
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": false,
+  "verify": {
+    "ok": false,
+    "reason": "index.html missing"
+  },
+  "elapsedMs": 119,
+  "at": "2026-12-07T01:01:01.326Z"
+}

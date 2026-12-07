@@ -7479,6 +7479,37 @@
       "lastError": null,
       "retries": 1,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "tansy-newt-nook-dqbh",
+      "title": "Tansy Newt Nook",
+      "category": "tool",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "aesthetic": "sci-fi-terminal",
+      "theme": "typography",
+      "constraints": [
+        "3 colors max (plus black/white)"
+      ],
+      "description": "A pocket field guide to pond newts.",
+      "features": [
+        "newt log",
+        "pond finder",
+        "field export"
+      ],
+      "tags": [
+        "newts",
+        "guide",
+        "tool"
+      ],
+      "status": "needs-iteration",
+      "deployed": false,
+      "createdAt": "2026-12-07T01:00:54.732Z",
+      "updatedAt": "2026-12-07T01:01:01.324Z",
+      "buildPassed": false,
+      "lastError": "index.html missing",
+      "retries": 1,
+      "lastModel": "opencode-go/beam-free"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"

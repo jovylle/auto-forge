@@ -10,8 +10,8 @@
     "lastError": ""
   },
   "opencode-go/beam-free": {
-    "failStreak": 2,
-    "lastFail": "2026-12-06T01:00:54.942Z",
-    "lastError": "Model unavailable"
+    "failStreak": 4,
+    "lastFail": "2026-12-07T01:01:01.323Z",
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796605261317,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
   }
 }

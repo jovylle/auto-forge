@@ -1,8 +1,9 @@
 {
-  "total": 236,
+  "total": 237,
   "counts": {
     "done": 227,
-    "needs-human": 9
+    "needs-human": 9,
+    "needs-iteration": 1
   },
   "projects": [
     {
@@ -5207,16 +5208,37 @@
         "seal",
         "canvas"
       ],
-      "updatedAt": "2026-12-06T01:03:31.595Z",
+      "updatedAt": "2026-12-06T01:03:50.291Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "tansy-newt-nook-dqbh",
+      "title": "Tansy Newt Nook",
+      "status": "needs-iteration",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "category": "tool",
+      "aesthetic": "sci-fi-terminal",
+      "theme": "typography",
+      "constraints": [
+        "3 colors max (plus black/white)"
+      ],
+      "tags": [
+        "newts",
+        "guide",
+        "tool"
+      ],
+      "updatedAt": "2026-12-07T01:01:01.324Z",
+      "lastError": "index.html missing",
+      "lastModel": "opencode-go/beam-free"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-05T01:13:29.427Z",
+    "lastRun": "2026-12-06T01:03:50.292Z",
     "lastSlug": "larkspur-seal-salon"
   },
   "health": {
@@ -5231,9 +5253,9 @@
       "lastError": ""
     },
     "opencode-go/beam-free": {
-      "failStreak": 2,
-      "lastFail": "2026-12-06T01:00:54.942Z",
-      "lastError": "Model unavailable"
+      "failStreak": 4,
+      "lastFail": "2026-12-07T01:01:01.323Z",
+      "lastError": "{\"type\":\"error\",\"timestamp\":1796605261317,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
     }
   },
   "logs": [
@@ -5253,5 +5275,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-06T01:03:32.227Z"
+  "updatedAt": "2026-12-07T01:01:03.316Z"
 }

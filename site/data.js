@@ -7471,13 +7471,44 @@ export const projects = [
       "canvas"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-05T01:01:08.538Z",
-    "updatedAt": "2026-12-06T01:03:31.595Z",
+    "updatedAt": "2026-12-06T01:03:50.291Z",
     "buildPassed": true,
     "lastError": null,
     "retries": 1,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "tansy-newt-nook-dqbh",
+    "title": "Tansy Newt Nook",
+    "category": "tool",
+    "stack": "vite",
+    "stackReason": "keyword vite (tool)",
+    "aesthetic": "sci-fi-terminal",
+    "theme": "typography",
+    "constraints": [
+      "3 colors max (plus black/white)"
+    ],
+    "description": "A pocket field guide to pond newts.",
+    "features": [
+      "newt log",
+      "pond finder",
+      "field export"
+    ],
+    "tags": [
+      "newts",
+      "guide",
+      "tool"
+    ],
+    "status": "needs-iteration",
+    "deployed": false,
+    "createdAt": "2026-12-07T01:00:54.732Z",
+    "updatedAt": "2026-12-07T01:01:01.324Z",
+    "buildPassed": false,
+    "lastError": "index.html missing",
+    "retries": 1,
+    "lastModel": "opencode-go/beam-free"
   }
 ];
-export const stats = { total: 236, done: 227, counts: {"done":227,"needs-human":9} };
+export const stats = { total: 237, done: 227, counts: {"done":227,"needs-human":9,"needs-iteration":1} };
