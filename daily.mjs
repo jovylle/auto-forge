@@ -44,7 +44,11 @@ function renderPrompt(tpl, idea, retryCtx="") {
 }
 
 async function spawnWorker(dir, prompt, model) {
-  const flags = ["run", prompt, "--auto", "--agent", "build", "--format", "json", "--model", model];
+  // --standalone: the shared opencode background service returns
+  // "UnexpectedStatus: 500" for every run under /Volumes (macOS denies the
+  // launchd service access to removable volumes), which killed ticks in ~100ms
+  // and looked like a provider error. A private server per run avoids it.
+  const flags = ["run", prompt, "--standalone", "--auto", "--agent", "build", "--format", "json", "--model", model];
   log(`  spawning worker in ${path.basename(dir)} model=${model}`);
   const bin = OPENCODE_BIN;
   const start = Date.now();
