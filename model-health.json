@@ -1,17 +1,17 @@
 {
-  "opencode/beam-free": {
-    "failStreak": 4,
-    "lastFail": "2026-12-08T01:01:01.627Z",
-    "lastError": "{\"type\":\"error\",\"timestamp\":1796691661621,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
+  "opencode-go/beam-free": {
+    "failStreak": 6,
+    "lastFail": "2026-12-08T13:45:45.282Z",
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796737545275,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n "
   },
   "opencode-go/deepseek-v4.1-flash#high": {
-    "failStreak": 0,
-    "lastFail": null,
-    "lastError": ""
+    "failStreak": 6,
+    "lastFail": "2026-12-08T13:45:45.379Z",
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796737545373,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n "
   },
-  "opencode-go/beam-free": {
-    "failStreak": 4,
-    "lastFail": "2026-12-07T01:01:01.323Z",
-    "lastError": "{\"type\":\"error\",\"timestamp\":1796605261317,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
+  "opencode/beam-free": {
+    "failStreak": 1,
+    "lastFail": "2026-12-08T13:45:45.188Z",
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796737545181,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n "
   }
 }

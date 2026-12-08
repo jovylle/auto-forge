@@ -1,0 +1,52 @@
+{
+  "slug": "rowan-tern-roundhouse-55wk",
+  "title": "Rowan Tern Roundhouse",
+  "stack": "html",
+  "stackReason": "keyword html (game)",
+  "aesthetic": "pixel-art",
+  "theme": "typography",
+  "constraints": [
+    "single HTML file if html stack, single component if vite",
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "next in chain",
+  "attempts": [
+    {
+      "model": "opencode/beam-free",
+      "via": "chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 109
+    },
+    {
+      "model": "opencode-go/beam-free",
+      "via": "next in chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 94
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "next in chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 97
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": false,
+  "verify": {
+    "ok": false,
+    "reason": "provider error"
+  },
+  "elapsedMs": 300,
+  "at": "2026-12-08T13:45:45.382Z"
+}

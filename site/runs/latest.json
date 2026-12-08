@@ -1,16 +1,49 @@
 {
-  "slug": "tansy-newt-nook-dqbh",
-  "title": "Tansy Newt Nook",
-  "stack": "vite",
-  "aesthetic": "sci-fi-terminal",
-  "model": "opencode/beam-free",
-  "modelVia": "chain",
-  "verifyLine": null,
+  "slug": "rowan-tern-roundhouse-55wk",
+  "title": "Rowan Tern Roundhouse",
+  "stack": "html",
+  "aesthetic": "pixel-art",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "next in chain",
+  "modelsTried": [
+    "opencode/beam-free",
+    "opencode-go/beam-free",
+    "opencode-go/deepseek-v4.1-flash#high"
+  ],
+  "attempts": [
+    {
+      "model": "opencode/beam-free",
+      "via": "chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 109
+    },
+    {
+      "model": "opencode-go/beam-free",
+      "via": "next in chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 94
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "next in chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 97
+    }
+  ],
   "buildPassed": false,
   "verify": {
     "ok": false,
-    "reason": "index.html missing"
+    "reason": "provider error"
   },
-  "elapsedMs": 105,
-  "at": "2026-12-08T01:01:01.638Z"
+  "elapsedMs": 300,
+  "at": "2026-12-08T13:45:45.383Z"
 }

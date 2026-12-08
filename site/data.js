@@ -7509,6 +7509,37 @@ export const projects = [
     "lastError": "index.html missing",
     "retries": 2,
     "lastModel": "opencode/beam-free"
+  },
+  {
+    "slug": "rowan-tern-roundhouse-55wk",
+    "title": "Rowan Tern Roundhouse",
+    "category": "game",
+    "stack": "html",
+    "stackReason": "keyword html (game)",
+    "aesthetic": "pixel-art",
+    "theme": "typography",
+    "constraints": [
+      "single HTML file if html stack, single component if vite",
+      "no external fonts — system fonts only"
+    ],
+    "description": "Stable seabirds in a spinning roundhouse.",
+    "features": [
+      "tern stalls",
+      "spin schedule",
+      "harbor score"
+    ],
+    "tags": [
+      "terns",
+      "roundhouse",
+      "game"
+    ],
+    "status": "needs-iteration",
+    "deployed": false,
+    "createdAt": "2026-12-08T13:45:45.071Z",
+    "updatedAt": "2026-12-08T13:45:45.381Z",
+    "buildPassed": false,
+    "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 237, done: 227, counts: {"done":227,"needs-human":9,"needs-iteration":1} };
+export const stats = { total: 238, done: 227, counts: {"done":227,"needs-human":9,"needs-iteration":2} };
