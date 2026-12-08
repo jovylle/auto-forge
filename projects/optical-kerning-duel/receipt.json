@@ -1,0 +1,61 @@
+{
+  "slug": "optical-kerning-duel",
+  "title": "Optical Kerning Duel",
+  "stack": "html",
+  "stackReason": "keyword html (game)",
+  "aesthetic": "japanese-minimal",
+  "theme": "typography",
+  "constraints": [
+    "single HTML file if html stack, single component if vite",
+    "3 colors max (plus black/white)"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "next in chain",
+  "attempts": [
+    {
+      "model": "opencode/beam-free",
+      "via": "chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 5064
+    },
+    {
+      "model": "opencode-go/beam-free",
+      "via": "next in chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 3355
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "next in chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 1913136
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "A single-file Japanese-minimal kerning duel: drag glyph pairs into optical balance, score by canvas pixel diff, play the daily seeded three-pair set, stamp a local leaderboard, and download or copy a share card.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drag letters to set optical spacing",
+      "Pixel-diff scoring against a master kerning",
+      "Daily pair challenges with a leaderboard",
+      "Shareable spacing scorecard"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 1921555,
+  "at": "2026-12-08T14:24:10.037Z"
+}

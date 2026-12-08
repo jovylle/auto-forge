@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Kerning Duel — 光学カーニング勝負</title>
+<meta name="description" content="A daily typography duel. Nudge letter pairs into optical balance, scored by pixel diff against the master kerning.">
+<meta name="theme-color" content="#f0ece1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0ece1'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23b94a32'/%3E%3Cpath d='M11 21h10M16 11v10' stroke='%23f0ece1' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── palette: paper, ink, vermilion. nothing else. ───────────────────── */
+:root{
+  --paper:#f0ece1;
+  --ink:#1b1914;
+  --shu:#b94a32;
+  --line:rgba(27,25,20,.16);
+  --line-soft:rgba(27,25,20,.08);
+  --soft:rgba(27,25,20,.55);
+  --faint:rgba(27,25,20,.36);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100svh;
+  background:
+    radial-gradient(120% 85% at 50% 0%,rgba(27,25,20,0) 55%,rgba(27,25,20,.055) 100%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--jp);
+  font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:1px solid var(--shu);outline-offset:3px}
+.grain{
+  position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(27,25,20,.06) .55px,transparent .65px);
+  background-size:3px 3px;
+}
+.rail{
+  position:fixed;left:20px;top:50%;z-index:2;margin:0;
+  transform:translateY(-50%);
+  writing-mode:vertical-rl;
+  font-size:9px;letter-spacing:.55em;color:var(--faint);
+  user-select:none;
+}
+.shell{
+  position:relative;z-index:1;
+  width:min(1120px,100%);
+  margin:0 auto;
+  padding:clamp(20px,4vw,54px) clamp(18px,5vw,64px) 26px;
+}
+
+/* ── masthead ────────────────────────────────────────────────────────── */
+.masthead{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:clamp(12px,2vw,18px);min-width:0}
+.seal{
+  flex:none;width:46px;height:46px;display:grid;place-items:center;
+  background:var(--shu);color:var(--paper);
+  font-family:var(--jp);font-size:22px;font-weight:600;line-height:1;
+  border-radius:2px;transform:rotate(-2.5deg);
+  box-shadow:inset 0 0 0 1px rgba(240,236,225,.22);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.brand:hover .seal{transform:rotate(1deg)}
+.brand h1{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(26px,3.5vw,42px);line-height:.98;letter-spacing:-.015em;
+}
+.brand h1 em{font-style:italic;color:var(--shu)}
+.jp{margin:7px 0 0;font-size:9px;letter-spacing:.42em;color:var(--soft)}
+.daily{
+  display:flex;flex-direction:column;align-items:flex-end;gap:3px;
+  text-align:right;padding-top:3px;white-space:nowrap;
+}
+.daily .k{font-size:9px;letter-spacing:.34em;color:var(--soft)}
+.daily strong{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.02em}
+.daily .best{font-size:9px;letter-spacing:.26em;color:var(--shu)}
+
+/* ── stage ───────────────────────────────────────────────────────────── */
+.play{margin-top:clamp(20px,3vw,32px);padding-bottom:clamp(22px,4vw,34px)}
+.stage-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.kicker{font-size:9px;letter-spacing:.34em;color:var(--soft);text-transform:uppercase}
+.timer{font-family:var(--serif);font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:color .3s}
+.timer.low{color:var(--shu)}
+.stage{
+  position:relative;height:clamp(248px,34vw,392px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;background:transparent;
+}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage[data-phase="aim"] canvas{cursor:ew-resize}
+.stage[data-phase="aim"] canvas.dragging{cursor:grabbing}
+.corner{position:absolute;width:10px;height:10px;border:1px solid rgba(27,25,20,.34);pointer-events:none}
+.corner.tl{top:8px;left:8px;border-right:0;border-bottom:0}
+.corner.br{bottom:8px;right:8px;border-left:0;border-top:0}
+
+.overlay{position:absolute;inset:0;z-index:2}
+.overlay.intro{
+  display:grid;place-items:center;padding:18px;
+  background:rgba(240,236,225,.87);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  text-align:center;overflow:auto;
+}
+.intro-box{max-width:470px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.ovl-jp{margin:0 0 8px;font-size:9px;letter-spacing:.5em;color:var(--shu)}
+.intro h2{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(25px,3.8vw,40px);line-height:1.04;letter-spacing:-.01em;
+}
+.intro h2 em{font-style:italic;color:var(--shu)}
+.ovl-copy{
+  margin:12px auto 16px;max-width:400px;
+  font-size:11px;line-height:1.75;color:var(--soft);
+}
+.ovl-note{margin:12px 0 0;font-size:8px;letter-spacing:.26em;color:var(--faint)}
+.overlay.score{
+  display:flex;align-items:flex-end;cursor:pointer;
+  opacity:0;transition:opacity .35s ease;
+}
+.overlay.score.show{opacity:1}
+.score-card{
+  width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;
+  gap:16px;padding:14px clamp(14px,3vw,26px);
+  border-top:1px solid var(--line);
+  background:rgba(240,236,225,.94);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  animation:slideUp .4s cubic-bezier(.2,.8,.2,1) both;
+}
+.sc-left{min-width:0}
+.sc-left .kicker{color:var(--shu)}
+.sc-diff{margin:4px 0 0;font-size:10px;letter-spacing:.03em;color:var(--soft)}
+.sc-diff b{font-weight:400;color:var(--ink)}
+.sc-score{display:flex;align-items:baseline;gap:5px}
+.sc-score b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:.8}
+.sc-score span{font-size:9px;letter-spacing:.2em;color:var(--soft)}
+.sc-next{font-size:9px;letter-spacing:.22em;color:var(--shu);white-space:nowrap}
+.sc-next span{display:inline-block;margin-left:2px;transition:transform .25s}
+.overlay.score:hover .sc-next span{transform:translateX(4px)}
+
+.timebar{height:2px;background:rgba(27,25,20,.1);overflow:hidden}
+.timebar i{display:block;width:100%;height:100%;background:var(--shu);transform-origin:0 50%}
+
+.controls{display:flex;align-items:center;gap:18px;margin-top:16px}
+.readout{display:flex;flex-direction:column;gap:2px;min-width:118px}
+.readout div{display:flex;align-items:baseline;gap:7px}
+.readout b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.readout .unit{font-size:9px;letter-spacing:.12em;color:var(--soft)}
+.readout.neutral .unit{visibility:hidden}
+.hint{flex:1;margin:0;text-align:center;font-size:9px;letter-spacing:.1em;color:var(--faint)}
+.hint kbd{
+  font-family:var(--serif);font-size:10px;color:var(--soft);
+  border:1px solid var(--line);padding:0 4px;border-radius:2px;
+  background:rgba(27,25,20,.03);
+}
+.lock{min-width:152px;justify-content:center}
+
+/* ── buttons ─────────────────────────────────────────────────────────── */
+.btn{
+  appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  font-family:var(--jp);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:0;cursor:pointer;
+  transition:background .25s ease,color .25s ease,transform .18s ease,border-color .25s ease;
+}
+.btn span{font-size:12px;opacity:.6;letter-spacing:0}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--shu);border-color:var(--shu);color:var(--paper)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.32;pointer-events:none}
+
+/* ── results ─────────────────────────────────────────────────────────── */
+.results{margin-top:clamp(24px,4vw,38px);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.res-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  padding-bottom:13px;border-bottom:1px solid var(--line);
+}
+.res-head h2{
+  margin:5px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(28px,4.4vw,46px);line-height:1;letter-spacing:-.01em;
+}
+.res-head h2 em{font-style:italic;color:var(--shu)}
+.res-date{font-size:9px;letter-spacing:.26em;color:var(--soft);white-space:nowrap}
+.res-total{display:flex;align-items:flex-end;gap:12px;margin:26px 0 4px}
+.res-total .num{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(84px,15vw,164px);line-height:.78;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+}
+.res-total .den{font-family:var(--serif);font-size:21px;color:var(--soft);padding-bottom:8px}
+.res-total-label{margin:0;font-size:8px;letter-spacing:.32em;color:var(--soft)}
+.res-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.res-list li{
+  display:grid;grid-template-columns:56px minmax(60px,1fr) 52px 82px;
+  align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);
+}
+.r-pair{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:.01em}
+.r-bar{position:relative;height:2px;background:rgba(27,25,20,.1)}
+.r-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--shu);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.r-score{font-family:var(--serif);font-size:24px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.r-diff{font-size:8px;letter-spacing:.1em;color:var(--soft);text-align:right}
+
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.panel{border:1px solid var(--line);padding:20px;background:rgba(240,236,225,.4)}
+.panel h3{margin:0 0 14px;font-size:9px;font-weight:400;letter-spacing:.3em;color:var(--soft)}
+.stamp-row{display:flex;gap:10px;align-items:stretch}
+#nameInput{
+  width:88px;flex:none;border:0;border-bottom:1px solid var(--ink);
+  background:transparent;color:var(--ink);border-radius:0;
+  font-family:var(--serif);font-size:23px;letter-spacing:.18em;text-align:center;
+  text-transform:uppercase;padding:3px 0 4px;
+}
+#nameInput:focus{outline:none;border-bottom-color:var(--shu)}
+.stamp-row .btn{flex:1}
+.stamp-note{margin:12px 0 0;font-size:8px;letter-spacing:.12em;color:var(--faint)}
+.board-list{list-style:none;margin:0;padding:0;min-height:38px}
+.board-list li{
+  display:flex;align-items:baseline;gap:10px;
+  padding:6px 0;border-bottom:1px solid var(--line-soft);
+  font-size:11px;letter-spacing:.1em;
+}
+.board-list li:last-child{border-bottom:0}
+.b-rank{width:22px;flex:none;font-family:var(--serif);font-size:13px;color:var(--soft)}
+.b-name{letter-spacing:.2em;font-size:10px}
+.b-dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-3px)}
+.b-score{font-family:var(--serif);font-size:18px;line-height:1;font-variant-numeric:tabular-nums}
+.board-list li.me .b-name,.board-list li.me .b-score{color:var(--shu)}
+.board-empty{color:var(--faint);font-size:10px;letter-spacing:.06em;border:0!important;padding:10px 0!important}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+.foot{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  margin-top:clamp(24px,4vw,40px);padding-top:12px;border-top:1px solid var(--line);
+  font-size:8px;letter-spacing:.2em;color:var(--faint);
+}
+
+/* ── share modal ─────────────────────────────────────────────────────── */
+body.modal-open{overflow:hidden}
+.modal{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;
+  background:rgba(27,25,20,.56);animation:fade .25s ease both;
+}
+.modal-card{
+  width:min(420px,100%);max-height:calc(100svh - 36px);overflow:auto;
+  background:var(--paper);padding:12px;
+  border:1px solid rgba(240,236,225,.24);
+  box-shadow:0 30px 80px rgba(27,25,20,.3);
+  animation:rise .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.modal canvas{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.modal-actions .btn{flex:1;padding:10px 10px;font-size:9px;letter-spacing:.14em;white-space:nowrap}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{50%{opacity:.22}}
+.timebar.urgent i{animation:pulse .8s ease-in-out infinite}
+
+/* ── mobile ──────────────────────────────────────────────────────────── */
+@media (max-width:720px){
+  .rail{display:none}
+  .res-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .shell{padding:18px 16px 22px}
+  .masthead{padding-bottom:14px;gap:10px}
+  .brand{gap:11px}
+  .seal{width:38px;height:38px;font-size:18px}
+  .brand h1{font-size:27px}
+  .jp{letter-spacing:.3em;font-size:8px;margin-top:5px}
+  .daily strong{font-size:12px}
+  .daily .k,.daily .best{font-size:8px;letter-spacing:.2em}
+  .stage{height:clamp(248px,60vw,330px)}
+  .overlay.intro{padding:14px}
+  .intro h2{font-size:25px}
+  .ovl-copy{font-size:10px;line-height:1.65;margin:8px auto 12px;max-width:310px}
+  .ovl-note{display:none}
+  .controls{flex-wrap:wrap;row-gap:12px}
+  .readout{flex:1;min-width:auto}
+  .hint{order:3;flex-basis:100%;text-align:left;letter-spacing:.04em;line-height:1.7}
+  .lock{min-width:138px}
+  .res-list li{grid-template-columns:34px 1fr 40px 64px;gap:8px}
+  .r-diff{font-size:7px;letter-spacing:.02em}
+  .r-score{font-size:22px}
+  .r-pair{font-size:23px}
+  .res-total{margin-top:20px}
+  .panel{padding:15px}
+  .score-card{gap:9px}
+  .sc-diff{font-size:9px}
+  .sc-next{font-size:8px;letter-spacing:.12em}
+  .res-head h2{font-size:27px}
+  .res-actions .btn{width:100%}
+  .res-date{font-size:8px}
+  .foot{font-size:7px;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<p class="rail" aria-hidden="true">間 ・ 余白 ・ 呼吸</p>
+
+<main class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">組</span>
+      <div>
+        <h1>Optical Kerning<br><em>Duel</em></h1>
+        <p class="jp">光学カーニング勝負</p>
+      </div>
+    </div>
+    <div class="daily">
+      <span class="k">DAILY DUEL</span>
+      <strong id="dateLabel">—</strong>
+      <span class="best" id="bestLabel">BEST —</span>
+    </div>
+  </header>
+
+  <section class="play" id="playView" aria-label="Optical kerning game">
+    <div class="stage-head">
+      <span class="kicker" id="roundLabel">PAIR 01 / 03</span>
+      <span class="timer" id="timerLabel">20.0s</span>
+    </div>
+
+    <div class="stage" id="stageWrap" data-phase="intro">
+      <canvas id="stage" aria-label="Letter pair. Drag horizontally to adjust the spacing."></canvas>
+      <i class="corner tl" aria-hidden="true"></i>
+      <i class="corner br" aria-hidden="true"></i>
+
+      <div class="overlay intro" id="introOverlay">
+        <div class="intro-box">
+          <p class="ovl-jp">一対の余白</p>
+          <h2>Set the space.<br><em>Feel the balance.</em></h2>
+          <p class="ovl-copy">Three pairs, twenty seconds each. Nudge the letters until the spacing feels right, then lock it in. Scored by pixel diff against the master kerning.</p>
+          <button class="btn solid" id="startBtn">Begin the duel <span>始</span></button>
+          <p class="ovl-note">drag · ← → · enter</p>
+        </div>
+      </div>
+
+      <div class="overlay score" id="scoreOverlay" hidden role="status" aria-live="polite">
+        <div class="score-card">
+          <div class="sc-left">
+            <span class="kicker" id="ovKicker">PAIR 01 · SET</span>
+            <p class="sc-diff">Δ <b id="ovDiff">0</b> px · <span id="ovGap">—</span> off master</p>
+          </div>
+          <div class="sc-score"><b id="ovScore">0</b><span>pts</span></div>
+          <div class="sc-next">next <span>→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timebar"><i id="timeBar"></i></div>
+
+    <div class="controls">
+      <div class="readout">
+        <span class="kicker">SPACING</span>
+        <div><b id="gapVal">+0.0</b><span class="unit">px</span></div>
+      </div>
+      <p class="hint">drag the letters · <kbd>←</kbd> <kbd>→</kbd> to nudge · <kbd>↵</kbd> to lock</p>
+      <button class="btn lock" id="lockBtn" disabled>Lock it <span>決</span></button>
+    </div>
+  </section>
+
+  <section class="results" id="resultView" hidden aria-label="Daily duel results">
+    <div class="res-head">
+      <div>
+        <p class="kicker">本日の勝負 · DAILY DUEL</p>
+        <h2>Your spacing <em>scorecard</em></h2>
+      </div>
+      <span class="res-date" id="resDate">—</span>
+    </div>
+
+    <div class="res-total">
+      <span class="num" id="resTotal">0</span>
+      <span class="den">/ 300</span>
+    </div>
+    <p class="res-total-label">TOTAL OPTICAL SCORE · LOWER Δ IS BETTER</p>
+
+    <ul class="res-list" id="resList"></ul>
+
+    <div class="res-grid">
+      <div class="panel">
+        <h3>刻む · STAMP THE DAILY BOARD</h3>
+        <div class="stamp-row">
+          <input id="nameInput" maxlength="3" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Your initials" value="YOU">
+          <button class="btn solid" id="stampBtn">Stamp score</button>
+        </div>
+        <p class="stamp-note" id="stampNote">3 letters · kept on this device</p>
+      </div>
+      <div class="panel">
+        <h3>本日順位 · TODAY’S BOARD</h3>
+        <ol class="board-list" id="boardList"></ol>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn" id="againBtn">もう一度 · Play again</button>
+      <button class="btn solid" id="shareBtn">Share scorecard</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>光学カーニング · A DAILY SPACING STUDY</span>
+    <span id="footBest"></span>
+  </footer>
+</main>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Share scorecard">
+    <canvas id="shareCanvas" width="1080" height="1350"></canvas>
+    <div class="modal-actions">
+      <button class="btn solid" id="dlBtn">Download PNG</button>
+      <button class="btn" id="copyBtn">Copy text</button>
+      <button class="btn" id="closeShare">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── constants ─────────────────────────────────────────────────────── */
+  var FONT = '"Instrument Serif", "Shippori Mincho", Georgia, serif';
+  var JPFONT = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
+  var INK = '#1b1914';
+  var PAPER = '#f0ece1';
+  var SHU = '#b94a32';
+  var ROUNDS = 3;
+  var ROUND_MS = 20000;
+  var REF_SHIFT = 0.05; // em shift used to calibrate the pixel diff
+  var NAME_KEY = 'okd.name.v1';
+
+  // curated pairs: [left glyph, right glyph, master ink-gap in em]
+  var PAIRS = [
+    ['A', 'V', -0.060],
+    ['A', 'W', -0.050],
+    ['A', 'T', -0.055],
+    ['T', 'A', -0.050],
+    ['L', 'T', -0.060],
+    ['L', 'Y', -0.055],
+    ['T', 'o', -0.020],
+    ['W', 'a', -0.025],
+    ['Y', 'o', -0.035],
+    ['P', 'A', -0.045],
+    ['V', 'A', -0.060],
+    ['F', 'o', -0.020],
+    ['K', 'e', -0.015],
+    ['R', 'y', -0.020],
+    ['T', 'y', -0.030],
+    ['N', 'A', -0.040]
+  ];
+
+  /* ── elements ──────────────────────────────────────────────────────── */
+  function $(id) { return document.getElementById(id); }
+  var playView = $('playView');
+  var resultView = $('resultView');
+  var stage = $('stage');
+  var stageWrap = $('stageWrap');
+  var ctx = stage.getContext('2d');
+  var introOverlay = $('introOverlay');
+  var startBtn = $('startBtn');
+  var scoreOverlay = $('scoreOverlay');
+  var ovKicker = $('ovKicker');
+  var ovScore = $('ovScore');
+  var ovDiff = $('ovDiff');
+  var ovGap = $('ovGap');
+  var roundLabel = $('roundLabel');
+  var timerLabel = $('timerLabel');
+  var timeBar = $('timeBar');
+  var timeWrap = timeBar.parentElement;
+  var gapVal = $('gapVal');
+  var readoutEl = document.querySelector('.readout');
+  var lockBtn = $('lockBtn');
+  var dateLabel = $('dateLabel');
+  var bestLabel = $('bestLabel');
+  var resDate = $('resDate');
+  var resTotal = $('resTotal');
+  var resList = $('resList');
+  var boardList = $('boardList');
+  var nameInput = $('nameInput');
+  var stampBtn = $('stampBtn');
+  var stampNote = $('stampNote');
+  var againBtn = $('againBtn');
+  var shareBtn = $('shareBtn');
+  var shareModal = $('shareModal');
+  var shareCanvas = $('shareCanvas');
+  var dlBtn = $('dlBtn');
+  var copyBtn = $('copyBtn');
+  var closeShare = $('closeShare');
+  var footBest = $('footBest');
+
+  /* ── daily identity ────────────────────────────────────────────────── */
+  var now = new Date();
+  var dateKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  var dateText = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+  var boardKey = 'okd.board.v1.' + dateKey;
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function hashString(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildPairs() {
+    var rng = mulberry32(hashString(dateKey + '::optical-kerning'));
+    var pool = PAIRS.slice();
+    var picks = [];
+    while (picks.length < ROUNDS && pool.length) {
+      // prefer pairs that share no glyph with what is already picked
+      var candidates = pool.filter(function (p) {
+        return !picks.some(function (q) {
+          return p[0] === q[0] || p[0] === q[1] || p[1] === q[0] || p[1] === q[1];
+        });
+      });
+      if (!candidates.length) candidates = pool;
+      var pick = candidates[Math.floor(rng() * candidates.length)];
+      pool.splice(pool.indexOf(pick), 1);
+      picks.push(pick);
+    }
+    return picks.map(function (p) {
+      var master = p[2];
+      var sign = rng() < 0.5 ? -1 : 1;
+      var mag = 0.05 + rng() * 0.09;
+      var start = Math.max(-0.19, Math.min(0.32, master + sign * mag));
+      return { a: p[0], b: p[1], master: master, start: start };
+    });
+  }
+
+  /* ── state ─────────────────────────────────────────────────────────── */
+  var state = {
+    phase: 'intro',
+    pairs: [],
+    index: 0,
+    gapEm: 0,
+    results: [],
+    total: 0,
+    last: null,
+    stampT: null,
+    w: 0,
+    h: 0,
+    dpr: 1,
+    fontPx: 120,
+    entryStart: 0,
+    entryDone: false,
+    dragging: null
+  };
+
+  var rafId = 0;
+  var lockTimer = 0;
+  var roundStart = 0;
+  var measureCache = new Map();
+  var offA = document.createElement('canvas');
+  var offB = document.createElement('canvas');
+  var offC = document.createElement('canvas');
+
+  /* ── measurement & drawing ─────────────────────────────────────────── */
+  function measure(ch, F) {
+    var key = F + '|' + ch;
+    var cached = measureCache.get(key);
+    if (cached) return cached;
+    ctx.font = F + 'px ' + FONT;
+    var t = ctx.measureText(ch);
+    var bl = typeof t.actualBoundingBoxLeft === 'number' ? t.actualBoundingBoxLeft : 0;
+    var br = typeof t.actualBoundingBoxRight === 'number' ? t.actualBoundingBoxRight : t.width;
+    var asc = typeof t.actualBoundingBoxAscent === 'number' ? t.actualBoundingBoxAscent : F * 0.72;
+    var desc = Math.abs(typeof t.actualBoundingBoxDescent === 'number' ? t.actualBoundingBoxDescent : 0);
+    var m = { bl: bl, w: bl + br, asc: asc, desc: desc };
+    measureCache.set(key, m);
+    return m;
+  }
+
+  function glyphs(pair, F) {
+    var a = measure(pair.a, F);
+    var b = measure(pair.b, F);
+    return { a: a, b: b, asc: Math.max(a.asc, b.asc), desc: Math.max(a.desc, b.desc) };
+  }
+
+  function paintPair(g, pair, gapEm, F, baseY, color, alpha, inkLeft) {
+    var A = measure(pair.a, F);
+    var B = measure(pair.b, F);
+    var gap = gapEm * F;
+    g.save();
+    g.globalAlpha = Math.max(0, Math.min(1, alpha));
+    g.fillStyle = color;
+    g.font = F + 'px ' + FONT;
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    g.fillText(pair.a, inkLeft + A.bl, baseY);
+    g.fillText(pair.b, inkLeft + A.w + gap + B.bl, baseY);
+    g.restore();
+  }
+
+  function gapLeft(pair, gapEm, F, w) {
+    var m = glyphs(pair, F);
+    return (w - (m.a.w + gapEm * F + m.b.w)) / 2;
+  }
+
+  function draw(entry) {
+    if (!state.w || !state.h) return;
+    var pair = state.pairs[state.index];
+    if (!pair) return;
+    var F = state.fontPx;
+    var m = glyphs(pair, F);
+    var base = state.h / 2 + (m.asc - m.desc) / 2;
+
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    ctx.clearRect(0, 0, state.w, state.h);
+
+    // hairline floor with end ticks
+    var floorY = Math.min(state.h - 14, base + Math.max(12, F * 0.14));
+    ctx.save();
+    ctx.strokeStyle = 'rgba(27,25,20,.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(state.w * 0.07, floorY + 0.5);
+    ctx.lineTo(state.w * 0.93, floorY + 0.5);
+    ctx.moveTo(state.w * 0.07, floorY - 4);
+    ctx.lineTo(state.w * 0.07, floorY + 5);
+    ctx.moveTo(state.w * 0.93, floorY - 4);
+    ctx.lineTo(state.w * 0.93, floorY + 5);
+    ctx.stroke();
+    ctx.restore();
+
+    if (state.phase === 'intro' || entry <= 0) return;
+
+    ctx.save();
+    ctx.translate(0, (1 - entry) * F * 0.06);
+    if (state.phase === 'lock' && state.last) {
+      paintPair(ctx, pair, state.last.master, F, base, SHU, 0.42 * entry, gapLeft(pair, state.last.master, F, state.w));
+    }
+    paintPair(ctx, pair, state.gapEm, F, base, INK, entry, gapLeft(pair, state.gapEm, F, state.w));
+    ctx.restore();
+  }
+
+  function layout() {
+    if (playView.hidden) return;
+    var rect = stageWrap.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    state.w = rect.width;
+    state.h = rect.height;
+    state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    stage.width = Math.round(rect.width * state.dpr);
+    stage.height = Math.round(rect.height * state.dpr);
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    state.fontPx = Math.min(rect.width * 0.34, rect.height * 0.76);
+    measureCache.clear();
+    updateGapReadout();
+    draw(state.phase === 'intro' ? 0 : 1);
+  }
+
+  /* ── scoring: render twice, compare ink pixels ─────────────────────── */
+  function renderOff(cv, pair, gapEm, F, w, h) {
+    cv.width = Math.max(1, Math.round(w));
+    cv.height = Math.max(1, Math.round(h));
+    var g = cv.getContext('2d', { willReadFrequently: true });
+    g.clearRect(0, 0, cv.width, cv.height);
+    var m = glyphs(pair, F);
+    var base = h / 2 + (m.asc - m.desc) / 2;
+    var left = (w - (m.a.w + gapEm * F + m.b.w)) / 2;
+    paintPair(g, pair, gapEm, F, base, '#000000', 1, left);
+  }
+
+  function diffPixels(a, b) {
+    var da = a.getContext('2d').getImageData(0, 0, a.width, a.height).data;
+    var db = b.getContext('2d').getImageData(0, 0, b.width, b.height).data;
+    var n = 0;
+    for (var i = 3; i < da.length; i += 4) {
+      if ((da[i] > 32) !== (db[i] > 32)) n++;
+    }
+    return n;
+  }
+
+  function computeScore(pair) {
+    var F = state.fontPx;
+    var w = state.w;
+    var h = state.h;
+    renderOff(offA, pair, state.gapEm, F, w, h);
+    renderOff(offB, pair, pair.master, F, w, h);
+    renderOff(offC, pair, pair.master + REF_SHIFT, F, w, h);
+    var dUser = diffPixels(offA, offB);
+    var dRef = Math.max(1, diffPixels(offB, offC));
+    var rel = dUser / dRef;
+    var score = Math.round(100 * (1 - rel / 4));
+    score = Math.max(0, Math.min(100, score));
+    return {
+      score: score,
+      diff: dUser,
+      gap: state.gapEm,
+      master: pair.master,
+      err: state.gapEm - pair.master
+    };
+  }
+
+  /* ── game flow ─────────────────────────────────────────────────────── */
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function updateGapReadout() {
+    if (state.phase === 'intro') {
+      gapVal.textContent = '—';
+      readoutEl.classList.add('neutral');
+      return;
+    }
+    readoutEl.classList.remove('neutral');
+    var px = state.gapEm * state.fontPx;
+    gapVal.textContent = (px >= 0 ? '+' : '−') + Math.abs(px).toFixed(1);
+  }
+
+  function setGapEm(v) {
+    state.gapEm = Math.max(-0.16, Math.min(0.42, v));
+    updateGapReadout();
+    if (state.phase === 'aim') draw(1);
+  }
+
+  function updateTimer(remain) {
+    timerLabel.textContent = (remain / 1000).toFixed(1) + 's';
+    timeBar.style.transform = 'scaleX(' + Math.max(0, remain / ROUND_MS) + ')';
+  }
+
+  function beginGame() {
+    resultView.hidden = true;
+    playView.hidden = false;
+    state.results = [];
+    state.total = 0;
+    state.stampT = null;
+    layout();
+    beginRound(0);
+  }
+
+  function beginRound(i) {
+    clearTimeout(lockTimer);
+    cancelAnimationFrame(rafId);
+    state.phase = 'aim';
+    stageWrap.setAttribute('data-phase', 'aim');
+    state.index = i;
+    state.last = null;
+    state.gapEm = state.pairs[i].start;
+    state.entryStart = performance.now();
+    state.entryDone = false;
+    roundStart = state.entryStart;
+
+    introOverlay.hidden = true;
+    scoreOverlay.hidden = true;
+    scoreOverlay.classList.remove('show');
+    lockBtn.disabled = false;
+    lockBtn.classList.remove('is-locked');
+    roundLabel.textContent = 'PAIR ' + String(i + 1).padStart(2, '0') + ' / 0' + ROUNDS;
+    timeWrap.classList.remove('urgent');
+    timerLabel.classList.remove('low');
+    timeBar.style.transform = 'scaleX(1)';
+    timerLabel.textContent = '20.0s';
+    updateGapReadout();
+    draw(0);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(t) {
+    if (state.phase !== 'aim') return;
+    var remain = Math.max(0, ROUND_MS - (t - roundStart));
+    updateTimer(remain);
+    timeWrap.classList.toggle('urgent', remain < 5000);
+    timerLabel.classList.toggle('low', remain < 5000);
+
+    var p = prefersReduced ? 1 : Math.min(1, (t - state.entryStart) / 520);
+    if (p < 1) {
+      draw(easeOutCubic(p));
+    } else if (!state.entryDone) {
+      state.entryDone = true;
+      draw(1);
+    }
+
+    if (remain <= 0) {
+      lockRound();
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function lockRound() {
+    if (state.phase !== 'aim') return;
+    state.phase = 'lock';
+    stageWrap.setAttribute('data-phase', 'lock');
+    cancelAnimationFrame(rafId);
+    lockBtn.disabled = true;
+    timerLabel.classList.remove('low');
+    timeWrap.classList.remove('urgent');
+    state.dragging = null;
+    stage.classList.remove('dragging');
+
+    var pair = state.pairs[state.index];
+    var res = computeScore(pair);
+    res.pair = pair;
+    state.last = res;
+    state.results[state.index] = res;
+    draw(1);
+    showScoreOverlay(res);
+    lockTimer = setTimeout(advance, 3000);
+  }
+
+  function showScoreOverlay(res) {
+    var note = res.score === 100 ? 'PERFECT' : res.score >= 80 ? 'CLOSE' : 'SET';
+    ovKicker.textContent = 'PAIR ' + String(state.index + 1).padStart(2, '0') + ' · ' + note;
+    ovScore.textContent = res.score;
+    ovDiff.textContent = res.diff.toLocaleString('en-US');
+    var px = res.err * state.fontPx;
+    ovGap.textContent = (px >= 0 ? '+' : '−') + Math.abs(px).toFixed(1) + ' px';
+    scoreOverlay.hidden = false;
+    requestAnimationFrame(function () { scoreOverlay.classList.add('show'); });
+  }
+
+  function advance() {
+    if (state.phase !== 'lock') return;
+    clearTimeout(lockTimer);
+    scoreOverlay.hidden = true;
+    scoreOverlay.classList.remove('show');
+    if (state.index + 1 < ROUNDS) beginRound(state.index + 1);
+    else showResults();
+  }
+
+  function animateTotal(target) {
+    if (prefersReduced) { resTotal.textContent = target; return; }
+    var t0 = performance.now();
+    (function step(t) {
+      var p = Math.min(1, (t - t0) / 800);
+      resTotal.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function showResults() {
+    state.phase = 'results';
+    stageWrap.setAttribute('data-phase', 'results');
+    cancelAnimationFrame(rafId);
+    timeWrap.classList.remove('urgent');
+    playView.hidden = true;
+    resultView.hidden = false;
+
+    var total = state.results.reduce(function (sum, r) { return sum + (r ? r.score : 0); }, 0);
+    state.total = total;
+    resDate.textContent = dateText;
+
+    resList.innerHTML = '';
+    state.results.forEach(function (r, i) {
+      if (!r) return;
+      var p = state.pairs[i];
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="r-pair">' + p.a + p.b + '</span>' +
+        '<span class="r-bar"><i data-w="' + r.score + '"></i></span>' +
+        '<span class="r-score">' + r.score + '</span>' +
+        '<span class="r-diff">Δ ' + r.diff.toLocaleString('en-US') + 'px</span>';
+      resList.appendChild(li);
+    });
+    requestAnimationFrame(function () {
+      Array.prototype.forEach.call(resList.querySelectorAll('.r-bar i'), function (bar) {
+        bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+    });
+
+    animateTotal(total);
+    resetStamp();
+    refreshBoard();
+    updateBest();
+  }
+
+  /* ── leaderboard ───────────────────────────────────────────────────── */
+  function readBoard() {
+    try {
+      var raw = localStorage.getItem(boardKey);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (e) { return e && typeof e.s === 'number'; })
+        .sort(function (a, b) { return b.s - a.s || (a.t || 0) - (b.t || 0); });
+    } catch (err) { return []; }
+  }
+
+  function writeBoard(arr) {
+    try { localStorage.setItem(boardKey, JSON.stringify(arr.slice(0, 30))); } catch (err) {}
+  }
+
+  function readName() {
+    try {
+      var n = (localStorage.getItem(NAME_KEY) || 'YOU').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3);
+      return n || 'YOU';
+    } catch (err) { return 'YOU'; }
+  }
+
+  function refreshBoard(highlightT) {
+    var board = readBoard();
+    boardList.innerHTML = '';
+    if (!board.length) {
+      var empty = document.createElement('li');
+      empty.className = 'board-empty';
+      empty.textContent = 'no scores yet — the ink is still wet';
+      boardList.appendChild(empty);
+      return;
+    }
+    board.slice(0, 10).forEach(function (e, i) {
+      var li = document.createElement('li');
+      if (highlightT != null && e.t === highlightT) li.className = 'me';
+
+      var rank = document.createElement('span');
+      rank.className = 'b-rank';
+      rank.textContent = String(i + 1).padStart(2, '0');
+
+      var name = document.createElement('span');
+      name.className = 'b-name';
+      name.textContent = String(e.n || 'YOU').slice(0, 3);
+
+      var dots = document.createElement('span');
+      dots.className = 'b-dots';
+
+      var score = document.createElement('span');
+      score.className = 'b-score';
+      score.textContent = e.s;
+
+      li.appendChild(rank);
+      li.appendChild(name);
+      li.appendChild(dots);
+      li.appendChild(score);
+      boardList.appendChild(li);
+    });
+  }
+
+  function updateBest() {
+    var board = readBoard();
+    var best = board.length ? Math.max.apply(null, board.map(function (e) { return e.s; })) : null;
+    bestLabel.textContent = best != null ? 'BEST ' + best : 'BEST —';
+    footBest.textContent = best != null ? '本日の最高 ' + best : '';
+  }
+
+  function resetStamp() {
+    stampBtn.disabled = false;
+    stampBtn.textContent = 'Stamp score';
+    stampNote.textContent = '3 letters · kept on this device';
+    nameInput.value = readName();
+    state.stampT = null;
+  }
+
+  /* ── share scorecard ───────────────────────────────────────────────── */
+  function drawShareCard() {
+    var W = 1080;
+    var H = 1350;
+    shareCanvas.width = W;
+    shareCanvas.height = H;
+    var g = shareCanvas.getContext('2d');
+
+    g.fillStyle = PAPER;
+    g.fillRect(0, 0, W, H);
+
+    var rng = mulberry32(424242);
+    g.fillStyle = 'rgba(27,25,20,.045)';
+    for (var i = 0; i < 2400; i++) {
+      g.fillRect(Math.floor(rng() * W), Math.floor(rng() * H), 1, 1);
+    }
+
+    g.strokeStyle = 'rgba(27,25,20,.25)';
+    g.lineWidth = 2;
+    g.strokeRect(50, 50, W - 100, H - 100);
+
+    // corner ticks
+    g.strokeStyle = 'rgba(27,25,20,.4)';
+    g.lineWidth = 3;
+    [[50, 50, 1, 1], [W - 50, 50, -1, 1], [50, H - 50, 1, -1], [W - 50, H - 50, -1, -1]].forEach(function (c) {
+      g.beginPath();
+      g.moveTo(c[0] + c[2] * 2, c[1] + c[3] * 22);
+      g.lineTo(c[0] + c[2] * 2, c[1] + c[3] * 2);
+      g.lineTo(c[0] + c[2] * 22, c[1] + c[3] * 2);
+      g.stroke();
+    });
+
+    // seal
+    g.fillStyle = SHU;
+    g.fillRect(86, 86, 66, 66);
+    g.fillStyle = PAPER;
+    g.font = '600 36px ' + JPFONT;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('組', 119, 122);
+
+    // header meta
+    g.textAlign = 'right';
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = INK;
+    g.font = '600 19px ' + JPFONT;
+    g.fillText('DAILY DUEL', 992, 104);
+    g.fillStyle = 'rgba(27,25,20,.6)';
+    g.font = '18px ' + JPFONT;
+    g.fillText(dateText, 992, 134);
+
+    var board = readBoard();
+    var rankIdx = state.stampT != null ? board.findIndex(function (e) { return e.t === state.stampT; }) : -1;
+    if (rankIdx >= 0) {
+      g.fillStyle = SHU;
+      g.font = '600 15px ' + JPFONT;
+      g.fillText('RANK ' + String(rankIdx + 1).padStart(2, '0') + ' · TODAY', 992, 164);
+    }
+
+    // title
+    g.textAlign = 'left';
+    g.fillStyle = INK;
+    g.font = '88px ' + FONT;
+    g.fillText('Optical Kerning', 86, 300);
+    g.fillStyle = SHU;
+    g.font = 'italic 88px ' + FONT;
+    g.fillText('Duel', 86, 392);
+    g.fillStyle = 'rgba(27,25,20,.55)';
+    g.font = '19px ' + JPFONT;
+    g.fillText('光学カーニング勝負', 88, 438);
+
+    // total
+    g.fillStyle = 'rgba(27,25,20,.5)';
+    g.font = '14px ' + JPFONT;
+    g.fillText('TOTAL OPTICAL SCORE', 88, 530);
+
+    g.fillStyle = INK;
+    g.font = '250px ' + FONT;
+    var scoreStr = String(state.total);
+    g.fillText(scoreStr, 80, 748);
+    var sw = g.measureText(scoreStr).width;
+    g.fillStyle = 'rgba(27,25,20,.5)';
+    g.font = '40px ' + FONT;
+    g.fillText('/ 300', 80 + sw + 22, 746);
+
+    g.strokeStyle = 'rgba(27,25,20,.18)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(88, 796);
+    g.lineTo(992, 796);
+    g.stroke();
+
+    // rows
+    state.results.forEach(function (r, i) {
+      if (!r) return;
+      var p = state.pairs[i];
+      var top = 852 + i * 116;
+      var baseY = top + 54;
+
+      g.strokeStyle = 'rgba(27,25,20,.12)';
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(330, top + 40);
+      g.lineTo(900, top + 40);
+      g.stroke();
+
+      paintPair(g, p, p.master, 80, baseY, INK, 1, 88);
+
+      g.fillStyle = 'rgba(27,25,20,.5)';
+      g.font = '13px ' + JPFONT;
+      g.textAlign = 'left';
+      g.fillText('PAIR 0' + (i + 1), 88, top + 86);
+
+      g.textAlign = 'right';
+      g.fillStyle = INK;
+      g.font = '46px ' + FONT;
+      g.fillText(String(r.score), 992, baseY);
+      g.fillStyle = 'rgba(27,25,20,.5)';
+      g.font = '13px ' + JPFONT;
+      g.fillText('Δ ' + r.diff.toLocaleString('en-US') + ' px', 992, top + 86);
+    });
+
+    // footer
+    g.textAlign = 'center';
+    g.fillStyle = INK;
+    g.font = 'italic 30px ' + FONT;
+    g.fillText('the space between is the design', 540, 1216);
+    g.fillStyle = 'rgba(27,25,20,.5)';
+    g.font = '14px ' + JPFONT;
+    g.fillText('OPTICAL KERNING DUEL · ' + dateText, 540, 1254);
+  }
+
+  async function openShare() {
+    shareBtn.disabled = true;
+    try {
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('100px "Instrument Serif"'),
+          document.fonts.load('italic 100px "Instrument Serif"'),
+          document.fonts.load('600 36px "Shippori Mincho"')
+        ]);
+      }
+    } catch (err) {}
+    drawShareCard();
+    shareModal.hidden = false;
+    document.body.classList.add('modal-open');
+    copyBtn.textContent = 'Copy text';
+    closeShare.focus();
+    shareBtn.disabled = false;
+  }
+
+  function closeModal() {
+    shareModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ── events ────────────────────────────────────────────────────────── */
+  startBtn.addEventListener('click', beginGame);
+
+  lockBtn.addEventListener('click', lockRound);
+  scoreOverlay.addEventListener('click', advance);
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (state.phase !== 'aim') return;
+    var rect = stage.getBoundingClientRect();
+    var dir = (e.clientX - rect.left) < rect.width / 2 ? -1 : 1;
+    state.dragging = { x: e.clientX, gap: state.gapEm, dir: dir };
+    stage.classList.add('dragging');
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (e.cancelable) e.preventDefault();
+  });
+
+  stage.addEventListener('pointermove', function (e) {
+    if (!state.dragging || state.phase !== 'aim') return;
+    var dx = e.clientX - state.dragging.x;
+    setGapEm(state.dragging.gap + (dx * state.dragging.dir) / state.fontPx);
+  });
+
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+    stage.addEventListener(type, function (e) {
+      if (!state.dragging) return;
+      state.dragging = null;
+      stage.classList.remove('dragging');
+      try {
+        if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!shareModal.hidden) {
+      if (e.key === 'Escape') closeModal();
+      return;
+    }
+    if (state.phase !== 'aim') return;
+    var step = 1 / state.fontPx;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setGapEm(state.gapEm - step * (e.shiftKey ? 5 : 1));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setGapEm(state.gapEm + step * (e.shiftKey ? 5 : 1));
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      lockRound();
+    }
+  });
+
+  nameInput.addEventListener('input', function () {
+    var v = nameInput.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3);
+    if (nameInput.value !== v) nameInput.value = v;
+  });
+
+  stampBtn.addEventListener('click', function () {
+    var name = (nameInput.value || 'YOU').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3) || 'YOU';
+    nameInput.value = name;
+    try { localStorage.setItem(NAME_KEY, name); } catch (err) {}
+
+    var board = readBoard();
+    var entry = { n: name, s: state.total, t: Date.now() };
+    board.push(entry);
+    board.sort(function (a, b) { return b.s - a.s || a.t - b.t; });
+    writeBoard(board);
+
+    state.stampT = entry.t;
+    stampBtn.disabled = true;
+    stampBtn.textContent = 'Stamped';
+    stampNote.textContent = '刻みました · on today’s board';
+    refreshBoard(entry.t);
+    updateBest();
+  });
+
+  againBtn.addEventListener('click', function () {
+    resultView.hidden = true;
+    playView.hidden = false;
+    state.results = [];
+    state.total = 0;
+    state.stampT = null;
+    layout();
+    beginRound(0);
+  });
+
+  shareBtn.addEventListener('click', openShare);
+  closeShare.addEventListener('click', closeModal);
+  shareModal.addEventListener('click', function (e) { if (e.target === shareModal) closeModal(); });
+
+  dlBtn.addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.download = 'optical-kerning-' + dateKey + '.png';
+    a.href = shareCanvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var pairsText = state.results.map(function (r, i) {
+      var p = state.pairs[i];
+      return p.a + p.b + ' ' + (r ? r.score : 0);
+    }).join(' · ');
+    var text = 'Optical Kerning Duel — ' + dateText + '\n' +
+      state.total + '/300 · ' + pairsText + '\n' +
+      'Can you set the space better?';
+    copyText(text).then(function () {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy text'; }, 1600);
+    });
+  });
+
+  /* ── boot ──────────────────────────────────────────────────────────── */
+  state.pairs = buildPairs();
+  state.gapEm = state.pairs[0].master;
+  dateLabel.textContent = dateText;
+  resDate.textContent = dateText;
+  nameInput.value = readName();
+  refreshBoard();
+  updateBest();
+  layout();
+  gapVal.textContent = '—';
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () {
+      if (!playView.hidden) layout();
+    }).observe(stageWrap);
+  } else {
+    window.addEventListener('resize', layout);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      measureCache.clear();
+      layout();
+    });
+  }
+})();
+</script>
+</body>
+</html>

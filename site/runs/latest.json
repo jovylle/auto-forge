@@ -1,8 +1,8 @@
 {
-  "slug": "rowan-tern-roundhouse-55wk",
-  "title": "Rowan Tern Roundhouse",
+  "slug": "optical-kerning-duel",
+  "title": "Optical Kerning Duel",
   "stack": "html",
-  "aesthetic": "pixel-art",
+  "aesthetic": "japanese-minimal",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "next in chain",
   "modelsTried": [
@@ -18,7 +18,7 @@
       "providerError": true,
       "noOutput": false,
       "reason": "provider error",
-      "elapsedMs": 109
+      "elapsedMs": 5064
     },
     {
       "model": "opencode-go/beam-free",
@@ -27,23 +27,22 @@
       "providerError": true,
       "noOutput": false,
       "reason": "provider error",
-      "elapsedMs": 94
+      "elapsedMs": 3355
     },
     {
       "model": "opencode-go/deepseek-v4.1-flash#high",
       "via": "next in chain",
-      "ok": false,
-      "providerError": true,
+      "ok": true,
+      "providerError": false,
       "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 97
+      "reason": null,
+      "elapsedMs": 1913136
     }
   ],
-  "buildPassed": false,
+  "buildPassed": true,
   "verify": {
-    "ok": false,
-    "reason": "provider error"
+    "ok": true
   },
-  "elapsedMs": 300,
-  "at": "2026-12-08T13:45:45.383Z"
+  "elapsedMs": 1921555,
+  "at": "2026-12-08T14:24:10.039Z"
 }

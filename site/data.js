@@ -7540,6 +7540,40 @@ export const projects = [
     "buildPassed": false,
     "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "optical-kerning-duel",
+    "title": "Optical Kerning Duel",
+    "category": "game",
+    "stack": "html",
+    "stackReason": "keyword html (game)",
+    "aesthetic": "japanese-minimal",
+    "theme": "typography",
+    "constraints": [
+      "single HTML file if html stack, single component if vite",
+      "3 colors max (plus black/white)"
+    ],
+    "description": "Nudge letter pairs into perfect optical spacing before the timer expires; scored by pixel diff.",
+    "features": [
+      "Drag letters to set optical spacing",
+      "Pixel-diff scoring against a master kerning",
+      "Daily pair challenges with a leaderboard",
+      "Shareable spacing scorecard"
+    ],
+    "tags": [
+      "typography",
+      "kerning",
+      "canvas",
+      "game",
+      "type"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-08T13:52:08.455Z",
+    "updatedAt": "2026-12-08T14:24:10.035Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 238, done: 227, counts: {"done":227,"needs-human":9,"needs-iteration":2} };
+export const stats = { total: 239, done: 228, counts: {"done":228,"needs-human":9,"needs-iteration":2} };
