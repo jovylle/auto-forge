@@ -3,11 +3,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { config, ROOT, PROJECTS_DIR, QUEUE_FILE, LOOP_FILE, HEALTH_FILE, SITE_DIR, LOGS_DIR, OPENCODE_BIN } from "./config.mjs";
+import { config, ROOT, PROJECTS_DIR, QUEUE_FILE, LOOP_FILE, SITE_DIR, LOGS_DIR, OPENCODE_BIN } from "./config.mjs";
 import { readQueue, writeQueue, updateProject, addProject, slugify } from "./lib/run.mjs";
 import { decideContinue, generateIdea } from "./lib/ideas.mjs";
 import { scaffold } from "./lib/scaffold.mjs";
 import { verify } from "./lib/verify.mjs";
+import { pickModelWithBreaker, recordHealth, isProviderFailure } from "./lib/health.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -24,80 +25,11 @@ function log(...a){ console.log(new Date().toISOString(), ...a); }
 // the current CLI lives at ~/.local/bin/opencode (v2.x). Cron PATH omits it, so use the absolute path.
 // (Constant now lives in config.mjs so lib/claude.mjs uses the same binary.)
 
-// ——— health / circuit breaker ———
-function loadHealth() {
-  try { return JSON.parse(fs.readFileSync(HEALTH_FILE, "utf8")); } catch { return {}; }
-}
-function saveHealth(h) { fs.writeFileSync(HEALTH_FILE, JSON.stringify(h, null, 2)); }
-// Quota walls and delisted ids are hard facts about a model, not quality
-// verdicts: one is enough to skip it. A free quota resets daily, so a hard
-// fail expires after 20h instead of riding the 3-day cooldown.
-const HARD_FAIL = /Free usage limit reached|Model unavailable/i;
-const HARD_FAIL_TTL_MS = 20 * 3600 * 1000;
-function isDemoted(model, health) {
-  const e = health[model];
-  if (!e) return false;
-  if (!e.lastFail) return false;
-  const age = Date.now() - new Date(e.lastFail).getTime();
-  if (HARD_FAIL.test(e.lastError || "")) return age < HARD_FAIL_TTL_MS;
-  if (e.failStreak < config.models.breakerFails) return false;
-  return age < config.models.breakerCooldownMs;
-}
-function recordHealth(model, ok, errSnippet="") {
-  const h = loadHealth();
-  if (!h[model]) h[model] = { failStreak: 0, lastFail: null, lastError: "" };
-  if (ok) { h[model].failStreak = 0; h[model].lastError = ""; }
-  else if (INFRA_NO_FAULT.some(re => re.test(errSnippet || ""))) {
-    // Environment/config breakage, not model quality (Oct-10 wedged v2 daemon,
-    // Oct-16 v2-migrated opencode.jsonc): stamp for visibility but don't punish.
-    h[model].lastFail = new Date().toISOString();
-    h[model].lastError = ("[infra-no-fault] " + errSnippet).slice(0,400);
-  }
-  else { h[model].failStreak = (h[model].failStreak||0)+1; h[model].lastFail = new Date().toISOString(); h[model].lastError = errSnippet.slice(0,400); }
-  saveHealth(h);
-  return h;
-}
-// Error signatures that mean "the machine is broken", never "the model failed".
-// Nov-06: "Model unavailable" is a model-level fact (the provider delisted that id),
-// not an environment fact — it used to sit in the no-fault list, which meant failStreak
-// never incremented and isDemoted could never fire for the one failure it guards.
-const INFRA_NO_FAULT = [
-  /Configuration is invalid/i,                                   // opencode.jsonc v1/v2 mismatch
-  /Timed out waiting for the background service to start/i,      // wedged opencode daemon
-  /API key has expired|api_key_expired/i,                        // dead credential, not model quality
-  /^preflight timeout$/,                                         // cold-start slowness, not a model verdict
-];
-function pickModelWithBreaker(avoid = []) {
-  const chain = config.models.buildChain;
-  const h = loadHealth();
-  const live = chain.filter(m => !avoid.includes(m) && !isDemoted(m, h));
-  if (live.length) return { model: live[0], via: avoid.length ? "next in chain" : "chain" };
-  // nothing live and un-avoided — take the chain member that failed longest ago
-  const pool = chain.filter(m => !avoid.includes(m));
-  const cands = [...(pool.length ? pool : chain)].sort((a, b) =>
-    (h[a]?.lastFail ? Date.parse(h[a].lastFail) : 0) - (h[b]?.lastFail ? Date.parse(h[b].lastFail) : 0));
-  return { model: cands[0], via: "all demoted — oldest fail" };
-}
-
-async function preflightPing(model) {
-  // 1-token ping to check liveness, timeout fast
-  const bin = OPENCODE_BIN;
-  const flags = ["run", "ping", "--auto", "--agent", "build", "--format", "json", "--model", model];
-  return new Promise((resolve)=>{
-    const p = spawn(bin, flags, { cwd: ROOT, env: { ...process.env, PATH: `${process.env.HOME}/.opencode/bin:${process.env.PATH}` }, stdio: ["ignore","pipe","pipe"] });
-    let out="", err="";
-    const to = setTimeout(()=>{ try{p.kill("SIGKILL")}catch{}; resolve({ ok:false, reason:"preflight timeout"}); }, config.models.preflightTimeoutMs);
-    p.stdout.on("data", d=> out+=d);
-    p.stderr.on("data", d=> err+=d);
-    p.on("close", code=>{
-      clearTimeout(to);
-      if (code===0 || out.includes("ping") || out.includes("pong")) resolve({ ok:true });
-      else if (out.includes("UnknownError") || err.includes("UnknownError")) resolve({ ok:false, reason: out.slice(0,300) || err.slice(0,300) });
-      else resolve({ ok: code===0, reason: err.slice(0,300) });
-    });
-    p.on("error", e=>{ clearTimeout(to); resolve({ ok:false, reason:String(e).slice(0,200)}); });
-  });
-}
+// Model health, circuit breaker and failure classification live in lib/health.mjs
+// so idea generation uses the same breaker/fallback (lib/claude.mjs).
+// Preflight is gone: a 1-token ping still exits 0 on a provider refusal, and a
+// real generation attempt costs ~100ms against a 500 — the chain loop below now
+// advances on the generation failure itself, which is what actually stalled ticks.
 
 function renderPrompt(tpl, idea, retryCtx="") {
   const constraints = (idea.constraints||[]).length ? idea.constraints.map(c=>`- ${c}`).join("\n") : "(none — surprise us)";
@@ -228,6 +160,28 @@ function repairOpencodeConfig() {
   }
 }
 
+function readWorkerResult(dir) {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, ".factory/result.json"),"utf8")); } catch { return null; }
+}
+
+// One worker attempt: spawn, reclaim misplaced root files, verify, record health.
+async function runAttempt(dir, idea, prompt, model) {
+  const rootSnap = snapshotRoot();
+  const res = await spawnWorker(dir, prompt, model);
+  reclaimRootFiles(dir, rootSnap, idea.slug);
+  const verifyLine = parseVerify(res.out);
+  const workerResult = readWorkerResult(dir);
+  const text = res.out + " " + res.err;
+  const providerFailed = isProviderFailure(text);
+  // A provider refusal leaves the scaffold untouched; verify would only report
+  // that, so skip the (slower) page render for it.
+  const v = providerFailed ? { ok: false, reason: "provider error" } : await verify(dir, idea.stack);
+  const noWork = !providerFailed && !workerResult && !verifyLine && !v.ok;
+  const healthy = res.code === 0 && !providerFailed && !noWork;
+  recordHealth(model, healthy, providerFailed ? text.slice(0, 300) : (res.err || res.out).slice(0, 300));
+  return { res, verifyLine, workerResult, providerFailed, noWork, v, ok: healthy && v.ok };
+}
+
 async function buildProject(idea, isContinue=false) {
   repairOpencodeConfig(); // self-heal v2-migrated global config before first spawn
   const dir = path.join(PROJECTS_DIR, idea.slug);
@@ -256,46 +210,60 @@ async function buildProject(idea, isContinue=false) {
 
   if (DRY) { log(`  [dry-run] would spawn worker for ${idea.slug} — not building`);
     updateProject(idea.slug, { status: "queued" });
-    return { code: 0, out: "[dry-run]", err: "", elapsedMs: 0, verifyLine: null }; }
+    return { code: 0, out: "[dry-run]", err: "", elapsedMs: 0, verifyLine: null, v: { ok:false, reason:"dry-run" }, buildPassed: false, attempts: [] }; }
 
-  // pick model with breaker + preflight
-  let pick = pickModelWithBreaker();
-  log(`  model pick: ${pick.model} (${pick.via})`);
-  const pre = await preflightPing(pick.model);
-  if (!pre.ok) {
-    log(`  preflight fail for ${pick.model}: ${pre.reason?.slice(0,120)}`);
-    recordHealth(pick.model, false, pre.reason||"preflight fail");
-    // try the next chain member once
-    const alt = pickModelWithBreaker([pick.model]);
-    const pre2 = await preflightPing(alt.model);
-    if (pre2.ok) { pick = { model: alt.model, via: "next after preflight fail" }; log(`  switching to ${alt.model} (preflight ok)`); }
-    else { log(`  ${alt.model} also fails preflight — proceeding with ${pick.model} anyway (will record fail)`); }
+  fs.mkdirSync(LOGS_DIR,{recursive:true});
+  const logFile = path.join(LOGS_DIR, `${idea.slug}.log`);
+  fs.writeFileSync(logFile, "");
+
+  // Try the chain in order within THIS run. A provider 500, a delisted id, an
+  // expired key or empty output advances to the next model instead of ending the
+  // tick on the free model — that is what kept the paid fallback unreachable.
+  const first = pickModelWithBreaker();
+  const order = [first.model, ...config.models.buildChain.filter(m => m !== first.model)];
+  const attempts = [];
+  let final = null;
+  for (let i = 0; i < order.length; i++) {
+    const model = order[i];
+    const via = i === 0 ? first.via : "next in chain";
+    log(`  model ${i+1}/${order.length}: ${model} (${via})`);
+    const started = Date.now();
+    const a = await runAttempt(dir, idea, prompt, model);
+    const elapsedMs = Date.now() - started;
+    const reason = a.ok ? null : (a.providerFailed ? "provider error" : (a.noWork ? "empty output" : a.v.reason));
+    attempts.push({ model, via, ok: a.ok, providerError: a.providerFailed, noOutput: a.noWork, reason, elapsedMs });
+    fs.appendFileSync(logFile, `\n\n=== ATTEMPT ${i+1}/${order.length} ${model} (${via}) ok=${a.ok} ===\nVERIFY: ${a.verifyLine ? JSON.stringify(a.verifyLine) : "none"}\n\nSTDOUT:\n${a.res.out}\n\nSTDERR:\n${a.res.err}\n`);
+    log(`  ${a.ok ? "✓ built" : "✗ " + reason} — ${model} (${Math.round(elapsedMs/1000)}s)`);
+    final = { ...a, model, modelVia: via, elapsedMs };
+    if (a.ok) break;
   }
 
-  const rootSnap = snapshotRoot();
-  const res = await spawnWorker(dir, prompt, pick.model);
-  reclaimRootFiles(dir, rootSnap, idea.slug);
-  const verifyLine = parseVerify(res.out);
+  // One repair retry with the paid model when the last attempt produced
+  // something broken (not just a refusal), with the verifier's reason in hand.
+  const paidModel = config.models.buildChain[config.models.buildChain.length - 1];
+  const spentMs = attempts.reduce((s,a)=>s+a.elapsedMs,0);
+  if (!final.ok && !final.providerFailed && !final.noWork && paidModel && spentMs < 30*60*1000) {
+    const why = `${final.v.reason}${final.v.log ? " — " + String(final.v.log).slice(0, 600) : ""}`;
+    const repairPrompt = renderPrompt(tpl, idea,
+      `\n## REPAIR — the build failed the verifier\nVerifier says: ${why}\nFix only what is broken; keep the parts that work.`);
+    log(`  repair retry with ${paidModel} (${final.v.reason})`);
+    const started = Date.now();
+    const a = await runAttempt(dir, idea, repairPrompt, paidModel);
+    const elapsedMs = Date.now() - started;
+    const reason = a.ok ? null : (a.providerFailed ? "provider error" : (a.noWork ? "empty output" : a.v.reason));
+    attempts.push({ model: paidModel, via: "repair", ok: a.ok, providerError: a.providerFailed, noOutput: a.noWork, reason, elapsedMs });
+    fs.appendFileSync(logFile, `\n\n=== REPAIR ${paidModel} ok=${a.ok} ===\nVERIFY: ${a.verifyLine ? JSON.stringify(a.verifyLine) : "none"}\n\nSTDOUT:\n${a.res.out}\n\nSTDERR:\n${a.res.err}\n`);
+    log(`  ${a.ok ? "✓ repaired" : "✗ repair failed: " + reason} — ${paidModel} (${Math.round(elapsedMs/1000)}s)`);
+    final = { ...a, model: paidModel, modelVia: "repair", elapsedMs };
+  }
 
-  // persist log
-  fs.mkdirSync(LOGS_DIR,{recursive:true});
-  fs.writeFileSync(path.join(LOGS_DIR, `${idea.slug}.log`), `MODEL: ${pick.model} (${pick.via})\nVERIFY: ${verifyLine ? JSON.stringify(verifyLine) : "none"}\n\nSTDOUT:\n${res.out}\n\nSTDERR:\n${res.err}\n`);
-
-  let workerResult = null;
-  try { workerResult = JSON.parse(fs.readFileSync(path.join(dir, ".factory/result.json"),"utf8")); } catch {}
-
-  // record health: success if exit 0 and VERIFY pass or workerResult pass; fail if UnknownError/timeout
-  const hasUnknown = res.out.includes("UnknownError") || res.err.includes("UnknownError") || res.out.includes("Unexpected server error");
-  // opencode exits 0 even when the provider refuses the model (quota wall or
-  // delisted id), so exit code alone marked beam-free healthy forever. A refusal
-  // produces no work at all; a real run can still mention the phrase (a nested
-  // subagent hitting its own free quota), so only count it when nothing came out.
-  const producedWork = workerResult?.status === "pass" || !!verifyLine;
-  const hardFail = producedWork ? null : (res.out + res.err).match(HARD_FAIL)?.[0];
-  const ok = res.code===0 && !hasUnknown && !hardFail;
-  recordHealth(pick.model, ok, hardFail || (hasUnknown ? "UnknownError" : (res.err || res.out).slice(0,300)));
-
-  return { ...res, workerResult, verifyLine, model: pick.model, modelVia: pick.via };
+  return {
+    ...final.res,
+    workerResult: final.workerResult, verifyLine: final.verifyLine,
+    model: final.model, modelVia: final.modelVia,
+    elapsedMs: attempts.reduce((s,a)=>s+a.elapsedMs, 0),
+    v: final.v, buildPassed: final.ok, attempts,
+  };
 }
 
 async function main() {
@@ -330,7 +298,7 @@ async function main() {
     if (!idea) throw new Error(`--only slug not found: ${slug}`);
     isContinue = true;
   } else {
-    const cont = decideContinue();
+    const cont = args.includes("--new") ? null : decideContinue();
     if (cont) { idea = cont; isContinue = true; }
     else {
       idea = await generateIdea();
@@ -359,45 +327,41 @@ async function main() {
 
   if (DRY) { log(`  [dry-run] — stopping before verify/deploy/commit`); return; }
 
-  // verify — retry once with fallback model if we got UnknownError/timeout
+  // buildProject already verified each attempt and advanced the model chain.
   const dir = path.join(PROJECTS_DIR, idea.slug);
-  let v = await verify(dir, idea.stack);
-  let buildPassed = result.code === 0 && v.ok && !result.out.includes("UnknownError");
-  let workerPass = result.workerResult?.status === "pass" || result.verifyLine?.build === "pass";
-
-  if (!buildPassed && (result.out.includes("UnknownError") || result.out.includes("Unexpected server error") || /api_key_expired|API key has expired|Model unavailable|Free usage limit reached/i.test(result.out + result.err))) {
-    const altModel = pickModelWithBreaker([result.model]).model;
-    log(`  worker failed on ${result.model} — retrying once with next in chain ${altModel}`);
-    // flip health already recorded; retry scaffold keep files, just re-run worker with fallback
-    const retryPromptTpl = fs.readFileSync(path.join(ROOT, idea.stack==="html" ? "prompts/worker-html.md" : "prompts/worker-vite.md"),"utf8");
-    const retryPrompt = renderPrompt(retryPromptTpl, idea, `\n## RETRY (fallback model) — previous worker hit UnknownError, retry with clean run. Keep any good work, ensure VERIFY line.\n`);
-    const retryRootSnap = snapshotRoot();
-    const retryRes = await spawnWorker(dir, retryPrompt, altModel);
-    reclaimRootFiles(dir, retryRootSnap, idea.slug);
-    fs.appendFileSync(path.join(LOGS_DIR, `${idea.slug}.log`), `\n\n=== FALLBACK RETRY ${altModel} ===\nSTDOUT:\n${retryRes.out}\nSTDERR:\n${retryRes.err}\n`);
-    try { result.workerResult = JSON.parse(fs.readFileSync(path.join(dir, ".factory/result.json"),"utf8")); } catch {}
-    result = { ...retryRes, workerResult: result.workerResult, verifyLine: parseVerify(retryRes.out), model: altModel, modelVia: "fallback retry" };
-    v = await verify(dir, idea.stack);
-    buildPassed = result.code === 0 && v.ok;
-    workerPass = result.workerResult?.status === "pass" || result.verifyLine?.build === "pass";
-    recordHealth(altModel, buildPassed, (retryRes.err || retryRes.out).slice(0,300));
-  }
+  const v = result.v;
+  const buildPassed = result.buildPassed;
+  const attempts = result.attempts || [];
+  const modelsTried = [...new Set(attempts.map(a => a.model))];
 
   if (buildPassed) {
     updateProject(idea.slug, { status: "done", buildPassed: true, lastError: null, deployed: false, lastModel: result.model });
     log(`  ✓ ${idea.slug} verified — done (model ${result.model}, VERIFY ${result.verifyLine ? JSON.stringify(result.verifyLine) : "none"})`);
   } else {
     const errSnippet = (result.err || v.reason || result.out || "").slice(-1500);
-    const retries = (idea.retries||0)+1;
-    const capped = retries >= config.limits.maxRetries;
-    const shouldContinue = result.code !== 0 && (errSnippet.toLowerCase().includes("error") || v.reason);
-    updateProject(idea.slug, {
-      status: capped || !shouldContinue ? "needs-human" : "needs-iteration",
-      buildPassed: false,
-      lastError: capped ? `retry cap (${config.limits.maxRetries}) reached, parked — ${errSnippet}` : errSnippet,
-      retries, lastModel: result.model
-    });
-    log(`  ✗ ${idea.slug} failed — ${v.reason || "worker exit "+result.code} → ${capped ? "needs-human (retry cap)" : shouldContinue?"needs-iteration":"needs-human"}`);
+    // A tick where every attempt was refused by the provider (5xx, quota wall,
+    // dead key) says nothing about the project's quality: park it for the next
+    // tick but do NOT consume one of its retries.
+    const providerOnly = attempts.length > 0 && attempts.every(a => a.providerError);
+    if (providerOnly) {
+      updateProject(idea.slug, {
+        status: "needs-iteration", buildPassed: false,
+        lastError: `provider errors on ${modelsTried.join(", ")} — retry not counted`,
+        lastModel: result.model,
+      });
+      log(`  ✗ ${idea.slug} failed — provider errors on ${modelsTried.join(", ")} → needs-iteration (retries NOT consumed)`);
+    } else {
+      const retries = (idea.retries||0)+1;
+      const capped = retries >= config.limits.maxRetries;
+      const shouldContinue = result.code !== 0 && (errSnippet.toLowerCase().includes("error") || v.reason);
+      updateProject(idea.slug, {
+        status: capped || !shouldContinue ? "needs-human" : "needs-iteration",
+        buildPassed: false,
+        lastError: capped ? `retry cap (${config.limits.maxRetries}) reached, parked — ${errSnippet}` : errSnippet,
+        retries, lastModel: result.model
+      });
+      log(`  ✗ ${idea.slug} failed — ${v.reason || "worker exit "+result.code} after ${modelsTried.join(" → ")} → ${capped ? "needs-human (retry cap)" : shouldContinue?"needs-iteration":"needs-human"}`);
+    }
   }
 
   // ——— receipt.json ———
@@ -412,6 +376,7 @@ async function main() {
       constraints: idea.constraints,
       model: result.model,
       modelVia: result.modelVia,
+      attempts,
       verifyLine: result.verifyLine || null,
       workerResult: result.workerResult || null,
       buildPassed,
@@ -434,9 +399,18 @@ async function main() {
     try { manifest = JSON.parse(fs.readFileSync(manifestPath,"utf8")); } catch {}
     manifest.runs.push({
       slug: idea.slug, title: idea.title, stack: idea.stack, aesthetic: idea.aesthetic,
-      model: result.model, modelVia: result.modelVia, verifyLine: result.verifyLine,
+      model: result.model, modelVia: result.modelVia, modelsTried, attempts,
       buildPassed, verify: v, elapsedMs: result.elapsedMs, at: new Date().toISOString()
     });
+    // per-day cost/attempts line (free models cost 0; mark whether paid was used)
+    manifest.summary = {
+      runs: manifest.runs.length,
+      passed: manifest.runs.filter(r => r.buildPassed).length,
+      attempts: manifest.runs.reduce((s,r) => s + (r.attempts?.length||0), 0),
+      modelsTried: [...new Set(manifest.runs.flatMap(r => r.modelsTried || []))],
+      paidAttempts: manifest.runs.reduce((s,r) => s + (r.attempts||[]).filter(a => /deepseek|glm|muse/.test(a.model)).length, 0),
+      elapsedMs: manifest.runs.reduce((s,r) => s + (r.elapsedMs||0), 0),
+    };
     manifest.updatedAt = new Date().toISOString();
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
     // also latest.json
@@ -451,6 +425,7 @@ async function main() {
   try { const { ensureAfDns } = await import("./scripts/ensure-af-dns.mjs"); await ensureAfDns(idea.slug); } catch(e){ log("af-dns failed", e.message); }
     for (const tgt of config.deploy.targets) {
       try {
+        if (tgt === "worker") { const m = await import("./deploy/cloudflare.mjs"); const r = await m.deployWorker(); if (r?.ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
         if (tgt === "cloudflare") { const m = await import("./deploy/cloudflare.mjs"); await m.deploy(); }
         if (tgt === "gh-pages")   { const m = await import("./deploy/ghpages.mjs"); const ok = await m.deploy(); if (ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
       } catch(e){ log(`deploy ${tgt} failed:`, e.message); }
@@ -478,7 +453,13 @@ async function main() {
           } else {
             const ourHash = (await run("git",["rev-parse","HEAD"],{cwd:ROOT})).out.trim();
             const hasRemote = (await run("git",["remote"],{cwd:ROOT})).out.trim().length>0;
-            if (hasRemote) {
+            const branch = (await run("git",["branch","--show-current"],{cwd:ROOT})).out.trim();
+            if (process.env.AUTO_FORGE_NO_PUSH) {
+              log(`  git: committed locally — push skipped (AUTO_FORGE_NO_PUSH) — ${msg}`);
+            } else if (branch !== "master") {
+              // work stays local on a feature branch until the owner merges it
+              log(`  git: committed on ${branch} — push skipped (not master) — ${msg}`);
+            } else if (hasRemote) {
               // never silently lose a ship: a concurrent tick (or human edit)
               // can move origin/master mid-run and reject our push — rebase once
               // and retry, and log loudly if it still fails
