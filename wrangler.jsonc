@@ -1,0 +1,14 @@
+{
+  // Static-assets Worker on our own Cloudflare account + own domain
+  // (same pattern as liminal-haven). Runs per tick via `npx wrangler deploy`.
+  // NOTE: forge.uft1.com already serves an unrelated Netlify site, so the
+  // gallery lives on auto-forge.uft1.com; each app is served from this same
+  // Worker at /p/<slug>/ (wildcard <slug>.forge.uft1.com is not possible:
+  // Universal SSL only covers one level under uft1.com).
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "auto-forge-gallery",
+  "compatibility_date": "2026-11-03",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "auto-forge.uft1.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

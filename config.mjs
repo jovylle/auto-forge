@@ -46,8 +46,13 @@ export const WEEKLY_THEMES = [
 
 export const config = {
   deploy: {
-    targets: ["cloudflare", "gh-pages"],
+    // Owner rule: static sites live on our own Cloudflare account as a Worker
+    // with static assets on our own domain — not GitHub Pages. "cloudflare"
+    // (Pages) stays only to keep the old af.uft1.com / <slug>-af.uft1.com
+    // aliases alive until the owner retires them.
+    targets: ["worker", "cloudflare"],
     cloudflareProject: "auto-forge",
+    worker: { name: "auto-forge-gallery", host: "auto-forge.uft1.com" },
   },
   models: {
     // Nov-06: free-first. The Nov-04 benchmark put eight -free IDs at parity on
