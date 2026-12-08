@@ -3,7 +3,7 @@
   "title": "Tansy Newt Nook",
   "stack": "vite",
   "aesthetic": "sci-fi-terminal",
-  "model": "opencode-go/beam-free",
+  "model": "opencode/beam-free",
   "modelVia": "chain",
   "verifyLine": null,
   "buildPassed": false,
@@ -11,6 +11,6 @@
     "ok": false,
     "reason": "index.html missing"
   },
-  "elapsedMs": 119,
-  "at": "2026-12-07T01:01:01.327Z"
+  "elapsedMs": 105,
+  "at": "2026-12-08T01:01:01.638Z"
 }

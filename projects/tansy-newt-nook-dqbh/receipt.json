@@ -8,7 +8,7 @@
   "constraints": [
     "3 colors max (plus black/white)"
   ],
-  "model": "opencode-go/beam-free",
+  "model": "opencode/beam-free",
   "modelVia": "chain",
   "verifyLine": null,
   "workerResult": null,
@@ -17,6 +17,6 @@
     "ok": false,
     "reason": "index.html missing"
   },
-  "elapsedMs": 119,
-  "at": "2026-12-07T01:01:01.326Z"
+  "elapsedMs": 105,
+  "at": "2026-12-08T01:01:01.637Z"
 }

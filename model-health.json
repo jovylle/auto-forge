@@ -1,8 +1,8 @@
 {
   "opencode/beam-free": {
-    "failStreak": 2,
-    "lastFail": "2026-12-06T01:00:54.944Z",
-    "lastError": "Model unavailable"
+    "failStreak": 4,
+    "lastFail": "2026-12-08T01:01:01.627Z",
+    "lastError": "{\"type\":\"error\",\"timestamp\":1796691661621,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
   },
   "opencode-go/deepseek-v4.1-flash#high": {
     "failStreak": 0,

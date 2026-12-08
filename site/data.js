@@ -7504,11 +7504,11 @@ export const projects = [
     "status": "needs-iteration",
     "deployed": false,
     "createdAt": "2026-12-07T01:00:54.732Z",
-    "updatedAt": "2026-12-07T01:01:01.324Z",
+    "updatedAt": "2026-12-08T01:01:01.635Z",
     "buildPassed": false,
     "lastError": "index.html missing",
-    "retries": 1,
-    "lastModel": "opencode-go/beam-free"
+    "retries": 2,
+    "lastModel": "opencode/beam-free"
   }
 ];
 export const stats = { total: 237, done: 227, counts: {"done":227,"needs-human":9,"needs-iteration":1} };
