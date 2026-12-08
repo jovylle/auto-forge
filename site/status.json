@@ -5513,18 +5513,18 @@
         "game",
         "type"
       ],
-      "updatedAt": "2026-12-08T14:24:10.035Z",
+      "updatedAt": "2026-12-08T14:24:22.333Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": false
+      "deployed": true
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-08T13:46:08.580Z",
-    "lastSlug": "rowan-tern-roundhouse-55wk"
+    "lastRun": "2026-12-08T14:24:32.565Z",
+    "lastSlug": "optical-kerning-duel"
   },
   "health": {
     "opencode-go/beam-free": {
@@ -5561,7 +5561,7 @@
     "date": "2026-12-08",
     "ranToday": true,
     "buildPassed": true,
-    "deployed": false,
+    "deployed": true,
     "slug": "optical-kerning-duel",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
     "modelsTried": [
@@ -5571,11 +5571,11 @@
     ],
     "lastError": null,
     "shippedLast24h": 1,
-    "latestShippedAt": "2026-12-08T14:24:10.035Z"
+    "latestShippedAt": "2026-12-08T14:24:22.333Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-08T14:24:10.539Z"
+  "updatedAt": "2026-12-08T14:25:37.383Z"
 }

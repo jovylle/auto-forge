@@ -171,6 +171,8 @@ function readWorkerResult(dir) {
 // One worker attempt: spawn, reclaim misplaced root files, verify, record health.
 async function runAttempt(dir, idea, prompt, model) {
   const rootSnap = snapshotRoot();
+  // a stale pass from an earlier attempt must not count as this attempt's output
+  try { fs.rmSync(path.join(dir, ".factory/result.json")); } catch {}
   const res = await spawnWorker(dir, prompt, model);
   reclaimRootFiles(dir, rootSnap, idea.slug);
   const verifyLine = parseVerify(res.out);
@@ -427,12 +429,20 @@ async function main() {
     try { await import("./scripts/build-status.mjs"); } catch {} } catch(e){ log("gallery build failed", e.message); }
       // ensure per-project -af DNS
   try { const { ensureAfDns } = await import("./scripts/ensure-af-dns.mjs"); await ensureAfDns(idea.slug); } catch(e){ log("af-dns failed", e.message); }
+    let workerDeployed = false;
     for (const tgt of config.deploy.targets) {
       try {
-        if (tgt === "worker") { const m = await import("./deploy/cloudflare.mjs"); const r = await m.deployWorker(); if (r?.ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
+        if (tgt === "worker") { const m = await import("./deploy/cloudflare.mjs"); const r = await m.deployWorker(); workerDeployed = !!r?.ok; if (r?.ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
         if (tgt === "cloudflare") { const m = await import("./deploy/cloudflare.mjs"); await m.deploy(); }
         if (tgt === "gh-pages")   { const m = await import("./deploy/ghpages.mjs"); const ok = await m.deploy(); if (ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
       } catch(e){ log(`deploy ${tgt} failed:`, e.message); }
+    }
+    // The gallery/status are built before deploy, so today.deployed was still
+    // false when status.json shipped. Rebuild it with the deploy verdict and
+    // push the corrected file (and only that) to the Worker.
+    if (workerDeployed) {
+      try { await import("./scripts/build-status.mjs"); const m = await import("./deploy/cloudflare.mjs"); await m.deployWorker(); }
+      catch (e) { log("status redeploy failed:", e.message); }
     }
     // loop.json must be written BEFORE the commit so lastRun/lastSlug land on
     // origin — writing it after left origin one tick behind on every run.

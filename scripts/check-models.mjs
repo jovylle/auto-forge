@@ -10,7 +10,7 @@ const TIMEOUT_MS = 45000;
 
 function ping(model) {
   return new Promise((resolve) => {
-    const p = spawn(OPENCODE_BIN, ["run", "reply with the single word pong", "--auto", "--agent", "build", "--format", "json", "--model", model],
+    const p = spawn(OPENCODE_BIN, ["run", "reply with the single word pong", "--standalone", "--auto", "--agent", "build", "--format", "json", "--model", model],
       { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] });
     let out = "", err = "";
     const to = setTimeout(() => { try { p.kill("SIGKILL"); } catch {} resolve({ ok: false, why: "timeout" }); }, TIMEOUT_MS);
