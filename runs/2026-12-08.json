@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "runs": [
+    {
+      "slug": "tansy-newt-nook-dqbh",
+      "title": "Tansy Newt Nook",
+      "stack": "vite",
+      "aesthetic": "sci-fi-terminal",
+      "model": "opencode/beam-free",
+      "modelVia": "chain",
+      "verifyLine": null,
+      "buildPassed": false,
+      "verify": {
+        "ok": false,
+        "reason": "index.html missing"
+      },
+      "elapsedMs": 105,
+      "at": "2026-12-08T01:01:01.638Z"
+    }
+  ],
+  "updatedAt": "2026-12-08T01:01:01.638Z"
+}

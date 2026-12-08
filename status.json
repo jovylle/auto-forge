@@ -5229,23 +5229,23 @@
         "guide",
         "tool"
       ],
-      "updatedAt": "2026-12-07T01:01:01.324Z",
+      "updatedAt": "2026-12-08T01:01:01.635Z",
       "lastError": "index.html missing",
-      "lastModel": "opencode-go/beam-free"
+      "lastModel": "opencode/beam-free"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-06T01:03:50.292Z",
-    "lastSlug": "larkspur-seal-salon"
+    "lastRun": "2026-12-07T01:01:21.806Z",
+    "lastSlug": "tansy-newt-nook-dqbh"
   },
   "health": {
     "opencode/beam-free": {
-      "failStreak": 2,
-      "lastFail": "2026-12-06T01:00:54.944Z",
-      "lastError": "Model unavailable"
+      "failStreak": 4,
+      "lastFail": "2026-12-08T01:01:01.627Z",
+      "lastError": "{\"type\":\"error\",\"timestamp\":1796691661621,\"sessionID\":\"\",\"error\":{\"type\":\"unknown\",\"message\":\"UnexpectedStatus: 500\"}}\n"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
       "failStreak": 0,
@@ -5275,5 +5275,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "today": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-07T01:01:03.316Z"
+  "updatedAt": "2026-12-08T01:01:02.365Z"
 }
