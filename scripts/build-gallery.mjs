@@ -15,6 +15,14 @@ const shipped = [...done, ...iterating];
 const pending = q.projects.filter(p=>p.status!=="done"&&p.status!=="needs-iteration");
 const counts = q.projects.reduce((a,p)=>{a[p.status]=(a[p.status]||0)+1;return a;},{});
 
+// Today's honest status line: the latest run, not just "the bot woke up".
+const day = new Date().toISOString().slice(0,10);
+let todayRun = null;
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(SITE_DIR,"runs",`${day}.json`),"utf8"));
+  todayRun = m.runs?.[m.runs.length-1] || null;
+} catch {}
+
 const dataJs = `export const projects = ${JSON.stringify(q.projects, null, 2)};\nexport const stats = { total: ${q.projects.length}, done: ${done.length}, counts: ${JSON.stringify(counts)} };\n`;
 fs.mkdirSync(path.join(ROOT, "web"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "web", "data.js"), dataJs);
@@ -91,8 +99,11 @@ const card = ({ primary: p, variants }) => {
   const desc = (p.description || "").trim() === (p.title || "").trim() ? "" : (p.description || "").slice(0, 140);
   const search = esc([p.title, p.description, (p.tags || []).join(" "), p.category, p.aesthetic, p.stack].join(" ").toLowerCase());
   const variantLinks = variants.map(v => `<a href="./p/${esc(v.slug)}/">${esc(v.aesthetic || v.slug)}</a>`).join(", ");
+  const when = (p.updatedAt || p.createdAt || "").slice(0, 10);
+  const model = String(p.lastModel || "").replace(/^opencode(-go)?\//, "").replace(/#.*$/, "");
   return `<article class="card" data-cat="${esc(p.category || "")}" data-title="${esc((p.title || p.slug).toLowerCase())}" data-t="${ts(p)}" data-search="${search}">
   <a class="poster" href="./p/${esc(p.slug)}/" style="--h:${h};--h2:${(h + 40) % 360}" aria-label="${esc(p.title || p.slug)} — open">
+    <iframe src="./p/${esc(p.slug)}/" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
     <span class="glyph" aria-hidden="true">${glyph}</span>
     <span class="kind">${esc(p.category || "toy")} · ${esc(p.stack || "")}</span>
     ${p.status === "needs-iteration" ? `<span class="wip">iterating</span>` : ""}
@@ -102,7 +113,9 @@ const card = ({ primary: p, variants }) => {
     ${desc ? `<p>${esc(desc)}</p>` : ""}
     <div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join("")}</div>
     <div class="meta">
-      <a class="ext" href="https://${esc(p.slug)}-af.uft1.com/" target="_blank" rel="noopener">live ↗</a>
+      <time datetime="${esc(when)}">${esc(when)}</time>
+      ${model ? `<span class="model" title="model that built it">${esc(model)}</span>` : ""}
+      <a class="ext" href="./p/${esc(p.slug)}/">open ↗</a>
       ${variants.length ? `<span class="variants">rebuilt: ${variantLinks}</span>` : ""}
     </div>
   </div>
@@ -111,6 +124,12 @@ const card = ({ primary: p, variants }) => {
 
 const pendingRow = p => `<li><span class="dot ${esc(p.status)}">${esc(p.status)}</span><span class="pt">${esc(p.title || p.slug)}</span><span class="pr">${esc(String(p.lastError || "").replace(/\s+/g, " ").slice(0, 120))}</span><time>${(p.updatedAt || "").slice(0, 10)}</time></li>`;
 
+const todayHtml = todayRun
+  ? (todayRun.buildPassed
+      ? `<span class="ok">● shipped</span> <b>${esc(todayRun.title)}</b> — built by <code>${esc(todayRun.model)}</code> · <a href="./p/${esc(todayRun.slug)}/">open it</a>`
+      : `<span class="bad">● FAILED</span> — ${esc(todayRun.verify?.reason || (todayRun.attempts||[]).map(a=>a.reason).filter(Boolean).join(" / ") || "build failed")} · tried <code>${esc((todayRun.modelsTried||[todayRun.model]).filter(Boolean).join(" → "))}</code>`)
+  : `no run yet today — the bot runs at 09:00 PHT`;
+
 const cats = [...new Set(groups.map(g => g.primary.category).filter(Boolean))];
 const catChip = c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === "all" ? "true" : "false"}">${esc(c)}</button>`;
 
@@ -118,8 +137,17 @@ const galleryHtml = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>auto-forge — a small web toy, every day</title>
 <meta name="description" content="A bot ships one small web toy every morning. ${shipped.length} live, playable in the browser."/>
+<link rel="alternate" type="application/rss+xml" title="auto-forge" href="./feed.xml"/>
 <style>
 :root{--bg:#08080c;--card:#111119;--line:#20202b;--ink:#ececf2;--dim:#9a9aab;--hi:#8ab4ff}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f6fa;--card:#fff;--line:#e3e3ec;--ink:#171720;--dim:#585868;--hi:#2453c4}
+  .bar{background:color-mix(in srgb,#f6f6fa 92%,transparent)}
+  input[type=search],select{background:#fff}
+  .chips button[aria-pressed=true]{color:#fff}
+  .tags span{color:#4a4a5a}
+  .glyph{opacity:.10}
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -146,6 +174,14 @@ select{background:#12121a;border:1px solid var(--line);border-radius:10px;color:
 .card:hover{transform:translateY(-2px);border-color:#3a3a4d}
 .card[hidden]{display:none}
 .poster{position:relative;display:block;aspect-ratio:16/10;background:linear-gradient(150deg,hsl(var(--h) 52% 27%),hsl(var(--h2) 58% 9%));overflow:hidden}
+.poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
+.today{max-width:1120px;margin:18px auto 0;padding:0 24px}
+.today .line{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--dim)}
+.today b{color:var(--ink)}
+.today .ok{color:#3fae74}
+.today .bad{color:#e35d5d}
+.today code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+.model{font-size:11px;color:var(--dim);border:1px dashed var(--line);border-radius:999px;padding:1px 7px}
 .glyph{position:absolute;right:-4px;bottom:-34px;font:700 132px/1 ui-serif,Georgia,serif;color:#fff;opacity:.16;letter-spacing:-.05em;user-select:none}
 .kind{position:absolute;left:12px;top:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.8;background:#0003;border:1px solid #ffffff26;border-radius:999px;padding:3px 9px;backdrop-filter:blur(4px)}
 .wip{position:absolute;right:12px;top:12px;font-size:11px;color:#fb3;background:#2a1e0acc;border:1px solid #543;border-radius:999px;padding:3px 9px}
@@ -199,8 +235,9 @@ footer a:hover{color:var(--ink)}
     <h1>auto-forge</h1>
     <p class="tagline">A bot ships one small web toy every morning. <b>${shipped.length} builds live</b> — games, clocks, maps and odd little instruments, all playable in the browser.</p>
   </div>
-  <nav class="head-links"><a href="https://today-af.uft1.com">today →</a><a href="./status.json">status.json</a></nav>
+  <nav class="head-links"><a href="./feed.xml">rss</a><a href="./feed.json">feed.json</a><a href="./status.json">status</a></nav>
 </header>
+<section class="today"><p class="line"><b>Today</b> ${todayHtml}</p></section>
 <div class="bar"><div class="bar-in">
   <input id="q" type="search" placeholder="Search ${groups.length} toys…" aria-label="Search toys"/>
   <div class="chips">${["all", ...cats].map(catChip).join("")}</div>
@@ -210,7 +247,7 @@ footer a:hover{color:var(--ink)}
 <main class="grid" id="grid">${groups.map(card).join("")}</main>
 <div class="empty" id="empty" hidden>Nothing matches that. <button type="button" onclick="document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'))" style="background:none;border:0;color:#8ab4ff;font:inherit;cursor:pointer;padding:0">Clear search</button></div>
 ${pending.length ? `<details class="parked"><summary>${pending.length} build${pending.length === 1 ? "" : "s"} parked or failed — open for logs</summary><ul>${pending.map(pendingRow).join("")}</ul></details>` : ""}
-<footer><div>auto-forge · bot runs daily 09:00 PHT · <a href="./status.json">status.json</a> · <a href="./runs/latest.json">latest run</a> · <a href="https://today-af.uft1.com">today-af.uft1.com</a></div></footer>
+<footer><div>auto-forge · bot runs daily 09:00 PHT · <a href="./feed.xml">RSS</a> · <a href="./feed.json">JSON feed</a> · <a href="./status.json">status.json</a> · <a href="./runs/latest.json">latest run</a></div></footer>
 <script>
 (function(){
   var grid=document.getElementById("grid"),q=document.getElementById("q"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort");
@@ -248,4 +285,31 @@ ${pending.length ? `<details class="parked"><summary>${pending.length} build${pe
 `;
 fs.writeFileSync(path.join(SITE_DIR, "index.html"), galleryHtml);
 fs.copyFileSync(path.join(ROOT,"web","data.js"), path.join(SITE_DIR,"data.js"));
-console.log(`gallery: ${q.projects.length} projects (${shipped.length} shipped, ${pending.length} pending), ${copied} copied to site/p/`);
+
+// RSS + JSON feeds (newest first, plain files — no server needed)
+const BASE = "https://auto-forge.uft1.com";
+const feed = groups.slice(0, 30).map(({ primary: p }) => ({
+  title: p.title || p.slug,
+  url: `${BASE}/p/${p.slug}/`,
+  description: (p.description || p.title || "").trim(),
+  date: new Date(ts(p) || Date.now()),
+  model: p.lastModel || null,
+}));
+const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>auto-forge — a small web toy, every day</title>
+<link>${BASE}/</link>
+<description>A bot ships one small web toy every morning.</description>
+${feed.map(f => `<item><title>${esc(f.title)}</title><link>${esc(f.url)}</link><guid isPermaLink="true">${esc(f.url)}</guid><pubDate>${f.date.toUTCString()}</pubDate><description>${esc(f.description)}</description></item>`).join("\n")}
+</channel></rss>
+`;
+const jf = {
+  version: "https://jsonfeed.org/version/1.1",
+  title: "auto-forge",
+  home_page: `${BASE}/`,
+  feed_url: `${BASE}/feed.json`,
+  items: feed.map(f => ({ id: f.url, url: f.url, title: f.title, content_text: f.description, date_published: f.date.toISOString() })),
+};
+fs.writeFileSync(path.join(SITE_DIR, "feed.xml"), rss);
+fs.writeFileSync(path.join(SITE_DIR, "feed.json"), JSON.stringify(jf, null, 2));
+console.log(`gallery: ${q.projects.length} projects (${shipped.length} shipped, ${pending.length} pending), ${copied} copied to site/p/ · today ${todayRun ? (todayRun.buildPassed ? "shipped" : "FAILED") : "no run"}`);
