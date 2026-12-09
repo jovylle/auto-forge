@@ -7501,14 +7501,14 @@ export const projects = [
       "guide",
       "tool"
     ],
-    "status": "needs-iteration",
+    "status": "done",
     "deployed": false,
     "createdAt": "2026-12-07T01:00:54.732Z",
-    "updatedAt": "2026-12-08T01:01:01.635Z",
-    "buildPassed": false,
-    "lastError": "index.html missing",
+    "updatedAt": "2026-12-09T01:08:50.149Z",
+    "buildPassed": true,
+    "lastError": null,
     "retries": 2,
-    "lastModel": "opencode/beam-free"
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   },
   {
     "slug": "rowan-tern-roundhouse-55wk",
@@ -7568,12 +7568,12 @@ export const projects = [
       "type"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-08T13:52:08.455Z",
-    "updatedAt": "2026-12-08T14:24:10.035Z",
+    "updatedAt": "2026-12-08T14:24:22.333Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 239, done: 228, counts: {"done":228,"needs-human":9,"needs-iteration":2} };
+export const stats = { total: 239, done: 229, counts: {"done":229,"needs-human":9,"needs-iteration":1} };

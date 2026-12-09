@@ -1,48 +1,28 @@
 {
-  "slug": "optical-kerning-duel",
-  "title": "Optical Kerning Duel",
-  "stack": "html",
-  "aesthetic": "japanese-minimal",
+  "slug": "tansy-newt-nook-dqbh",
+  "title": "Tansy Newt Nook",
+  "stack": "vite",
+  "aesthetic": "sci-fi-terminal",
   "model": "opencode-go/deepseek-v4.1-flash#high",
-  "modelVia": "next in chain",
+  "modelVia": "chain",
   "modelsTried": [
-    "opencode/beam-free",
-    "opencode-go/beam-free",
     "opencode-go/deepseek-v4.1-flash#high"
   ],
   "attempts": [
     {
-      "model": "opencode/beam-free",
-      "via": "chain",
-      "ok": false,
-      "providerError": true,
-      "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 5064
-    },
-    {
-      "model": "opencode-go/beam-free",
-      "via": "next in chain",
-      "ok": false,
-      "providerError": true,
-      "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 3355
-    },
-    {
       "model": "opencode-go/deepseek-v4.1-flash#high",
-      "via": "next in chain",
+      "via": "chain",
       "ok": true,
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 1913136
+      "elapsedMs": 455571
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 1921555,
-  "at": "2026-12-08T14:24:10.039Z"
+  "elapsedMs": 455571,
+  "at": "2026-12-09T01:08:50.153Z"
 }

@@ -8,15 +8,37 @@
   "constraints": [
     "3 colors max (plus black/white)"
   ],
-  "model": "opencode/beam-free",
+  "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 455571
+    }
+  ],
   "verifyLine": null,
-  "workerResult": null,
-  "buildPassed": false,
-  "verify": {
-    "ok": false,
-    "reason": "index.html missing"
+  "workerResult": {
+    "status": "pass",
+    "summary": "Built Tansy Newt Nook from an empty directory: Vite + React 19 + TS + Tailwind v4 field terminal with a phosphor-green/amber/cyan CRT identity. Three working modules — a localStorage-backed newt log (species, pond, count, behaviour chips, notes, delete/purge/seed), a pond finder that scores 7 mapped ponds against a target species with distance/pH/health filters and links visits into the log, and a field export that builds Markdown/JSON/CSV reports with clipboard copy and file download. Boot sequence, tab navigation, sonar sweep, specimen animation, toasts, reduced-motion support and mobile layout included. tsc + vite build clean; dist ships relative ./assets paths.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "newt log — commit sightings with species, pond, count, behaviour, notes; persisted to localStorage; delete, two-step purge, demo seed, live stats",
+      "pond finder — 7 ponds scored by pH/temperature/depth/vegetation compatibility per species, filtered by distance, min pH and healthy-only, log-visit handoff",
+      "field export — Markdown/JSON/CSV generation with station header, preview, clipboard copy (with fallback) and file download, payload + vault readouts"
+    ],
+    "constraints": [
+      "3 colours max plus black/white — only #5df2a6 (phosphor), #ffc24b (amber), #3fd3e8 (surge) on #000000/#ffffff"
+    ]
   },
-  "elapsedMs": 105,
-  "at": "2026-12-08T01:01:01.637Z"
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 455571,
+  "at": "2026-12-09T01:08:50.151Z"
 }

@@ -1,9 +1,9 @@
 {
   "total": 239,
   "counts": {
-    "done": 228,
+    "done": 229,
     "needs-human": 9,
-    "needs-iteration": 2
+    "needs-iteration": 1
   },
   "projects": [
     {
@@ -5451,7 +5451,7 @@
     {
       "slug": "tansy-newt-nook-dqbh",
       "title": "Tansy Newt Nook",
-      "status": "needs-iteration",
+      "status": "done",
       "stack": "vite",
       "stackReason": "keyword vite (tool)",
       "category": "tool",
@@ -5465,9 +5465,9 @@
         "guide",
         "tool"
       ],
-      "updatedAt": "2026-12-08T01:01:01.635Z",
-      "lastError": "index.html missing",
-      "lastModel": "opencode/beam-free",
+      "updatedAt": "2026-12-09T01:08:50.149Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high",
       "deployed": false
     },
     {
@@ -5528,19 +5528,19 @@
   },
   "health": {
     "opencode-go/beam-free": {
-      "failStreak": 8,
-      "lastFail": "2026-12-08T13:52:16.885Z",
-      "lastError": "{\"type\":\"error\",\"timestamp\":1796737936006,\"sessionID\":\"ses_daa12de1affeKKxkn9vuHgtRQw\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode-go/beam-free\"}}\n "
+      "failStreak": 2,
+      "lastFail": "2026-12-09T01:01:09.743Z",
+      "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
       "failStreak": 0,
-      "lastFail": "2026-12-08T13:45:45.379Z",
+      "lastFail": null,
       "lastError": ""
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-08T13:52:13.528Z",
-      "lastError": "{\"type\":\"error\",\"timestamp\":1796737932336,\"sessionID\":\"ses_daa12ef40ffeFc1FszBLgwLakH\",\"error\":{\"type\":\"provider.no-route\",\"message\":\"Model unavailable: opencode/beam-free\"}}\n "
+      "lastFail": "2026-12-09T01:01:09.744Z",
+      "lastError": "Model unavailable"
     }
   },
   "logs": [
@@ -5558,24 +5558,22 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-08",
-    "ranToday": true,
+    "date": "2026-12-09",
+    "ranToday": false,
     "buildPassed": true,
-    "deployed": true,
-    "slug": "optical-kerning-duel",
+    "deployed": false,
+    "slug": "tansy-newt-nook-dqbh",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
     "modelsTried": [
-      "opencode/beam-free",
-      "opencode-go/beam-free",
       "opencode-go/deepseek-v4.1-flash#high"
     ],
     "lastError": null,
-    "shippedLast24h": 1,
-    "latestShippedAt": "2026-12-08T14:24:22.333Z"
+    "shippedLast24h": 2,
+    "latestShippedAt": "2026-12-09T01:08:50.149Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-08T14:25:37.383Z"
+  "updatedAt": "2026-12-09T01:08:52.734Z"
 }

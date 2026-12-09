@@ -7502,14 +7502,14 @@
         "guide",
         "tool"
       ],
-      "status": "needs-iteration",
-      "deployed": false,
+      "status": "done",
+      "deployed": true,
       "createdAt": "2026-12-07T01:00:54.732Z",
-      "updatedAt": "2026-12-08T01:01:01.635Z",
-      "buildPassed": false,
-      "lastError": "index.html missing",
+      "updatedAt": "2026-12-09T01:09:17.959Z",
+      "buildPassed": true,
+      "lastError": null,
       "retries": 2,
-      "lastModel": "opencode/beam-free"
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     },
     {
       "slug": "rowan-tern-roundhouse-55wk",
