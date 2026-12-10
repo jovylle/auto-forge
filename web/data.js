@@ -7502,9 +7502,9 @@ export const projects = [
       "tool"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-07T01:00:54.732Z",
-    "updatedAt": "2026-12-09T01:08:50.149Z",
+    "updatedAt": "2026-12-09T01:09:17.959Z",
     "buildPassed": true,
     "lastError": null,
     "retries": 2,
@@ -7533,10 +7533,10 @@ export const projects = [
       "roundhouse",
       "game"
     ],
-    "status": "needs-iteration",
+    "status": "building",
     "deployed": false,
     "createdAt": "2026-12-08T13:45:45.071Z",
-    "updatedAt": "2026-12-08T13:45:45.381Z",
+    "updatedAt": "2026-12-10T01:00:56.419Z",
     "buildPassed": false,
     "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
@@ -7574,6 +7574,41 @@ export const projects = [
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "foley-flip",
+    "title": "Foley Flip",
+    "category": "tool",
+    "stack": "vite",
+    "stackReason": "keyword vite (tool)",
+    "aesthetic": "glassmorphism",
+    "theme": "audio",
+    "constraints": [
+      "3 colors max (plus black/white)",
+      "no external fonts — system fonts only"
+    ],
+    "description": "Record any sound, auto-chop it into playable pads, and turn it into an instrument.",
+    "features": [
+      "Capture a sample from mic or file upload",
+      "Auto-chop into up to 16 trigger pads",
+      "Play pads with keyboard or touch",
+      "Per-pad pitch, reverse and volume",
+      "Record loops and export a WAV"
+    ],
+    "tags": [
+      "sampling",
+      "webaudio",
+      "music",
+      "rhythm",
+      "browser"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-10T01:11:46.684Z",
+    "updatedAt": "2026-12-10T01:26:56.301Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 239, done: 229, counts: {"done":229,"needs-human":9,"needs-iteration":1} };
+export const stats = { total: 240, done: 230, counts: {"done":230,"needs-human":9,"building":1} };

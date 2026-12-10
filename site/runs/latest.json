@@ -1,8 +1,8 @@
 {
-  "slug": "tansy-newt-nook-dqbh",
-  "title": "Tansy Newt Nook",
+  "slug": "foley-flip",
+  "title": "Foley Flip",
   "stack": "vite",
-  "aesthetic": "sci-fi-terminal",
+  "aesthetic": "glassmorphism",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,13 +16,13 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 455571
+      "elapsedMs": 898683
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 455571,
-  "at": "2026-12-09T01:08:50.153Z"
+  "elapsedMs": 898683,
+  "at": "2026-12-10T01:26:56.304Z"
 }

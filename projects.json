@@ -7534,10 +7534,10 @@
         "roundhouse",
         "game"
       ],
-      "status": "needs-iteration",
+      "status": "building",
       "deployed": false,
       "createdAt": "2026-12-08T13:45:45.071Z",
-      "updatedAt": "2026-12-08T13:45:45.381Z",
+      "updatedAt": "2026-12-10T01:00:56.419Z",
       "buildPassed": false,
       "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
@@ -7572,6 +7572,41 @@
       "deployed": true,
       "createdAt": "2026-12-08T13:52:08.455Z",
       "updatedAt": "2026-12-08T14:24:22.333Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "foley-flip",
+      "title": "Foley Flip",
+      "category": "tool",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "aesthetic": "glassmorphism",
+      "theme": "audio",
+      "constraints": [
+        "3 colors max (plus black/white)",
+        "no external fonts — system fonts only"
+      ],
+      "description": "Record any sound, auto-chop it into playable pads, and turn it into an instrument.",
+      "features": [
+        "Capture a sample from mic or file upload",
+        "Auto-chop into up to 16 trigger pads",
+        "Play pads with keyboard or touch",
+        "Per-pad pitch, reverse and volume",
+        "Record loops and export a WAV"
+      ],
+      "tags": [
+        "sampling",
+        "webaudio",
+        "music",
+        "rhythm",
+        "browser"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-10T01:11:46.684Z",
+      "updatedAt": "2026-12-10T01:27:14.962Z",
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"

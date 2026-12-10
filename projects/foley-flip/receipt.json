@@ -1,0 +1,50 @@
+{
+  "slug": "foley-flip",
+  "title": "Foley Flip",
+  "stack": "vite",
+  "stackReason": "keyword vite (tool)",
+  "aesthetic": "glassmorphism",
+  "theme": "audio",
+  "constraints": [
+    "3 colors max (plus black/white)",
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 898683
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Foley Flip is a browser instrument: mic/file capture, transient auto-chop into up to 16 glass pads, keyboard/touch triggering, per-pad pitch/reverse/volume, live loop recorder with a look-ahead scheduler, and a 2-pass WAV export rendered offline. Built on Vite 8 + TypeScript + Tailwind v4 (no React available and npm install forbidden, so the UI is vanilla TS with the same stack). Verified with `npm run build` (exit 0), `npm run preview` + curl (200, real content), and a live browser pass (16 pads chopped from the demo kit, pad select, reverse, pitch badge, relative ./assets paths). Palette is exactly 3 chromatic colours (#c8ff3d, #4de8ff, #ff2e63) plus #000/#fff; system fonts only, no network fonts.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Capture a sample from mic (MediaRecorder, 20s cap, single-flight guard) or file upload / drag-and-drop (30 MB cap, 2 min cap)",
+      "Auto-chop into up to 16 trigger pads via hysteresis transient detection, loudest-first when over 16, single-onset one-shot support, silent clip rejected",
+      "Play pads with keyboard (1-4/Q-R/A-F/Z-V) or touch/pointer, live analyser VU",
+      "Per-pad pitch (-24..+24 st), reverse (cached reversed buffer) and volume 0-100%, persisted in localStorage",
+      "Record loops (2/4/8s, auto-stop, look-ahead scheduler, pause stops scheduled voices) and export a 16-bit stereo WAV rendered through OfflineAudioContext"
+    ],
+    "constraints": {
+      "colors": "#C8FF3D, #4DE8FF, #FF2E63 + #000/#FFF only",
+      "fonts": "system stacks only, no external imports",
+      "assetPaths": "relative via base './'",
+      "customCss": "src/index.css beyond the Tailwind import"
+    }
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 898683,
+  "at": "2026-12-10T01:26:56.304Z"
+}

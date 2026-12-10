@@ -1,9 +1,9 @@
 {
-  "total": 239,
+  "total": 240,
   "counts": {
-    "done": 229,
+    "done": 230,
     "needs-human": 9,
-    "needs-iteration": 1
+    "building": 1
   },
   "projects": [
     {
@@ -5465,15 +5465,15 @@
         "guide",
         "tool"
       ],
-      "updatedAt": "2026-12-09T01:08:50.149Z",
+      "updatedAt": "2026-12-09T01:09:17.959Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": false
+      "deployed": true
     },
     {
       "slug": "rowan-tern-roundhouse-55wk",
       "title": "Rowan Tern Roundhouse",
-      "status": "needs-iteration",
+      "status": "building",
       "stack": "html",
       "stackReason": "keyword html (game)",
       "category": "game",
@@ -5488,7 +5488,7 @@
         "roundhouse",
         "game"
       ],
-      "updatedAt": "2026-12-08T13:45:45.381Z",
+      "updatedAt": "2026-12-10T01:00:56.419Z",
       "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
       "deployed": false
@@ -5517,19 +5517,44 @@
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
       "deployed": true
+    },
+    {
+      "slug": "foley-flip",
+      "title": "Foley Flip",
+      "status": "done",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "category": "tool",
+      "aesthetic": "glassmorphism",
+      "theme": "audio",
+      "constraints": [
+        "3 colors max (plus black/white)",
+        "no external fonts — system fonts only"
+      ],
+      "tags": [
+        "sampling",
+        "webaudio",
+        "music",
+        "rhythm",
+        "browser"
+      ],
+      "updatedAt": "2026-12-10T01:26:56.301Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high",
+      "deployed": false
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-08T14:24:32.565Z",
-    "lastSlug": "optical-kerning-duel"
+    "lastRun": "2026-12-09T01:09:32.495Z",
+    "lastSlug": "tansy-newt-nook-dqbh"
   },
   "health": {
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-09T01:01:09.743Z",
+      "lastFail": "2026-12-10T01:00:53.129Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -5539,7 +5564,7 @@
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-09T01:01:09.744Z",
+      "lastFail": "2026-12-10T01:00:53.130Z",
       "lastError": "Model unavailable"
     }
   },
@@ -5558,22 +5583,22 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "ranToday": false,
     "buildPassed": true,
     "deployed": false,
-    "slug": "tansy-newt-nook-dqbh",
+    "slug": "foley-flip",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
     "modelsTried": [
       "opencode-go/deepseek-v4.1-flash#high"
     ],
     "lastError": null,
-    "shippedLast24h": 2,
-    "latestShippedAt": "2026-12-09T01:08:50.149Z"
+    "shippedLast24h": 1,
+    "latestShippedAt": "2026-12-10T01:26:56.301Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-09T01:08:52.734Z"
+  "updatedAt": "2026-12-10T01:26:58.643Z"
 }
