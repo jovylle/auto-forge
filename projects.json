@@ -7534,12 +7534,12 @@
         "roundhouse",
         "game"
       ],
-      "status": "building",
+      "status": "needs-iteration",
       "deployed": false,
       "createdAt": "2026-12-08T13:45:45.071Z",
-      "updatedAt": "2026-12-10T01:00:56.419Z",
+      "updatedAt": "2026-12-10T01:28:27.229Z",
       "buildPassed": false,
-      "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
+      "lastError": "2026-12-10 tick killed mid-worker by 600s cron timeout; orphan worker consolidated app.js/style.css into index.html (uncommitted) before dying — retry not counted",
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     },
     {
