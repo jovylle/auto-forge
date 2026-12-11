@@ -7533,12 +7533,12 @@ export const projects = [
       "roundhouse",
       "game"
     ],
-    "status": "building",
+    "status": "done",
     "deployed": false,
     "createdAt": "2026-12-08T13:45:45.071Z",
-    "updatedAt": "2026-12-10T01:00:56.419Z",
-    "buildPassed": false,
-    "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
+    "updatedAt": "2026-12-11T01:09:48.542Z",
+    "buildPassed": true,
+    "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   },
   {
@@ -7603,12 +7603,12 @@ export const projects = [
       "browser"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-10T01:11:46.684Z",
-    "updatedAt": "2026-12-10T01:26:56.301Z",
+    "updatedAt": "2026-12-10T01:27:14.962Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 240, done: 230, counts: {"done":230,"needs-human":9,"building":1} };
+export const stats = { total: 240, done: 231, counts: {"done":231,"needs-human":9} };

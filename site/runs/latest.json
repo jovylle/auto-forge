@@ -1,8 +1,8 @@
 {
-  "slug": "foley-flip",
-  "title": "Foley Flip",
-  "stack": "vite",
-  "aesthetic": "glassmorphism",
+  "slug": "rowan-tern-roundhouse-55wk",
+  "title": "Rowan Tern Roundhouse",
+  "stack": "html",
+  "aesthetic": "pixel-art",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,13 +16,13 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 898683
+      "elapsedMs": 534867
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 898683,
-  "at": "2026-12-10T01:26:56.304Z"
+  "elapsedMs": 534867,
+  "at": "2026-12-11T01:09:48.544Z"
 }

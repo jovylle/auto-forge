@@ -1,9 +1,8 @@
 {
   "total": 240,
   "counts": {
-    "done": 230,
-    "needs-human": 9,
-    "building": 1
+    "done": 231,
+    "needs-human": 9
   },
   "projects": [
     {
@@ -5473,7 +5472,7 @@
     {
       "slug": "rowan-tern-roundhouse-55wk",
       "title": "Rowan Tern Roundhouse",
-      "status": "building",
+      "status": "done",
       "stack": "html",
       "stackReason": "keyword html (game)",
       "category": "game",
@@ -5488,8 +5487,8 @@
         "roundhouse",
         "game"
       ],
-      "updatedAt": "2026-12-10T01:00:56.419Z",
-      "lastError": "provider errors on opencode/beam-free, opencode-go/beam-free, opencode-go/deepseek-v4.1-flash#high — retry not counted",
+      "updatedAt": "2026-12-11T01:09:48.542Z",
+      "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
       "deployed": false
     },
@@ -5538,23 +5537,23 @@
         "rhythm",
         "browser"
       ],
-      "updatedAt": "2026-12-10T01:26:56.301Z",
+      "updatedAt": "2026-12-10T01:27:14.962Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": false
+      "deployed": true
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-09T01:09:32.495Z",
-    "lastSlug": "tansy-newt-nook-dqbh"
+    "lastRun": "2026-12-10T01:27:39.943Z",
+    "lastSlug": "foley-flip"
   },
   "health": {
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-10T01:00:53.129Z",
+      "lastFail": "2026-12-11T01:00:50.658Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -5564,7 +5563,7 @@
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-10T01:00:53.130Z",
+      "lastFail": "2026-12-11T01:00:50.658Z",
       "lastError": "Model unavailable"
     }
   },
@@ -5583,22 +5582,22 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "ranToday": false,
     "buildPassed": true,
     "deployed": false,
-    "slug": "foley-flip",
+    "slug": "rowan-tern-roundhouse-55wk",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
     "modelsTried": [
       "opencode-go/deepseek-v4.1-flash#high"
     ],
     "lastError": null,
-    "shippedLast24h": 1,
-    "latestShippedAt": "2026-12-10T01:26:56.301Z"
+    "shippedLast24h": 2,
+    "latestShippedAt": "2026-12-11T01:09:48.542Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-10T01:26:58.643Z"
+  "updatedAt": "2026-12-11T01:09:49.617Z"
 }

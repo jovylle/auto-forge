@@ -10,43 +10,33 @@
     "no external fonts — system fonts only"
   ],
   "model": "opencode-go/deepseek-v4.1-flash#high",
-  "modelVia": "next in chain",
+  "modelVia": "chain",
   "attempts": [
     {
-      "model": "opencode/beam-free",
-      "via": "chain",
-      "ok": false,
-      "providerError": true,
-      "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 109
-    },
-    {
-      "model": "opencode-go/beam-free",
-      "via": "next in chain",
-      "ok": false,
-      "providerError": true,
-      "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 94
-    },
-    {
       "model": "opencode-go/deepseek-v4.1-flash#high",
-      "via": "next in chain",
-      "ok": false,
-      "providerError": true,
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
       "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 97
+      "reason": null,
+      "elapsedMs": 534867
     }
   ],
   "verifyLine": null,
-  "workerResult": null,
-  "buildPassed": false,
-  "verify": {
-    "ok": false,
-    "reason": "provider error"
+  "workerResult": {
+    "status": "pass",
+    "summary": "Single-file pixel-art arcade game. Six tern stalls orbit a spinning roundhouse; the stall nearest the bottom gate is the pick. Timing sends (gold/silver bands) feed a chain multiplier and the harbor score. The spin schedule cycles Calm/Breeze/Gale with live progress and a next-phase countdown, and each phase multiplies catches. 60-second shifts end on a stats/rank card with a localStorage best score. Verified in-browser at 375x667, 320x568 and 1280x820: launches via tap and Space, gold hits, chain heat, shift end, restart, and best-score persistence all work, with zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "tern stalls",
+      "spin schedule",
+      "harbor score"
+    ]
   },
-  "elapsedMs": 300,
-  "at": "2026-12-08T13:45:45.382Z"
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 534867,
+  "at": "2026-12-11T01:09:48.544Z"
 }
