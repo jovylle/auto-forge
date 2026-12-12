@@ -1,0 +1,44 @@
+{
+  "slug": "room-tone-loop",
+  "title": "Room Tone Loop",
+  "stack": "vite",
+  "stackReason": "keyword vite (tool)",
+  "aesthetic": "grunge",
+  "theme": "audio",
+  "constraints": [
+    "must work with keyboard only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 882455
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Room Tone Loop is a keyboard-operable grunge tape console: one-tap 2-second microphone capture, quiet-tail loop-point detection, equal-power crossfade seam, dual detuned/panned looping voices with lowpass, drift LFO and convolution reverb, live pitch/filter/drift and crossfade controls, and a stereo 16-bit WAV export rendered offline over whole loop cycles. Includes a no-mic demo room fallback.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "One-tap 2-second room capture with auto loop-point smoothing",
+      "Live pitch, filter and drift knobs over the loop",
+      "Crossfade length slider to kill the seam",
+      "Export the looped pad as a WAV",
+      "Keyboard-only operation with R / Space / E shortcuts, tab order, arrow-key sliders and visible focus",
+      "Demo room fallback when microphone access is unavailable"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 882455,
+  "at": "2026-12-12T01:15:58.141Z"
+}

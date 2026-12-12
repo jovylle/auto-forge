@@ -7534,9 +7534,9 @@ export const projects = [
       "game"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-08T13:45:45.071Z",
-    "updatedAt": "2026-12-11T01:09:48.542Z",
+    "updatedAt": "2026-12-11T01:10:20.982Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
@@ -7609,6 +7609,39 @@ export const projects = [
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "room-tone-loop",
+    "title": "Room Tone Loop",
+    "category": "tool",
+    "stack": "vite",
+    "stackReason": "keyword vite (tool)",
+    "aesthetic": "grunge",
+    "theme": "audio",
+    "constraints": [
+      "must work with keyboard only"
+    ],
+    "description": "Record two seconds of your room and loop it into a drifting ambient pad.",
+    "features": [
+      "One-tap 2-second room capture with auto loop-point smoothing",
+      "Live pitch, filter and drift knobs over the loop",
+      "Crossfade length slider to kill the seam",
+      "Export the looped pad as a WAV"
+    ],
+    "tags": [
+      "webaudio",
+      "sampler",
+      "ambient",
+      "loops",
+      "microphone"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-12T01:01:03.697Z",
+    "updatedAt": "2026-12-12T01:15:58.139Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 240, done: 231, counts: {"done":231,"needs-human":9} };
+export const stats = { total: 241, done: 232, counts: {"done":232,"needs-human":9} };

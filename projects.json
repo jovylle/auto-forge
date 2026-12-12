@@ -7610,6 +7610,39 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "room-tone-loop",
+      "title": "Room Tone Loop",
+      "category": "tool",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "aesthetic": "grunge",
+      "theme": "audio",
+      "constraints": [
+        "must work with keyboard only"
+      ],
+      "description": "Record two seconds of your room and loop it into a drifting ambient pad.",
+      "features": [
+        "One-tap 2-second room capture with auto loop-point smoothing",
+        "Live pitch, filter and drift knobs over the loop",
+        "Crossfade length slider to kill the seam",
+        "Export the looped pad as a WAV"
+      ],
+      "tags": [
+        "webaudio",
+        "sampler",
+        "ambient",
+        "loops",
+        "microphone"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-12T01:01:03.697Z",
+      "updatedAt": "2026-12-12T01:16:10.135Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"

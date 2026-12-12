@@ -1,8 +1,8 @@
 {
-  "slug": "rowan-tern-roundhouse-55wk",
-  "title": "Rowan Tern Roundhouse",
-  "stack": "html",
-  "aesthetic": "pixel-art",
+  "slug": "room-tone-loop",
+  "title": "Room Tone Loop",
+  "stack": "vite",
+  "aesthetic": "grunge",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,13 +16,13 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 534867
+      "elapsedMs": 882455
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 534867,
-  "at": "2026-12-11T01:09:48.544Z"
+  "elapsedMs": 882455,
+  "at": "2026-12-12T01:15:58.141Z"
 }
