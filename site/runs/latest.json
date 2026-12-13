@@ -1,8 +1,8 @@
 {
-  "slug": "room-tone-loop",
-  "title": "Room Tone Loop",
-  "stack": "vite",
-  "aesthetic": "grunge",
+  "slug": "syllable-samba",
+  "title": "Syllable Samba",
+  "stack": "html",
+  "aesthetic": "japanese-cyberpunk",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,13 +16,13 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 882455
+      "elapsedMs": 706260
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 882455,
-  "at": "2026-12-12T01:15:58.141Z"
+  "elapsedMs": 706260,
+  "at": "2026-12-13T01:12:53.385Z"
 }

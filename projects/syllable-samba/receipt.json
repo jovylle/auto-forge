@@ -1,0 +1,47 @@
+{
+  "slug": "syllable-samba",
+  "title": "Syllable Samba",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "japanese-cyberpunk",
+  "theme": "audio",
+  "constraints": [
+    "3 colors max (plus black/white)",
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 706260
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Syllable Samba: a typographic sequencer where every typed syllable becomes a drum step. Includes a heuristic syllabifier (English + CJK), three synthesised drum kits (NEON/TAPE/IRON), tempo and swing controls, a looping eighth-note sequencer with per-pad voice swapping, a live spectrum scope, localStorage persistence, and offline WAV export (2 loops, 44.1 kHz, 16-bit stereo). Verified in Chrome: pads, playback, kit switch, tempo/swing, loop-off auto-stop, Japanese input, 30-step wrapping, persistence, and a valid WAV header at 375px and 1920px widths with a clean console.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Type text and every syllable lands as a drum hit",
+      "Built-in kick, snare and hi-hat sample pack (3 synthesised kits: NEON, TAPE, IRON)",
+      "Tempo (56–180 BPM) and swing (0–66%) controls with live readouts",
+      "Kit-swap segmented control with audition hits",
+      "Loop toggle, live step readout, pad hit flashes",
+      "WAV export of two loops (44.1 kHz / 16-bit / stereo) with swing applied",
+      "Per-pad voice cycling (kick / snare / hat)",
+      "Japanese (kana/kanji) input support and localStorage persistence"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 706260,
+  "at": "2026-12-13T01:12:53.383Z"
+}

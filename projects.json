@@ -7643,6 +7643,39 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+    },
+    {
+      "slug": "syllable-samba",
+      "title": "Syllable Samba",
+      "category": "generative",
+      "stack": "html",
+      "stackReason": "keyword html (generative)",
+      "aesthetic": "japanese-cyberpunk",
+      "theme": "audio",
+      "constraints": [
+        "3 colors max (plus black/white)",
+        "no external fonts — system fonts only"
+      ],
+      "description": "Type a sentence and hear each syllable drummed into a looping rhythm with built-in samples.",
+      "features": [
+        "Type text and every syllable lands as a drum hit",
+        "Built-in kick, snare and hi-hat sample pack",
+        "Tempo, swing and kit-swap controls",
+        "Loop the pattern and export it as WAV"
+      ],
+      "tags": [
+        "webaudio",
+        "rhythm",
+        "samples",
+        "text-to-audio"
+      ],
+      "status": "done",
+      "deployed": true,
+      "createdAt": "2026-12-13T01:01:07.104Z",
+      "updatedAt": "2026-12-13T01:13:06.187Z",
+      "buildPassed": true,
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
   "generatedAt": "2026-08-29T00:00:00.000Z"

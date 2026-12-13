@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Syllable Samba — 音節サンバ</title>
+  <meta name="description" content="Type a sentence. Every syllable becomes a drum hit in a looping rhythm. Built-in kick, snare and hi-hat packs. Export as WAV." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff2a45'/%3E%3Ctext x='32' y='46' font-family='Hiragino Mincho ProN,serif' font-size='42' text-anchor='middle' fill='%2307070b'%3E%E9%9F%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="fx" aria-hidden="true"></div>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-mark">音</span>
+    <span class="rail-jp">音節サンバ</span>
+    <span class="rail-code">SS / 01</span>
+  </aside>
+
+  <div class="page">
+
+    <header class="mast">
+      <p class="kicker mono"><span class="kicker-dot"></span>TEXT → PERCUSSION → LOOP</p>
+
+      <div class="mast-row">
+        <div class="title-stack">
+          <h1 class="title">SYLLABLE</h1>
+          <h1 class="title title--alt">SAMBA</h1>
+        </div>
+        <div class="seal-col">
+          <div class="seal" aria-hidden="true"><span>音節</span></div>
+          <span class="seal-note mono" aria-hidden="true">打楽器</span>
+        </div>
+      </div>
+
+      <div class="mast-foot">
+        <p class="lede">Type a sentence. Each syllable lands as a drum hit on its own step — a loop that keeps asking for more words.</p>
+        <dl class="specs mono">
+          <div><dt>KITS</dt><dd>3 PACKS</dd></div>
+          <div><dt>VOICES</dt><dd>K / S / HH</dd></div>
+          <div><dt>OUT</dt><dd>WAV 44.1k</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <main>
+      <section class="block">
+        <div class="block-head">
+          <h2 class="label mono"><span class="num">01</span>ことば / INPUT</h2>
+          <p class="hint mono">日本語 OK</p>
+        </div>
+        <div class="type-wrap">
+          <label class="sr" for="text">Text to drum</label>
+          <textarea id="text" rows="2" maxlength="220" spellcheck="false" autocomplete="off" autocapitalize="off"
+            placeholder="Type a sentence…">Electric koi drift in the rain</textarea>
+          <div class="counter mono">
+            <span id="count-syl">8</span> SYLLABLES
+            <span class="sep">/</span>
+            <span id="count-word">7</span> WORDS
+            <span class="sep">/</span>
+            <span id="count-loop">2.14</span>s LOOP
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2 class="label mono"><span class="num">02</span>リズム / PATTERN</h2>
+          <p class="hint mono">
+            <span class="lg lg--k">● kick</span>
+            <span class="lg lg--s">× snare</span>
+            <span class="lg lg--h">· hat</span>
+            <span class="hint-note">— tap a pad to swap</span>
+          </p>
+        </div>
+        <div id="pads" class="pads" role="group" aria-label="Syllable rhythm pads"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2 class="label mono"><span class="num">03</span>演奏 / TRANSPORT</h2>
+          <p class="hint mono">STEP <span id="step-now" class="readout">--</span> / <span id="step-total">08</span></p>
+        </div>
+
+        <div class="transport">
+          <div class="trans-actions">
+            <button id="play" class="btn btn--play" type="button" aria-pressed="false">
+              <span class="ico">▶</span><span id="play-txt">PLAY</span>
+            </button>
+            <button id="loop" class="btn btn--loop is-on" type="button" aria-pressed="true">
+              <span class="ico">↻</span>LOOP
+            </button>
+            <button id="wav" class="btn btn--wav" type="button">
+              <span class="ico">⤓</span><span id="wav-txt">WAV</span>
+            </button>
+          </div>
+
+          <div class="knobs">
+            <label class="knob">
+              <span class="k-head mono">TEMPO <b id="tempo-v">112</b> BPM</span>
+              <input id="tempo" type="range" min="56" max="180" step="1" value="112" />
+            </label>
+            <label class="knob">
+              <span class="k-head mono">SWING <b id="swing-v">18</b> %</span>
+              <input id="swing" type="range" min="0" max="66" step="1" value="18" />
+            </label>
+            <div class="knob">
+              <span class="k-head mono">KIT <b id="kit-v">NEON</b></span>
+              <div class="kits" id="kits" role="group" aria-label="Drum kit">
+                <button class="kit is-on" data-kit="neon" type="button">NEON</button>
+                <button class="kit" data-kit="tape" type="button">TAPE</button>
+                <button class="kit" data-kit="iron" type="button">IRON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-wrap">
+          <canvas id="scope" aria-hidden="true"></canvas>
+          <div class="scope-meta mono"><span>OUT</span><span id="kit-tag">NEON / 44.1k</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot mono">
+      <span>音節サンバ — SYLLABLE SAMBA</span>
+      <span class="foot-mid"><i></i>NO SAMPLES DOWNLOADED · EVERY HIT SYNTHESISED</span>
+      <span>SPACE = PLAY / STOP</span>
+    </footer>
+  </div>
+
+  <p id="status" class="sr" aria-live="polite"></p>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

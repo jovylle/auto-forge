@@ -7636,12 +7636,45 @@ export const projects = [
       "microphone"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-12T01:01:03.697Z",
-    "updatedAt": "2026-12-12T01:15:58.139Z",
+    "updatedAt": "2026-12-12T01:16:10.135Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "syllable-samba",
+    "title": "Syllable Samba",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "japanese-cyberpunk",
+    "theme": "audio",
+    "constraints": [
+      "3 colors max (plus black/white)",
+      "no external fonts — system fonts only"
+    ],
+    "description": "Type a sentence and hear each syllable drummed into a looping rhythm with built-in samples.",
+    "features": [
+      "Type text and every syllable lands as a drum hit",
+      "Built-in kick, snare and hi-hat sample pack",
+      "Tempo, swing and kit-swap controls",
+      "Loop the pattern and export it as WAV"
+    ],
+    "tags": [
+      "webaudio",
+      "rhythm",
+      "samples",
+      "text-to-audio"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-13T01:01:07.104Z",
+    "updatedAt": "2026-12-13T01:12:53.381Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 241, done: 232, counts: {"done":232,"needs-human":9} };
+export const stats = { total: 242, done: 233, counts: {"done":233,"needs-human":9} };
