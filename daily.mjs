@@ -441,7 +441,7 @@ async function main() {
       passed: manifest.runs.filter(r => r.buildPassed).length,
       attempts: manifest.runs.reduce((s,r) => s + (r.attempts?.length||0), 0),
       modelsTried: [...new Set(manifest.runs.flatMap(r => r.modelsTried || []))],
-      paidAttempts: manifest.runs.reduce((s,r) => s + (r.attempts||[]).filter(a => /deepseek|glm|muse/.test(a.model)).length, 0),
+      paidAttempts: manifest.runs.reduce((s,r) => s + (r.attempts||[]).filter(a => /deepseek|glm|muse/.test(a.model) && !/-free(#|$)/.test(a.model)).length, 0),
       elapsedMs: manifest.runs.reduce((s,r) => s + (r.elapsedMs||0), 0),
     };
     manifest.updatedAt = new Date().toISOString();

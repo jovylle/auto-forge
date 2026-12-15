@@ -65,15 +65,18 @@ export const config = {
     // unavailable"); a chain slot that can never answer only costs a timeout.
     // Nov-21: OpenCode Zen and OpenCode Go meter the same beam-free id on
     // separate allowances, so Go-first doubles the free runway.
+    // Dec-15: owner wants free-first to save paid tokens — free Zen deepseek
+    // first, paid Go deepseek second as the fallback; repairModel stays paid.
     buildChain: [
-      "opencode-go/deepseek-v4.1-flash#high", // Dec-15 primary (owner request)
-      "opencode-go/beam-free",                // 2/2, does not train on requests
+      "opencode/deepseek-v4.1-flash-free",    // 1/1 free Zen deepseek (owner request; zero-retention per local docs)
+      "opencode-go/deepseek-v4.1-flash#high", // 2/2 paid fallback, #high effort (never #xhigh)
+      "opencode-go/beam-free",                // 3/2, does not train on requests
       "opencode/beam-free",                   // Zen side; its quota resets daily
       "opencode-go/muse-ember-1.1-free",      // confirmed via `opencode models` Dec-15
       "opencode-go/subq-savant-1.4-free",
       // Dec-15: dropped iceman-contributor-free — *-contributor* IDs train on request data.
     ],
-    repairModel: "opencode-go/deepseek-v4.1-flash#high", // kept separate: chain tail is now a free fallback
+    repairModel: "opencode-go/deepseek-v4.1-flash#high", // kept paid: repairs a broken build with the strongest model
     smart: "opencode-go/glm-5.2",
     // circuit breaker
     breakerFails: 2,           // consecutive fails to demote for 3 days
