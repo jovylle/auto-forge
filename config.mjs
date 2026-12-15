@@ -66,10 +66,14 @@ export const config = {
     // Nov-21: OpenCode Zen and OpenCode Go meter the same beam-free id on
     // separate allowances, so Go-first doubles the free runway.
     buildChain: [
+      "opencode-go/deepseek-v4.1-flash#high", // Dec-15 primary (owner request)
       "opencode-go/beam-free",                // 2/2, does not train on requests
       "opencode/beam-free",                   // Zen side; its quota resets daily
-      "opencode-go/deepseek-v4.1-flash#high", // paid fallback when both free quotas are out
+      "opencode-go/muse-ember-1.1-free",      // confirmed via `opencode models` Dec-15
+      "opencode-go/subq-savant-1.4-free",
+      "opencode-go/iceman-contributor-free",
     ],
+    repairModel: "opencode-go/deepseek-v4.1-flash#high", // kept separate: chain tail is now a free fallback
     smart: "opencode-go/glm-5.2",
     // circuit breaker
     breakerFails: 2,           // consecutive fails to demote for 3 days

@@ -246,7 +246,7 @@ async function buildProject(idea, isContinue=false) {
 
   // One repair retry with the paid model when the last attempt produced
   // something broken (not just a refusal), with the verifier's reason in hand.
-  const paidModel = config.models.buildChain[config.models.buildChain.length - 1];
+  const paidModel = config.models.repairModel || config.models.buildChain[config.models.buildChain.length - 1];
   const spentMs = attempts.reduce((s,a)=>s+a.elapsedMs,0);
   if (!final.ok && !final.providerFailed && !final.noWork && paidModel && spentMs < 30*60*1000) {
     const why = `${final.v.reason}${final.v.log ? " — " + String(final.v.log).slice(0, 600) : ""}`;
