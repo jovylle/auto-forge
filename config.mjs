@@ -71,7 +71,7 @@ export const config = {
       "opencode/beam-free",                   // Zen side; its quota resets daily
       "opencode-go/muse-ember-1.1-free",      // confirmed via `opencode models` Dec-15
       "opencode-go/subq-savant-1.4-free",
-      "opencode-go/iceman-contributor-free",
+      // Dec-15: dropped iceman-contributor-free — *-contributor* IDs train on request data.
     ],
     repairModel: "opencode-go/deepseek-v4.1-flash#high", // kept separate: chain tail is now a free fallback
     smart: "opencode-go/glm-5.2",
