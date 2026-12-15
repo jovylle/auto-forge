@@ -1,8 +1,8 @@
 {
-  "slug": "syllable-samba",
-  "title": "Syllable Samba",
+  "slug": "bottlecap-breakbeat",
+  "title": "Bottlecap Breakbeat",
   "stack": "html",
-  "aesthetic": "japanese-cyberpunk",
+  "aesthetic": "steampunk",
   "model": "opencode-go/deepseek-v4.1-flash#high",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,13 +16,13 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 706260
+      "elapsedMs": 581271
     }
   ],
   "buildPassed": true,
   "verify": {
     "ok": true
   },
-  "elapsedMs": 706260,
-  "at": "2026-12-13T01:12:53.385Z"
+  "elapsedMs": 581271,
+  "at": "2026-12-15T01:14:04.155Z"
 }

@@ -1,7 +1,7 @@
 {
-  "total": 242,
+  "total": 243,
   "counts": {
-    "done": 233,
+    "done": 234,
     "needs-human": 9
   },
   "projects": [
@@ -5585,7 +5585,31 @@
         "samples",
         "text-to-audio"
       ],
-      "updatedAt": "2026-12-13T01:12:53.381Z",
+      "updatedAt": "2026-12-13T01:13:06.187Z",
+      "lastError": null,
+      "lastModel": "opencode-go/deepseek-v4.1-flash#high",
+      "deployed": true
+    },
+    {
+      "slug": "bottlecap-breakbeat",
+      "title": "Bottlecap Breakbeat",
+      "status": "done",
+      "stack": "html",
+      "stackReason": "keyword html (generative)",
+      "category": "generative",
+      "aesthetic": "steampunk",
+      "theme": "audio",
+      "constraints": [
+        "must have an easter egg"
+      ],
+      "tags": [
+        "sampler",
+        "webaudio",
+        "rhythm",
+        "sound-toy",
+        "breakbeat"
+      ],
+      "updatedAt": "2026-12-15T01:14:04.151Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
       "deployed": false
@@ -5595,13 +5619,13 @@
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-12T01:16:25.607Z",
-    "lastSlug": "room-tone-loop"
+    "lastRun": "2026-12-13T01:13:23.124Z",
+    "lastSlug": "syllable-samba"
   },
   "health": {
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-13T01:00:49.498Z",
+      "lastFail": "2026-12-15T01:01:20.839Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -5611,7 +5635,7 @@
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-13T01:00:49.499Z",
+      "lastFail": "2026-12-15T01:01:20.842Z",
       "lastError": "Model unavailable"
     }
   },
@@ -5630,22 +5654,22 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "ranToday": false,
     "buildPassed": true,
     "deployed": false,
-    "slug": "syllable-samba",
+    "slug": "bottlecap-breakbeat",
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
     "modelsTried": [
       "opencode-go/deepseek-v4.1-flash#high"
     ],
     "lastError": null,
-    "shippedLast24h": 2,
-    "latestShippedAt": "2026-12-13T01:12:53.381Z"
+    "shippedLast24h": 1,
+    "latestShippedAt": "2026-12-15T01:14:04.151Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-13T01:12:56.167Z"
+  "updatedAt": "2026-12-15T01:14:04.772Z"
 }

@@ -1,0 +1,44 @@
+{
+  "slug": "bottlecap-breakbeat",
+  "title": "Bottlecap Breakbeat",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "steampunk",
+  "theme": "audio",
+  "constraints": [
+    "must have an easter egg"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 581271
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Bottlecap Breakbeat: a steampunk tabletop sampler in plain HTML/CSS/JS. Records a mic one-shot with auto-trim, slices it on detected onsets into 16 bottlecap pads (derived pitched/reversed voices fill any spare caps), shows a zoomable/draggable waveform with slice marks, runs a lookahead-scheduled 16-step swing sequencer, and offers one-tap randomize plus offline-rendered 2-bar WAV export. Easter egg: Konami code or seven taps on the pressure dial opens the 'Overpressure' relief valve (196 BPM, 42% swing, wax-sealed certificate, steam burst). Verified in Chrome: demo load, record pipeline, pattern toggles, zoom, randomize, WAV (1.06 MB RIFF, stereo 44.1 kHz), egg triggers, localStorage restore, 375px and 1280px layouts, zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "mic one-shot recorder with auto-trim",
+      "16-pad slice grid with waveform zoom",
+      "quantized loop sequencer with swing",
+      "one-tap randomize and export WAV",
+      "easter egg (Konami code / 7 dial taps -> Overpressure mode)",
+      "persistence via localStorage"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true
+  },
+  "elapsedMs": 581271,
+  "at": "2026-12-15T01:14:04.153Z"
+}

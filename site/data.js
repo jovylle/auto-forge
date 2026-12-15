@@ -7669,12 +7669,45 @@ export const projects = [
       "text-to-audio"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-13T01:01:07.104Z",
-    "updatedAt": "2026-12-13T01:12:53.381Z",
+    "updatedAt": "2026-12-13T01:13:06.187Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "bottlecap-breakbeat",
+    "title": "Bottlecap Breakbeat",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "steampunk",
+    "theme": "audio",
+    "constraints": [
+      "must have an easter egg"
+    ],
+    "description": "Tap any tabletop sound, slice it into pads, and build a looping breakbeat in seconds.",
+    "features": [
+      "Mic one-shot recorder with auto-trim",
+      "16-pad slice grid with waveform zoom",
+      "Quantized loop sequencer with swing",
+      "One-tap randomize and export WAV"
+    ],
+    "tags": [
+      "sampler",
+      "webaudio",
+      "rhythm",
+      "sound-toy",
+      "breakbeat"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-15T01:04:22.861Z",
+    "updatedAt": "2026-12-15T01:14:04.151Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
   }
 ];
-export const stats = { total: 242, done: 233, counts: {"done":233,"needs-human":9} };
+export const stats = { total: 243, done: 234, counts: {"done":234,"needs-human":9} };
