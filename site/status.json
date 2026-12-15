@@ -4,6 +4,10 @@
     "done": 234,
     "needs-human": 9
   },
+  "quality": {
+    "checked": 9,
+    "quarantined": []
+  },
   "projects": [
     {
       "slug": "void-typist",
@@ -23,7 +27,10 @@
       "updatedAt": "2026-08-28T18:51:12.294Z",
       "lastError": null,
       "lastModel": null,
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "habit-constellation",
@@ -43,7 +50,10 @@
       "updatedAt": "2026-09-03T20:46:08.000Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (misdirected bgoc-tick build, verified)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "shelf-shelf",
@@ -63,7 +73,10 @@
       "updatedAt": "2026-08-30T01:02:00Z",
       "lastError": null,
       "lastModel": null,
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chromatic-calendar-mood-as-color",
@@ -85,7 +98,10 @@
       "updatedAt": "2026-08-31T01:09:21.954Z",
       "lastError": null,
       "lastModel": "placeholder-manual-glassmorphism",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chromatic-calendar-mood-as-color-nk6c",
@@ -107,7 +123,10 @@
       "updatedAt": "2026-09-01T01:20:00.000Z",
       "lastError": null,
       "lastModel": "manual-neo-brutalism",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "habit-constellation-3233",
@@ -130,7 +149,10 @@
       "updatedAt": "2026-09-02T01:10:58.524Z",
       "lastError": null,
       "lastModel": "opencode/deepseek-v4-flash-free (recovered build)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "puddle-atlas",
@@ -153,7 +175,10 @@
       "updatedAt": "2026-09-04T03:07:19Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (worker timeout-killed at 18m, human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ghost-antenna",
@@ -176,7 +201,10 @@
       "updatedAt": "2026-09-05T04:25:01.203Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moss-clock",
@@ -198,7 +226,10 @@
       "updatedAt": "2026-09-04T16:04:46.418Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ice-melt",
@@ -220,7 +251,10 @@
       "updatedAt": "2026-09-05T10:41:35.348Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "staircase-ballads",
@@ -242,7 +276,10 @@
       "updatedAt": "2026-09-05T17:08:05.882Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "foghorn-funeral",
@@ -264,7 +301,10 @@
       "updatedAt": "2026-09-05T23:26:53.717Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "excuse-roulette",
@@ -287,7 +327,10 @@
       "updatedAt": "2026-09-06T05:39:58Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (built at repo root, human relocated into project + verified)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "drawer-oracle",
@@ -309,7 +352,10 @@
       "updatedAt": "2026-09-06T12:20:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (timeout-killed mid-verify, human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "crumb-budget",
@@ -331,7 +377,10 @@
       "updatedAt": "2026-09-07T03:20:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass, timeout before VERIFY; human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "neon-tide-audio-reactive-particle-shore",
@@ -354,7 +403,10 @@
       "updatedAt": "2026-09-07T08:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ghost-grid-collaborative-pixel-haunt",
@@ -377,7 +429,10 @@
       "updatedAt": "2026-09-07T07:46:57.974Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "folded-city-origami-map-explorer",
@@ -399,7 +454,10 @@
       "updatedAt": "2026-09-07T14:15:36.142Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pocket-inventory-drag-drop-rpg-backpack",
@@ -421,7 +479,10 @@
       "updatedAt": "2026-09-08T05:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (timeout kill, no result.json; human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "receipt-oracle-expense-fortune-teller",
@@ -444,7 +505,10 @@
       "updatedAt": "2026-09-08T03:02:27.542Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "receipt-oracle-expense-fortune-teller-1eap",
@@ -467,7 +531,10 @@
       "updatedAt": "2026-09-08T09:40:28.391Z",
       "lastError": "superseded by -akhg (both shipped); parked, do not retry",
       "lastModel": null,
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "receipt-oracle-expense-fortune-teller-akhg",
@@ -490,7 +557,10 @@
       "updatedAt": "2026-09-08T09:39:00.958Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "crumb-budget-8iqm",
@@ -513,7 +583,10 @@
       "updatedAt": "2026-09-08T16:04:52.103Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "comet-queue",
@@ -535,7 +608,10 @@
       "updatedAt": "2026-09-09T05:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (timeout kill, no result.json; human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "glass-orchard",
@@ -557,7 +633,10 @@
       "updatedAt": "2026-09-09T17:19:49.733Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ember-atlas",
@@ -580,7 +659,10 @@
       "updatedAt": "2026-09-10T05:58:36.338Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "paper-garden",
@@ -602,7 +684,10 @@
       "updatedAt": "2026-09-10T12:20:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass, exit 1 before VERIFY; human verified)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lantern-ledger",
@@ -625,7 +710,10 @@
       "updatedAt": "2026-09-11T03:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (timeout kill, no result.json; human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "static-picnic",
@@ -648,7 +736,10 @@
       "updatedAt": "2026-09-11T05:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass, died before VERIFY; human ran final build — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "glass-orchard-fruit-merge",
@@ -670,7 +761,10 @@
       "updatedAt": "2026-09-11T01:17:40.248Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moon-pantry",
@@ -692,7 +786,10 @@
       "updatedAt": "2026-09-11T07:21:55.274Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "brine-clock",
@@ -714,7 +811,10 @@
       "updatedAt": "2026-09-11T14:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; human fixed missing CSS import + built — exit 0)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lantern-ledger-night-journal",
@@ -737,7 +837,10 @@
       "updatedAt": "2026-09-12T13:55:58.286Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "brine-clock-tide-timer",
@@ -760,7 +863,10 @@
       "updatedAt": "2026-09-12T08:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; human verified)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kinetic-type-playground",
@@ -783,7 +889,10 @@
       "updatedAt": "2026-09-13T08:23:12.464Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kinetic-type-playground-o2ok",
@@ -806,7 +915,10 @@
       "updatedAt": "2026-09-13T14:36:00.295Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "paper-garden-origami-flora",
@@ -828,7 +940,10 @@
       "updatedAt": "2026-09-13T20:45:58.032Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "glyph-drift",
@@ -851,7 +966,10 @@
       "updatedAt": "2026-09-14T01:03:09.381Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "serif-storm",
@@ -874,7 +992,10 @@
       "updatedAt": "2026-09-14T02:56:12.398Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moth-radio-night-signals",
@@ -897,7 +1018,10 @@
       "updatedAt": "2026-09-14T09:00:12.078Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kern-panic",
@@ -921,7 +1045,10 @@
       "updatedAt": "2026-09-14T15:04:56.470Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tide-choir",
@@ -944,7 +1071,10 @@
       "updatedAt": "2026-09-14T22:05:47.872Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "weight-parade",
@@ -967,7 +1097,10 @@
       "updatedAt": "2026-09-15T01:04:44.052Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ligature-lagoon",
@@ -990,7 +1123,10 @@
       "updatedAt": "2026-09-15T04:10:31.138Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "type-tumble",
@@ -1014,7 +1150,10 @@
       "updatedAt": "2026-09-15T10:14:44.483Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "counterform-carnival",
@@ -1037,7 +1176,10 @@
       "updatedAt": "2026-09-15T17:00:00Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "descender-dive",
@@ -1060,7 +1202,10 @@
       "updatedAt": "2026-09-15T22:22:33.941Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "inkwell-observatory-star-notes",
@@ -1083,7 +1228,10 @@
       "updatedAt": "2026-09-16T01:03:05.111Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "baseline-bazaar",
@@ -1107,7 +1255,10 @@
       "updatedAt": "2026-09-16T04:28:57.650Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "slab-serif-speedway",
@@ -1130,7 +1281,10 @@
       "updatedAt": "2026-09-16T10:33:24.546Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ascender-arcade",
@@ -1154,7 +1308,10 @@
       "updatedAt": "2026-09-16T16:38:23.228Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kerning-karaoke",
@@ -1177,7 +1334,10 @@
       "updatedAt": "2026-09-16T22:43:36.645Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "reverb-reef",
@@ -1201,7 +1361,10 @@
       "updatedAt": "2026-09-17T01:04:37.543Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "echo-garden-oscillator",
@@ -1225,7 +1388,10 @@
       "updatedAt": "2026-09-17T04:52:38.931Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kick-drum-dojo",
@@ -1248,7 +1414,10 @@
       "updatedAt": "2026-09-17T11:09:57.708Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "cinder-ledger-ash-accounts",
@@ -1270,7 +1439,10 @@
       "updatedAt": "2026-09-17T18:12:37.848Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "dune-switch-desert-relays",
@@ -1292,7 +1464,10 @@
       "updatedAt": "2026-09-17T18:32:04.552Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "wobble-choir-lab",
@@ -1317,7 +1492,10 @@
       "updatedAt": "2026-09-18T00:43:05.795Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tape-loop-lagoon",
@@ -1340,7 +1518,10 @@
       "updatedAt": "2026-09-18T01:06:19.524Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "sub-bass-sandbox",
@@ -1364,7 +1545,10 @@
       "updatedAt": "2026-09-18T06:49:57.285Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "granular-grove-synth",
@@ -1388,7 +1572,10 @@
       "updatedAt": "2026-09-18T13:01:31.447Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "vinyl-crackle-cove",
@@ -1411,7 +1598,10 @@
       "updatedAt": "2026-09-18T13:52:25.583Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hi-hat-habitat",
@@ -1434,7 +1624,10 @@
       "updatedAt": "2026-09-18T20:43:11.745Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fader-fern-playground",
@@ -1457,7 +1650,10 @@
       "updatedAt": "2026-09-18T21:03:09.414Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chorus-bloom-box",
@@ -1480,7 +1676,10 @@
       "updatedAt": "2026-09-19T01:04:18.752Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "pocket-polyrhythm-park",
@@ -1504,7 +1703,10 @@
       "updatedAt": "2026-09-19T04:19:59.143Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-kite",
@@ -1527,7 +1729,10 @@
       "updatedAt": "2026-09-23T00:00:00Z",
       "lastError": "superseded — shipped under a suffixed variant; parked, do not retry (scaffold untouched — worker wrote no app code)",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fog-market",
@@ -1549,7 +1754,10 @@
       "updatedAt": "2026-09-23T00:00:00Z",
       "lastError": "superseded — shipped under a suffixed variant; parked, do not retry (scaffold untouched — worker wrote no app code)",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "rust-atlas",
@@ -1571,7 +1779,10 @@
       "updatedAt": "2026-11-21T11:52:20.837Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ice-melt-emkn",
@@ -1593,7 +1804,10 @@
       "updatedAt": "2026-09-19T22:51:48.253Z",
       "lastError": "build failed",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ghost-antenna-12o7",
@@ -1616,7 +1830,10 @@
       "updatedAt": "2026-09-20T01:06:05.311Z",
       "lastError": null,
       "lastModel": "manual-placeholder-dark-fantasy",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fog-market-q4yd",
@@ -1638,7 +1855,10 @@
       "updatedAt": "2026-09-22T05:00:00Z",
       "lastError": null,
       "lastModel": "unknown repair pass in worktree (Sep 20); human verified + shipped",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "inkwell-observatory",
@@ -1660,7 +1880,10 @@
       "updatedAt": "2026-09-20T13:07:58.888Z",
       "lastError": "build failed",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "puddle-atlas-8sxw",
@@ -1682,7 +1905,10 @@
       "updatedAt": "2026-09-20T19:18:54.265Z",
       "lastError": "build failed",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moth-radio",
@@ -1705,7 +1931,10 @@
       "updatedAt": "2026-09-21T01:40:04.000Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "dune-switch",
@@ -1727,7 +1956,10 @@
       "updatedAt": "2026-09-23T00:00:00Z",
       "lastError": "superseded — shipped under a suffixed variant; parked, do not retry (scaffold untouched — worker wrote no app code)",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fog-market-mist-trading",
@@ -1750,7 +1982,10 @@
       "updatedAt": "2026-09-21T08:31:47.572Z",
       "lastError": "scaffold untouched — worker wrote no app code",
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tape-loop-garden",
@@ -1774,7 +2009,10 @@
       "updatedAt": "2026-09-21T14:48:00.858Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "bubble-reverb-arcade",
@@ -1798,7 +2036,10 @@
       "updatedAt": "2026-09-21T21:14:29.692Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "velvet-metronome-club",
@@ -1821,7 +2062,10 @@
       "updatedAt": "2026-09-21T21:42:28.640Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "static-bloom-choir",
@@ -1845,7 +2089,10 @@
       "updatedAt": "2026-09-22T01:11:44.730Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "wobble-drum-picnic",
@@ -1868,7 +2115,10 @@
       "updatedAt": "2026-09-22T03:57:48.545Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hiss-harbor-choir",
@@ -1892,7 +2142,10 @@
       "updatedAt": "2026-09-22T10:08:09.898Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "glass-arp-playground",
@@ -1916,7 +2169,10 @@
       "updatedAt": "2026-09-22T10:16:57.641Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-kite-v2g4",
@@ -1938,7 +2194,10 @@
       "updatedAt": "2026-09-22T16:25:44.525Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "juniper-signal-garden",
@@ -1961,7 +2220,10 @@
       "updatedAt": "2026-09-22T22:43:57.667Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "echo-fern-sequencer",
@@ -1985,7 +2247,10 @@
       "updatedAt": "2026-09-23T01:04:47.866Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "neon-apiary",
@@ -2007,7 +2272,10 @@
       "updatedAt": "2026-09-23T04:58:21.491Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pebble-semaphore",
@@ -2029,7 +2297,10 @@
       "updatedAt": "2026-09-24T17:10:55.627Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "orbit-spring-atelier",
@@ -2052,7 +2323,10 @@
       "updatedAt": "2026-09-25T17:18:36.143Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ivory-lowtide",
@@ -2075,7 +2349,10 @@
       "updatedAt": "2026-09-26T05:32:26.597Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "umber-lighthouse-choir",
@@ -2098,7 +2375,10 @@
       "updatedAt": "2026-09-26T17:41:16.275Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "glasswing-market",
@@ -2120,7 +2400,10 @@
       "updatedAt": "2026-09-26T23:47:42.404Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "gravity-harp-garden",
@@ -2144,7 +2427,10 @@
       "updatedAt": "2026-09-27T01:06:45.186Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "midnight-trolley-ledger",
@@ -2167,7 +2453,10 @@
       "updatedAt": "2026-09-27T06:07:59.374Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free (worker pass; tick verify failed on deleted node_modules symlink, human restored symlink + rebuilt green)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "eelgrass-ensemble",
@@ -2189,7 +2478,10 @@
       "updatedAt": "2026-09-27T12:17:50.891Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "piston-poetry-club",
@@ -2211,7 +2503,10 @@
       "updatedAt": "2026-09-27T18:23:02.409Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "waxwing-weather-station",
@@ -2234,7 +2529,10 @@
       "updatedAt": "2026-09-28T00:33:58.349Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "salt-meridian",
@@ -2256,7 +2554,10 @@
       "updatedAt": "2026-09-28T01:06:57.548Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fable-foundry",
@@ -2278,7 +2579,10 @@
       "updatedAt": "2026-09-28T06:42:40.319Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "opal-ferry-terminal",
@@ -2300,7 +2604,10 @@
       "updatedAt": "2026-09-28T12:49:10.075Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "velvet-avalanche",
@@ -2322,7 +2629,10 @@
       "updatedAt": "2026-09-28T18:53:18.164Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lichen-archive",
@@ -2345,7 +2655,10 @@
       "updatedAt": "2026-09-29T01:18:01.158Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "springtide-particle-loft",
@@ -2368,7 +2681,10 @@
       "updatedAt": "2026-09-29T01:07:11.914Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "brass-lantern-relay",
@@ -2391,7 +2707,10 @@
       "updatedAt": "2026-09-29T07:29:34.763Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tin-kettle-cartography",
@@ -2413,7 +2732,10 @@
       "updatedAt": "2026-09-29T13:38:28.742Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "flint-sparrow-depot",
@@ -2435,7 +2757,10 @@
       "updatedAt": "2026-09-29T19:55:19.398Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "orbit-marble-playground",
@@ -2459,7 +2784,10 @@
       "updatedAt": "2026-09-30T01:04:44.544Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "paper-crane-exchange",
@@ -2482,7 +2810,10 @@
       "updatedAt": "2026-09-30T02:04:57.333Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "compost-cathedral",
@@ -2504,7 +2835,10 @@
       "updatedAt": "2026-09-30T08:10:47.089Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "grackle-boneyard-bingo",
@@ -2527,7 +2861,10 @@
       "updatedAt": "2026-09-30T14:17:24.000Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "yarrow-yodel-yard",
@@ -2549,7 +2886,10 @@
       "updatedAt": "2026-09-30T15:04:50.088Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ember-post-office",
@@ -2571,7 +2911,10 @@
       "updatedAt": "2026-09-30T21:16:45.077Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fog-cartographer-club",
@@ -2595,7 +2938,10 @@
       "updatedAt": "2026-10-01T01:08:47.133Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "dewpoint-diner",
@@ -2618,7 +2964,10 @@
       "updatedAt": "2026-10-01T04:00:00Z",
       "lastError": null,
       "lastModel": "worker built complete dependency-free app under wrong vite label; human relabeled html + shipped",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-finch-radio",
@@ -2640,7 +2989,10 @@
       "updatedAt": "2026-10-01T09:47:26.498Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "thistle-drum-corps",
@@ -2663,7 +3015,10 @@
       "updatedAt": "2026-10-01T15:55:30.238Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "zephyr-zine-machine",
@@ -2685,7 +3040,10 @@
       "updatedAt": "2026-10-01T22:04:06.479Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moss-compass-atlas",
@@ -2708,7 +3066,10 @@
       "updatedAt": "2026-10-02T01:05:42.829Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "honeycomb-switchboard",
@@ -2730,7 +3091,10 @@
       "updatedAt": "2026-10-02T04:11:44.646Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "marble-murmuration",
@@ -2753,7 +3117,10 @@
       "updatedAt": "2026-10-02T10:15:46.145Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "quartz-cantina",
@@ -2776,7 +3143,10 @@
       "updatedAt": "2026-10-02T16:24:04.581Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moss-telegraph",
@@ -2798,7 +3168,10 @@
       "updatedAt": "2026-10-02T22:29:02.214Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lantern-fog-atlas",
@@ -2822,7 +3195,10 @@
       "updatedAt": "2026-10-03T01:04:47.419Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "juniper-waypoint-arcade",
@@ -2845,7 +3221,10 @@
       "updatedAt": "2026-10-03T04:36:47.130Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pebble-grid-pilgrims",
@@ -2869,7 +3248,10 @@
       "updatedAt": "2026-10-03T10:42:17.230Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hexlight-harbor-charts",
@@ -2893,7 +3275,10 @@
       "updatedAt": "2026-10-03T16:51:37.065Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "wandergrid-parcel-routes",
@@ -2916,7 +3301,10 @@
       "updatedAt": "2026-10-03T22:55:33.794Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fogline-courier-atlas",
@@ -2940,7 +3328,10 @@
       "updatedAt": "2026-10-04T01:03:25.862Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "cinder-atlas-arcade",
@@ -2963,7 +3354,10 @@
       "updatedAt": "2026-10-04T05:03:08.221Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "bramble-border-cartographers",
@@ -2987,7 +3381,10 @@
       "updatedAt": "2026-10-04T11:09:13.748Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "emberline-islet-cartography",
@@ -3012,7 +3409,10 @@
       "updatedAt": "2026-10-04T17:16:05.231Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tidepool-street-oracle",
@@ -3035,7 +3435,10 @@
       "updatedAt": "2026-10-04T23:20:23.507Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "driftline-territory-looper",
@@ -3059,7 +3462,10 @@
       "updatedAt": "2026-10-05T01:04:20.733Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "velvet-meridian-drifters",
@@ -3084,7 +3490,10 @@
       "updatedAt": "2026-10-05T05:32:22.188Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "sable-meridian-outpost",
@@ -3108,7 +3517,10 @@
       "updatedAt": "2026-10-05T11:44:08.390Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ghostlight-tile-wanderers",
@@ -3132,7 +3544,10 @@
       "updatedAt": "2026-10-05T15:52:05.583Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "neon-cartogram-drift",
@@ -3156,7 +3571,10 @@
       "updatedAt": "2026-10-05T17:51:05.903Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "moss-beacon-trailheads",
@@ -3180,7 +3598,10 @@
       "updatedAt": "2026-10-05T23:58:55.118Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lantern-grid-wayfinders",
@@ -3204,7 +3625,10 @@
       "updatedAt": "2026-10-06T00:09:06.758Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hollow-compass-cartel",
@@ -3228,7 +3652,10 @@
       "updatedAt": "2026-10-06T01:05:01.939Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "mistral-hexway-nomads",
@@ -3251,7 +3678,10 @@
       "updatedAt": "2026-10-06T06:19:45.336Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "paper-lantern-archipelago",
@@ -3274,7 +3704,10 @@
       "updatedAt": "2026-10-06T12:25:07.496Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fogline-parcel-scouts",
@@ -3298,7 +3731,10 @@
       "updatedAt": "2026-10-06T18:36:06.652Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "saffron-circuit",
@@ -3321,7 +3757,10 @@
       "updatedAt": "2026-10-07T00:45:18.466Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "foghorn-library",
@@ -3343,7 +3782,10 @@
       "updatedAt": "2026-10-07T01:05:12.475Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "driftwood-dial",
@@ -3366,7 +3808,10 @@
       "updatedAt": "2026-10-07T06:51:54.867Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ember-atlas-waypoints",
@@ -3391,7 +3836,10 @@
       "updatedAt": "2026-10-07T13:07:55.131Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fogbound-hex-cartographers",
@@ -3414,7 +3862,10 @@
       "updatedAt": "2026-10-07T19:15:20.148Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "clockwork-tide-loops",
@@ -3437,7 +3888,10 @@
       "updatedAt": "2026-10-08T01:05:04.026Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chrono-loop-garden",
@@ -3461,7 +3915,10 @@
       "updatedAt": "2026-10-08T01:22:40.866Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "pocket-sundial-loops",
@@ -3485,7 +3942,10 @@
       "updatedAt": "2026-10-08T07:31:57.063Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hourglass-loop-atelier",
@@ -3509,7 +3969,10 @@
       "updatedAt": "2026-10-08T13:42:49.270Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chime-spiral-conservatory",
@@ -3532,7 +3995,10 @@
       "updatedAt": "2026-10-08T19:47:41.796Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tidal-minute-archive",
@@ -3555,7 +4021,10 @@
       "updatedAt": "2026-10-09T01:02:49.659Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "meridian-ghost-loops",
@@ -3579,7 +4048,10 @@
       "updatedAt": "2026-10-09T02:00:18.610Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "second-hand-orchestra",
@@ -3602,7 +4074,10 @@
       "updatedAt": "2026-10-09T08:12:47.192Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "lantern-minute-menagerie",
@@ -3626,7 +4101,10 @@
       "updatedAt": "2026-10-09T14:21:05.254Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pendulum-moss-reliquary",
@@ -3651,7 +4129,10 @@
       "updatedAt": "2026-10-09T20:28:57.884Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "velvet-hour-reverie",
@@ -3674,7 +4155,10 @@
       "updatedAt": "2026-10-10T01:07:25.260Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "echo-hour-carousel",
@@ -3698,7 +4182,10 @@
       "updatedAt": "2026-10-10T02:38:57.591Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "temporal-drift-arcade",
@@ -3721,7 +4208,10 @@
       "updatedAt": "2026-10-10T08:43:03.996Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "century-echo-dial",
@@ -3744,7 +4234,10 @@
       "updatedAt": "2026-10-10T15:04:00.872Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fossil-clockwork-menagerie",
@@ -3769,7 +4262,10 @@
       "updatedAt": "2026-10-10T21:26:25.988Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free (original worker pass; 2 re-runs failed on broken opencode service, recovered via manual post-process)",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-finch-radio-fqbj",
@@ -3792,7 +4288,10 @@
       "updatedAt": "2026-10-11T04:15:02.836Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "looping-bell-foundry",
@@ -3815,7 +4314,10 @@
       "updatedAt": "2026-10-11T10:29:28.705Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "sundial-loop-workshop",
@@ -3839,7 +4341,10 @@
       "updatedAt": "2026-10-11T16:35:24.187Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-finch-radio-l59t",
@@ -3862,7 +4367,10 @@
       "updatedAt": "2026-10-11T22:40:09.186Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "clockwork-pollen-archive",
@@ -3885,7 +4393,10 @@
       "updatedAt": "2026-10-12T01:03:42.306Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tallow-moth-terminal",
@@ -3908,7 +4419,10 @@
       "updatedAt": "2026-10-12T04:48:21.248Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "gale-petrel-post",
@@ -3930,7 +4444,10 @@
       "updatedAt": "2026-10-12T10:53:41.939Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ulva-gull-union",
@@ -3953,7 +4470,10 @@
       "updatedAt": "2026-10-12T16:57:09.731Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "marrow-lark-depot",
@@ -3976,7 +4496,10 @@
       "updatedAt": "2026-10-12T23:11:42.319Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "sidereal-moth-observatory",
@@ -4000,7 +4523,10 @@
       "updatedAt": "2026-10-13T01:03:19.347Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "yew-sparrow-seminary",
@@ -4022,7 +4548,10 @@
       "updatedAt": "2026-10-13T05:16:58.308Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "inkcap-night-market",
@@ -4044,7 +4573,10 @@
       "updatedAt": "2026-10-13T11:20:54.965Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "rowan-tern-roundhouse",
@@ -4067,7 +4599,10 @@
       "updatedAt": "2026-10-13T17:25:07.001Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "kelp-lantern-marina",
@@ -4090,7 +4625,10 @@
       "updatedAt": "2026-10-13T23:33:50.121Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chrono-tide-conservatory",
@@ -4113,7 +4651,10 @@
       "updatedAt": "2026-10-14T01:05:40.918Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "urchin-brass-library",
@@ -4135,7 +4676,10 @@
       "updatedAt": "2026-10-14T05:38:52.649Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "cinder-sparrow-parlor",
@@ -4158,7 +4702,10 @@
       "updatedAt": "2026-10-14T11:44:39.547Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "magpie-voltage-chapel",
@@ -4180,7 +4727,10 @@
       "updatedAt": "2026-10-14T17:49:10.106Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "flint-moth-switchboard",
@@ -4203,7 +4753,10 @@
       "updatedAt": "2026-10-14T23:59:02.709Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hazel-dormouse-disco",
@@ -4226,7 +4779,10 @@
       "updatedAt": "2026-10-15T01:03:59.742Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "nettle-coin-laundry",
@@ -4249,7 +4805,10 @@
       "updatedAt": "2026-10-15T06:04:22.944Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "vervain-rat-relay",
@@ -4272,7 +4831,10 @@
       "updatedAt": "2026-10-15T12:23:10.627Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fennel-shrew-pharmacy",
@@ -4294,7 +4856,10 @@
       "updatedAt": "2026-10-15T18:35:22.569Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "ochre-badger-bureau",
@@ -4317,7 +4882,10 @@
       "updatedAt": "2026-10-16T00:57:45.090Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "violet-marmot-prism",
@@ -4340,7 +4908,10 @@
       "updatedAt": "2026-10-16T01:10:35.154Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "dune-wren-observatory",
@@ -4363,7 +4934,10 @@
       "updatedAt": "2026-10-16T07:42:13.602Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "plover-ash-press",
@@ -4385,7 +4959,10 @@
       "updatedAt": "2026-10-16T14:00:58.177Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "woad-ibis-works",
@@ -4407,7 +4984,10 @@
       "updatedAt": "2026-10-16T20:13:42.402Z",
       "lastError": null,
       "lastModel": "opencode/muse-spark-1.3-contributor-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "harbor-vole-verse",
@@ -4429,7 +5009,10 @@
       "updatedAt": "2026-10-17T01:02:16.524Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tansy-newt-nook",
@@ -4451,7 +5034,10 @@
       "updatedAt": "2026-10-17T02:22:04.763Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "dulse-otter-outpost",
@@ -4473,7 +5059,10 @@
       "updatedAt": "2026-10-17T08:25:40.720Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "sorrel-wasp-spire",
@@ -4496,7 +5085,10 @@
       "updatedAt": "2026-10-17T14:34:45.246Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "brine-kettle-cantata",
@@ -4518,7 +5110,10 @@
       "updatedAt": "2026-10-23T09:44:43.216Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "oat-mantis-minster",
@@ -4541,7 +5136,10 @@
       "updatedAt": "2026-11-21T12:13:34.675Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "silt-heron-hotel",
@@ -4563,7 +5161,10 @@
       "updatedAt": "2026-10-28T04:51:22.980Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "cinder-quail-kinetic",
@@ -4587,7 +5188,10 @@
       "updatedAt": "2026-10-28T10:55:23.859Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "moss-frog-chorus",
@@ -4610,7 +5214,10 @@
       "updatedAt": "2026-10-29T01:04:47.169Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "copper-lark-loopbox",
@@ -4633,7 +5240,10 @@
       "updatedAt": "2026-10-30T01:03:56.700Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "reed-fox-registry",
@@ -4656,7 +5266,10 @@
       "updatedAt": "2026-10-31T01:02:55.210Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "juniper-bat-echoloft",
@@ -4679,7 +5292,10 @@
       "updatedAt": "2026-11-01T01:07:56.072Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "fable-cricket-loop-lab",
@@ -4703,7 +5319,10 @@
       "updatedAt": "2026-11-02T01:11:35.318Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "velvet-kick-drumbox",
@@ -4727,7 +5346,10 @@
       "updatedAt": "2026-11-03T01:11:27.175Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "birch-finch-fizzbox",
@@ -4750,7 +5372,10 @@
       "updatedAt": "2026-11-04T01:05:01.668Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pebble-moth-orbitbox",
@@ -4773,7 +5398,10 @@
       "updatedAt": "2026-11-05T01:04:01.399Z",
       "lastError": null,
       "lastModel": "opencode-go/muse-spark-1.3-contributor#xhigh",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "myrtle-vole-vault",
@@ -4796,7 +5424,10 @@
       "updatedAt": "2026-11-07T01:48:55.810Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "gravity-spring-playground",
@@ -4820,7 +5451,10 @@
       "updatedAt": "2026-11-06T05:39:44.941Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "springy-particle-field",
@@ -4844,7 +5478,10 @@
       "updatedAt": "2026-11-08T01:05:15.592Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "wobble-sphere-sandbox",
@@ -4869,7 +5506,10 @@
       "updatedAt": "2026-11-09T01:03:45.144Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "spring-mesh-bloom",
@@ -4893,7 +5533,10 @@
       "updatedAt": "2026-11-10T01:07:03.592Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "orbiting-spring-atoms",
@@ -4918,7 +5561,10 @@
       "updatedAt": "2026-11-15T01:04:42.203Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "elastic-marble-garden",
@@ -4943,7 +5589,10 @@
       "updatedAt": "2026-11-14T01:03:48.759Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "drift-grid-cartographer",
@@ -4966,7 +5615,10 @@
       "updatedAt": "2026-11-12T01:12:23.492Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "atlas-moth-wayfinder",
@@ -4991,7 +5643,10 @@
       "updatedAt": "2026-11-16T01:03:45.574Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "territory-tile-canvas",
@@ -5014,7 +5669,10 @@
       "updatedAt": "2026-11-17T01:06:41.231Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hex-trail-wanderer",
@@ -5039,7 +5697,10 @@
       "updatedAt": "2026-11-18T01:10:34.545Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chrono-loom",
@@ -5064,7 +5725,10 @@
       "updatedAt": "2026-11-19T01:05:12.411Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hourglass-drift-canvas",
@@ -5088,7 +5752,10 @@
       "updatedAt": "2026-11-20T01:05:36.123Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tick-tapestry",
@@ -5113,7 +5780,10 @@
       "updatedAt": "2026-11-21T01:04:40.969Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "epoch-drift-map",
@@ -5137,7 +5807,10 @@
       "updatedAt": "2026-11-22T01:14:14.793Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "pendulum-echo-trail",
@@ -5161,7 +5834,10 @@
       "updatedAt": "2026-11-23T01:03:07.732Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "looping-clock-garden",
@@ -5186,7 +5862,10 @@
       "updatedAt": "2026-11-24T01:03:14.043Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "iris-molecule-inn",
@@ -5209,7 +5888,10 @@
       "updatedAt": "2026-11-25T01:04:03.191Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "hue-harmonics",
@@ -5233,7 +5915,10 @@
       "updatedAt": "2026-11-26T01:45:47.270Z",
       "lastError": "6c1f066dea2ebe0153ee6190a1f81e\"}}\n{\"type\":\"text\",\"timestamp\":1795655748993,\"sessionID\":\"ses_deaa17a07ffe4Hr69fWWtUvHtP\",\"part\":{\"id\":\"prt_2156c4c30001dgwjmjs80JqMCf\",\"sessionID\":\"ses_deaa17a07ffe4Hr69fWWtUvHtP\",\"messageID\":\"msg_2156c437c001aLOAGdo4h7Glxo\",\"type\":\"text\",\"text\":\"VERIFY: {\\\"build\\\":\\\"pass\\\",\\\"features\\\":[\\\"seed hue picker\\\",\\\"harmony mode selector\\\",\\\"live palette preview\\\",\\\"one-cli",
       "lastModel": "opencode-go/beam-free",
-      "deployed": false
+      "deployed": false,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "palette-drift-explorer",
@@ -5258,7 +5943,10 @@
       "updatedAt": "2026-11-27T01:20:47.488Z",
       "lastError": null,
       "lastModel": "opencode/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "afterimage-prism",
@@ -5282,7 +5970,10 @@
       "updatedAt": "2026-11-28T01:14:11.311Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "spectral-hue-weaver",
@@ -5306,7 +5997,10 @@
       "updatedAt": "2026-11-29T01:02:34.778Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "chroma-bloom-garden",
@@ -5330,7 +6024,10 @@
       "updatedAt": "2026-11-30T01:07:10.146Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     },
     {
       "slug": "prism-palette-snapper",
@@ -5355,7 +6052,10 @@
       "updatedAt": "2026-12-01T01:12:56.881Z",
       "lastError": null,
       "lastModel": "opencode-go/beam-free",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "nixie-pond-pavilion",
@@ -5377,7 +6077,10 @@
       "updatedAt": "2026-12-02T01:22:12.687Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "vetch-starling-studio",
@@ -5400,7 +6103,10 @@
       "updatedAt": "2026-12-03T01:27:57.710Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "quarry-wren-gala",
@@ -5422,7 +6128,10 @@
       "updatedAt": "2026-12-04T01:14:36.721Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "larkspur-seal-salon",
@@ -5445,7 +6154,10 @@
       "updatedAt": "2026-12-06T01:03:50.291Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "tansy-newt-nook-dqbh",
@@ -5467,7 +6179,10 @@
       "updatedAt": "2026-12-09T01:09:17.959Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "rowan-tern-roundhouse-55wk",
@@ -5490,7 +6205,10 @@
       "updatedAt": "2026-12-11T01:10:20.982Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "optical-kerning-duel",
@@ -5515,7 +6233,10 @@
       "updatedAt": "2026-12-08T14:24:22.333Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "foley-flip",
@@ -5540,7 +6261,10 @@
       "updatedAt": "2026-12-10T01:27:14.962Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "room-tone-loop",
@@ -5564,7 +6288,10 @@
       "updatedAt": "2026-12-12T01:16:10.135Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "syllable-samba",
@@ -5588,7 +6315,10 @@
       "updatedAt": "2026-12-13T01:13:06.187Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     },
     {
       "slug": "bottlecap-breakbeat",
@@ -5612,7 +6342,10 @@
       "updatedAt": "2026-12-15T01:14:17.046Z",
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4.1-flash#high",
-      "deployed": true
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": null
     }
   ],
   "loop": {
@@ -5620,7 +6353,11 @@
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
     "lastRun": "2026-12-15T01:14:32.961Z",
-    "lastSlug": "bottlecap-breakbeat"
+    "lastSlug": "bottlecap-breakbeat",
+    "quarantineDay": {
+      "date": "2026-12-15",
+      "count": 0
+    }
   },
   "health": {
     "opencode-go/beam-free": {
@@ -5640,9 +6377,9 @@
     }
   },
   "logs": [
-    "vinyl-crackle-cove.log",
-    "violet-marmot-prism.log",
+    "void-typist.repair.log",
     "wandergrid-parcel-routes.log",
+    "watchdog.log",
     "waxwing-weather-station.log",
     "weight-parade.log",
     "woad-ibis-works.log",
@@ -5672,5 +6409,5 @@
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-15T10:27:20.229Z"
+  "updatedAt": "2026-12-15T11:47:53.400Z"
 }

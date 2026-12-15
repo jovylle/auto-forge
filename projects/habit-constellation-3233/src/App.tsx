@@ -95,7 +95,7 @@ export default function App() {
         name: n,
         createdAt: Date.now(),
         x: 6 + (seed % 89), // 6..94
-        y: 8 + ((seed >> 8) % 73), // 8..80 (% of sky height)
+        y: 8 + ((seed >>> 8) % 73), // 8..80 (% of sky height)
         streak: 0,
         best: 0,
         lastDone: '',
@@ -362,10 +362,10 @@ function StarMap({ habits, today, activeStar, onStarFocus, onStarToggle }: StarM
       const seed = hashSeed(`amb${i}`)
       ambient.push({
         x: (seed % 1000) / 10,
-        y: ((seed >> 8) % 600) / 10,
-        r: 0.5 + ((seed >> 16) % 10) / 10,
-        o: 0.2 + ((seed >> 20) % 60) / 100,
-        s: 6 + ((seed >> 24) % 4),
+        y: ((seed >>> 8) % 600) / 10,
+        r: 0.5 + ((seed >>> 16) % 10) / 10,
+        o: 0.2 + ((seed >>> 20) % 60) / 100,
+        s: 6 + ((seed >>> 24) % 4),
       })
     }
 

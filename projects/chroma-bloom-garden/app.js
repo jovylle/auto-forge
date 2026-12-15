@@ -267,7 +267,7 @@ function drawBackground(now) {
 }
 
 function drawBloom(bloom, now) {
-  const age = (now - bloom.born) / 1000 / bloom.maxLife;
+  const age = Math.max(0, (now - bloom.born) / 1000 / bloom.maxLife);
   if (age >= 1) return;
   const grow = age < 0.16 ? easeOut(age / 0.16) : 1;
   const fade = age < 0.22 ? 1 : Math.pow(1 - (age - 0.22) / 0.78, 1.35);

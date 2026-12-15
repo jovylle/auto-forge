@@ -247,7 +247,7 @@ function startTimer() {
     statTime.textContent = fmtTime(G.elapsed);
   }, 500);
 }
-function stopTimer() { if (G && G.timerId) clearInterval(G.timerId); G.timerId = null; }
+function stopTimer() { if (!G) return; if (G.timerId) clearInterval(G.timerId); G.timerId = null; }
 function fmtTime(s) { s = s || 0; return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 
 function onWin() {

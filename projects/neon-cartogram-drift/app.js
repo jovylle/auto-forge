@@ -235,7 +235,7 @@
       el.querySelector(".nm").textContent = d.name;
       el.querySelector(".blob").style.background = d.color;
       el.addEventListener("pointerdown", onPieceDown);
-      piecesEl[d.id] = el;
+      pieceEls[d.id] = el;
       piecesEl.appendChild(el);
     });
   }

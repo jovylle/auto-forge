@@ -48,13 +48,11 @@
   }
 
   function resize() {
-    var rect = canvas.parentElement.getBoundingClientRect();
+    var rect = canvas.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     pivot.x = W / 2;
     pivot.y = H * 0.16;

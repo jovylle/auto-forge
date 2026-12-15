@@ -263,7 +263,7 @@ $('thinBtn').onclick=()=>mutate(-.2);$('fillBtn').onclick=()=>mutate(.2);
 function updateDensity(){let n=0;grid.flat().forEach(v=>v&&n++);$('mutInfo').textContent=`density ${Math.round(n/(ROWS*COLS)*100)}%`}
 function mutate(amt=.25){state.seed=(state.seed*16807)%2147483647;let rnd=state.seed/2147483647;
 for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const j=Math.sin(r*12.9+c*78.2+state.seed%97)*.5+.5;
-if(amt<0){if(grid[r][c]&&j<-.amt*2)grid[r][c]=false}
+if(amt<0){if(grid[r][c]&&j< -amt*2)grid[r][c]=false}
 else{if(!grid[r][c]&&j<amt*.55)grid[r][c]=true;else if(grid[r][c]&&j>.9)grid[r][c]=false}}
 if(Math.random()<.3){const c=(Math.random()*COLS)|0;grid[(Math.random()*ROWS)|0][c]=true}
 build();save()}

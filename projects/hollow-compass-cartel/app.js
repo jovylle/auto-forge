@@ -348,6 +348,7 @@ function hud(){
 function applySeed(seed, opts={}){
   S = freshState(seed);
   S.map = genMap(seed);
+  S.shipHex = () => S.map.byK[S.ship];
   const saved = opts.saved;
   if(saved){ S.credits=saved.credits; S.supplies=saved.supplies; S.explored=saved.explored||{};
     S.tide=saved.tide; S.elapsed=saved.elapsed;
@@ -360,7 +361,6 @@ function applySeed(seed, opts={}){
     S.ship = k2(S.map.ports[0]);
     revealAround(S.shipHex(),2);
   }
-  S.shipHex = () => S.map.byK[S.ship];
   if(!opts.quiet){ log('Chart '+seed+' unrolled. ' + S.map.ports.length + ' ports sound in the fog.','gold');
     setStatus('chart '+seed+' — sail the lit water, then CHART port-to-port.'); }
   $('seedInput').value = seed;
