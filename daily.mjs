@@ -297,6 +297,27 @@ async function main() {
   const loop = JSON.parse(fs.readFileSync(LOOP_FILE,"utf8"));
   if (!loop.enabled && !ONLY && !DRY) { log("loop disabled (loop.json enabled=false) — skip"); return; }
 
+  // Single tick lock: prevents overlapping ticks and lets watchdog tell a
+  // live build from an orphaned "building" row. Released on process exit.
+  const lockFile = path.join(LOGS_DIR, ".tick.lock");
+  if (!DRY) {
+    fs.mkdirSync(LOGS_DIR, { recursive: true });
+    let holder = null;
+    try { holder = JSON.parse(fs.readFileSync(lockFile, "utf8")); } catch {}
+    if (holder?.pid && holder.pid !== process.pid) {
+      let alive = false;
+      try { process.kill(holder.pid, 0); alive = true; } catch {}
+      if (alive) { log(`tick lock held by live pid ${holder.pid} — skip`); return; }
+    }
+    fs.writeFileSync(lockFile, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
+    process.on("exit", () => {
+      try {
+        const cur = JSON.parse(fs.readFileSync(lockFile, "utf8"));
+        if (cur.pid === process.pid) fs.rmSync(lockFile, { force: true });
+      } catch {}
+    });
+  }
+
   let idea;
   let isContinue = false;
 
