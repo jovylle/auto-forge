@@ -9,6 +9,7 @@ import { decideContinue, generateIdea } from "./lib/ideas.mjs";
 import { scaffold } from "./lib/scaffold.mjs";
 import { verify } from "./lib/verify.mjs";
 import { pickModelWithBreaker, recordHealth, isProviderFailure } from "./lib/health.mjs";
+import { buildStatus } from "./scripts/build-status.mjs";
 
 const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
@@ -426,7 +427,7 @@ async function main() {
   // deploy + gallery + commit (even on failure we rebuild gallery so status is visible)
   if (!DRY) {
     try { await import("./scripts/build-gallery.mjs");
-    try { await import("./scripts/build-status.mjs"); } catch {} } catch(e){ log("gallery build failed", e.message); }
+    try { buildStatus(); } catch {} } catch(e){ log("gallery build failed", e.message); }
       // ensure per-project -af DNS
   try { const { ensureAfDns } = await import("./scripts/ensure-af-dns.mjs"); await ensureAfDns(idea.slug); } catch(e){ log("af-dns failed", e.message); }
     let workerDeployed = false;
@@ -437,13 +438,6 @@ async function main() {
         if (tgt === "gh-pages")   { const m = await import("./deploy/ghpages.mjs"); const ok = await m.deploy(); if (ok && buildPassed) updateProject(idea.slug, { deployed: true }); }
       } catch(e){ log(`deploy ${tgt} failed:`, e.message); }
     }
-    // The gallery/status are built before deploy, so today.deployed was still
-    // false when status.json shipped. Rebuild it with the deploy verdict and
-    // push the corrected file (and only that) to the Worker.
-    if (workerDeployed) {
-      try { await import("./scripts/build-status.mjs"); const m = await import("./deploy/cloudflare.mjs"); await m.deployWorker(); }
-      catch (e) { log("status redeploy failed:", e.message); }
-    }
     // loop.json must be written BEFORE the commit so lastRun/lastSlug land on
     // origin — writing it after left origin one tick behind on every run.
     try {
@@ -452,6 +446,13 @@ async function main() {
       loop2.lastSlug = idea.slug;
       fs.writeFileSync(LOOP_FILE, JSON.stringify(loop2, null, 2));
     } catch(e) { log("loop.json write failed", e.message); }
+    // All final state (projects.json deployed, run receipt, loop.json) is on disk
+    // now. Rebuild status from it and re-upload the site with the deploy verdict.
+    try { buildStatus(); } catch (e) { log("status rebuild failed:", e.message); }
+    if (workerDeployed) {
+      try { const m = await import("./deploy/cloudflare.mjs"); await m.deployWorker(); }
+      catch (e) { log("status redeploy failed:", e.message); }
+    }
     try {
       const { run } = await import("./lib/run.mjs");
       const hasGit = fs.existsSync(path.join(ROOT, ".git"));
