@@ -8,12 +8,15 @@ const QUEUE_FILE = path.join(ROOT, "projects.json");
 function readQueue(){ try{ return JSON.parse(fs.readFileSync(QUEUE_FILE,"utf8")); }catch{ return {projects:[]}; } }
 
 const q = readQueue();
-const done = q.projects.filter(p=>p.status==="done");
-const iterating = q.projects.filter(p=>p.status==="needs-iteration");
+// quarantined apps stay reachable at /p/<slug>/ (with a banner) but leave the grid, feeds and counts
+const quarantined = q.projects.filter(p=>p.quarantined);
+const done = q.projects.filter(p=>p.status==="done" && !p.quarantined);
+const iterating = q.projects.filter(p=>p.status==="needs-iteration" && !p.quarantined);
 const shipped = [...done, ...iterating];
 // anything not shippable: queued, building, needs-human — shown as pending/in-progress
-const pending = q.projects.filter(p=>p.status!=="done"&&p.status!=="needs-iteration");
-const counts = q.projects.reduce((a,p)=>{a[p.status]=(a[p.status]||0)+1;return a;},{});
+const pending = q.projects.filter(p=>p.status!=="done"&&p.status!=="needs-iteration"&&!p.quarantined);
+const counts = q.projects.filter(p=>!p.quarantined).reduce((a,p)=>{a[p.status]=(a[p.status]||0)+1;return a;},{});
+if (quarantined.length) counts.quarantined = quarantined.length;
 
 // Today's honest status line: the latest run, not just "the bot woke up".
 const day = new Date().toISOString().slice(0,10);
@@ -32,8 +35,9 @@ fs.mkdirSync(SITE_DIR, { recursive: true });
 fs.mkdirSync(path.join(SITE_DIR,"p"), { recursive: true });
 
 // copy projects/*/dist or index.html into site/p/<slug>/
+const QUARANTINE_BANNER = `<div role="status" style="position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#3a0d0d;color:#ffd7d7;border-bottom:2px solid #ff5d5d;padding:10px 14px;font:600 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)">&#9888; Known broken, being repaired</div>`;
 let copied=0;
-for(const p of shipped){
+for(const p of [...shipped, ...quarantined]){
   const srcDist = path.join(PROJECTS_DIR, p.slug, "dist");
   const srcHtml = path.join(PROJECTS_DIR, p.slug, "index.html");
   const dest = path.join(SITE_DIR, "p", p.slug);
@@ -74,6 +78,17 @@ for(const p of shipped){
       if (fs.existsSync(s2)) fs.copyFileSync(s2, path.join(dest, extra));
     }
     copied++;
+  }
+  // quarantine banner lives in the deployed copy only — the project source stays untouched
+  if (p.quarantined) {
+    try {
+      const idx = path.join(dest, "index.html");
+      let html = fs.readFileSync(idx, "utf8");
+      if (!html.includes("Known broken, being repaired")) {
+        html = html.includes("</body>") ? html.replace("</body>", QUARANTINE_BANNER + "</body>") : html + QUARANTINE_BANNER;
+        fs.writeFileSync(idx, html);
+      }
+    } catch {}
   }
 }
 

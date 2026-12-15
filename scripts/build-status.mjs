@@ -28,7 +28,7 @@ export function buildStatus() {
     }
   } catch {}
   const lastProject = lastRun ? q.projects.find(p => p.slug === lastRun.slug) : null;
-  const shipped24 = q.projects.filter(p => p.status === "done" && p.buildPassed &&
+  const shipped24 = q.projects.filter(p => p.status === "done" && p.buildPassed && !p.quarantined &&
     Date.now() - Date.parse(p.updatedAt || 0) < 24*3600*1000).sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt));
   const today = {
     date: day,
@@ -51,10 +51,17 @@ export function buildStatus() {
     loopOut.lastSlug = latest.slug || loopOut.lastSlug;
   }
 
+  const counts = q.projects.filter(p=>!p.quarantined).reduce((a,p)=>{a[p.status]=(a[p.status]||0)+1;return a},{});
+  const quarantinedSlugs = q.projects.filter(p=>p.quarantined).map(p=>p.slug);
+  if (quarantinedSlugs.length) counts.quarantined = quarantinedSlugs.length;
   const status = {
     total: q.projects.length,
-    counts: q.projects.reduce((a,p)=>{a[p.status]=(a[p.status]||0)+1;return a},{}),
-    projects: q.projects.map(p=>({slug:p.slug,title:p.title,status:p.status,stack:p.stack,stackReason:p.stackReason||null,category:p.category,aesthetic:p.aesthetic||null,theme:p.theme||null,constraints:p.constraints||[],tags:p.tags||[],updatedAt:p.updatedAt,lastError:p.lastError?.slice(0,400)||null,lastModel:p.lastModel||null,deployed:!!p.deployed})),
+    counts,
+    quality: {
+      checked: q.projects.filter(p=>p.quality && p.quality.at).length,
+      quarantined: quarantinedSlugs,
+    },
+    projects: q.projects.map(p=>({slug:p.slug,title:p.title,status:p.status,stack:p.stack,stackReason:p.stackReason||null,category:p.category,aesthetic:p.aesthetic||null,theme:p.theme||null,constraints:p.constraints||[],tags:p.tags||[],updatedAt:p.updatedAt,lastError:p.lastError?.slice(0,400)||null,lastModel:p.lastModel||null,deployed:!!p.deployed,quarantined:!!p.quarantined,quarantineReason:p.quarantineReason||null,qualityStatus:p.quality?.status||null})),
     loop: loopOut, health, logs, today,
     worker: "https://auto-forge.uft1.com", pagesOrigin: "https://auto-forge-7dq.pages.dev", af: "https://af.uft1.com", todayUrl: "https://today-af.uft1.com", updatedAt: new Date().toISOString()
   };
