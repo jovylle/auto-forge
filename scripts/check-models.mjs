@@ -6,7 +6,10 @@ import fs from "node:fs";
 import { config, OPENCODE_BIN, ROOT, HEALTH_FILE } from "../config.mjs";
 
 const models = [...new Set([config.models.idea, ...config.models.buildChain])];
-const TIMEOUT_MS = 45000;
+// A #high model needs time to answer even a one-word ping; real builds take
+// ~10 min. A 45s timeout wrongly reported the primary as dead. A timeout is
+// still never written to model-health (only hard quota/delist/policy facts are).
+const TIMEOUT_MS = 240000;
 
 function ping(model) {
   return new Promise((resolve) => {
@@ -36,7 +39,7 @@ let health = {};
 try { health = JSON.parse(fs.readFileSync(HEALTH_FILE, "utf8")); } catch {}
 for (const r of results) {
   if (r.ok) { health[r.m] = { failStreak: 0, lastFail: null, lastError: "" }; continue; }
-  if (!/Free usage limit reached|Model unavailable/i.test(r.why)) continue;
+  if (!/Free usage limit reached|Model unavailable|trains on request data/i.test(r.why)) continue;
   health[r.m] = { failStreak: Math.max(1, config.models.breakerFails), lastFail: new Date().toISOString(), lastError: r.why.slice(0,400) };
 }
 for (const k of Object.keys(health)) if (!models.includes(k)) delete health[k];

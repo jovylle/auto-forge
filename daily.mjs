@@ -227,7 +227,9 @@ async function buildProject(idea, isContinue=false) {
   // expired key or empty output advances to the next model instead of ending the
   // tick on the free model — that is what kept the paid fallback unreachable.
   const first = pickModelWithBreaker();
-  const order = [first.model, ...config.models.buildChain.filter(m => m !== first.model)];
+  // Always try the whole chain (breaker only chooses the order), so a demoted
+  // primary can never leave the tick with zero models to attempt.
+  const order = [...new Set([first.model, ...config.models.buildChain].filter(Boolean))];
   const attempts = [];
   let final = null;
   for (let i = 0; i < order.length; i++) {
