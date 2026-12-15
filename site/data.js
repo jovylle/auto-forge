@@ -20,7 +20,11 @@ export const projects = [
     "deployed": true,
     "createdAt": "2026-08-28T18:49:45.460Z",
     "updatedAt": "2026-08-28T18:51:12.294Z",
-    "buildPassed": true
+    "buildPassed": true,
+    "lastRepair": {
+      "at": "2026-12-15T10:27:19.686Z",
+      "action": "reconstructed receipt/manifest"
+    }
   },
   {
     "slug": "habit-constellation",
@@ -46,7 +50,11 @@ export const projects = [
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4-flash (misdirected bgoc-tick build, verified)",
-    "retries": 2
+    "retries": 2,
+    "lastRepair": {
+      "at": "2026-12-15T10:27:19.686Z",
+      "action": "reconstructed receipt/manifest"
+    }
   },
   {
     "slug": "shelf-shelf",
@@ -71,7 +79,11 @@ export const projects = [
     "updatedAt": "2026-08-30T01:02:00Z",
     "buildPassed": true,
     "lastError": null,
-    "retries": 2
+    "retries": 2,
+    "lastRepair": {
+      "at": "2026-12-15T10:27:19.686Z",
+      "action": "reconstructed receipt/manifest"
+    }
   },
   {
     "slug": "chromatic-calendar-mood-as-color",
@@ -475,7 +487,11 @@ export const projects = [
     "buildPassed": true,
     "lastError": null,
     "retries": 0,
-    "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)"
+    "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)",
+    "lastRepair": {
+      "at": "2026-12-15T10:27:19.686Z",
+      "action": "reconstructed receipt/manifest"
+    }
   },
   {
     "slug": "ghost-grid-collaborative-pixel-haunt",
@@ -1419,7 +1435,11 @@ export const projects = [
     "updatedAt": "2026-09-15T17:00:00Z",
     "buildPassed": true,
     "lastError": null,
-    "lastModel": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)"
+    "lastModel": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)",
+    "lastRepair": {
+      "at": "2026-12-15T10:27:19.686Z",
+      "action": "reconstructed receipt/manifest"
+    }
   },
   {
     "slug": "descender-dive",
@@ -7702,9 +7722,9 @@ export const projects = [
       "breakbeat"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-15T01:04:22.861Z",
-    "updatedAt": "2026-12-15T01:14:04.151Z",
+    "updatedAt": "2026-12-15T01:14:17.046Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"

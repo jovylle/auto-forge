@@ -1,0 +1,24 @@
+{
+  "slug": "counterform-carnival",
+  "title": "Counterform Carnival",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "biomorphic",
+  "theme": "typography",
+  "constraints": [
+    "3 colors max (plus black/white)"
+  ],
+  "model": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)",
+  "modelVia": "reconstructed",
+  "attempts": [],
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "reconstructed": true
+  },
+  "elapsedMs": 0,
+  "at": "2026-09-15T17:00:00Z",
+  "reconstructed": true
+}

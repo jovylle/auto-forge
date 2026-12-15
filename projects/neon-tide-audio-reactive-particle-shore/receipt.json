@@ -1,0 +1,25 @@
+{
+  "slug": "neon-tide-audio-reactive-particle-shore",
+  "title": "Neon Tide — audio-reactive particle shore",
+  "stack": "html",
+  "stackReason": "seed stack (dedup guard)",
+  "aesthetic": "pop-art",
+  "theme": "color",
+  "constraints": [
+    "3 colors max (plus black/white)",
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)",
+  "modelVia": "reconstructed",
+  "attempts": [],
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "reconstructed": true
+  },
+  "elapsedMs": 0,
+  "at": "2026-09-07T08:00:00Z",
+  "reconstructed": true
+}

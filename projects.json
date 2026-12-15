@@ -21,7 +21,11 @@
       "deployed": true,
       "createdAt": "2026-08-28T18:49:45.460Z",
       "updatedAt": "2026-08-28T18:51:12.294Z",
-      "buildPassed": true
+      "buildPassed": true,
+      "lastRepair": {
+        "at": "2026-12-15T10:27:19.686Z",
+        "action": "reconstructed receipt/manifest"
+      }
     },
     {
       "slug": "habit-constellation",
@@ -47,7 +51,11 @@
       "buildPassed": true,
       "lastError": null,
       "lastModel": "opencode-go/deepseek-v4-flash (misdirected bgoc-tick build, verified)",
-      "retries": 2
+      "retries": 2,
+      "lastRepair": {
+        "at": "2026-12-15T10:27:19.686Z",
+        "action": "reconstructed receipt/manifest"
+      }
     },
     {
       "slug": "shelf-shelf",
@@ -72,7 +80,11 @@
       "updatedAt": "2026-08-30T01:02:00Z",
       "buildPassed": true,
       "lastError": null,
-      "retries": 2
+      "retries": 2,
+      "lastRepair": {
+        "at": "2026-12-15T10:27:19.686Z",
+        "action": "reconstructed receipt/manifest"
+      }
     },
     {
       "slug": "chromatic-calendar-mood-as-color",
@@ -476,7 +488,11 @@
       "buildPassed": true,
       "lastError": null,
       "retries": 0,
-      "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)"
+      "lastModel": "opencode-go/deepseek-v4-flash (result.json pass; tick died before status update; human verified)",
+      "lastRepair": {
+        "at": "2026-12-15T10:27:19.686Z",
+        "action": "reconstructed receipt/manifest"
+      }
     },
     {
       "slug": "ghost-grid-collaborative-pixel-haunt",
@@ -1420,7 +1436,11 @@
       "updatedAt": "2026-09-15T17:00:00Z",
       "buildPassed": true,
       "lastError": null,
-      "lastModel": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)"
+      "lastModel": "opencode-go/muse-spark-1.3-contributor (worker vanished pre-paperwork; human verified + shipped)",
+      "lastRepair": {
+        "at": "2026-12-15T10:27:19.686Z",
+        "action": "reconstructed receipt/manifest"
+      }
     },
     {
       "slug": "descender-dive",
@@ -7711,5 +7731,22 @@
       "lastModel": "opencode-go/deepseek-v4.1-flash#high"
     }
   ],
-  "generatedAt": "2026-08-29T00:00:00.000Z"
+  "generatedAt": "2026-08-29T00:00:00.000Z",
+  "lastRepair": {
+    "at": "2026-12-15T10:27:19.686Z",
+    "actions": [
+      "reconstruct receipt.json for done project void-typist",
+      "reconstruct run manifest entry for void-typist in 2026-08-28.json",
+      "reconstruct receipt.json for done project habit-constellation",
+      "reconstruct run manifest entry for habit-constellation in 2026-09-03.json",
+      "reconstruct receipt.json for done project shelf-shelf",
+      "reconstruct run manifest entry for shelf-shelf in 2026-08-30.json",
+      "reconstruct receipt.json for done project neon-tide-audio-reactive-particle-shore",
+      "reconstruct run manifest entry for neon-tide-audio-reactive-particle-shore in 2026-09-07.json",
+      "reconstruct receipt.json for done project counterform-carnival",
+      "reconstruct run manifest entry for counterform-carnival in 2026-09-15.json",
+      "gallery drift: rebuild gallery + status",
+      "stale site/status.json → buildStatus() + deployWorker()"
+    ]
+  }
 }

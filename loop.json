@@ -3,5 +3,9 @@
   "schedule": "0 9 * * *",
   "timezone": "Asia/Manila",
   "lastRun": "2026-12-15T01:14:32.961Z",
-  "lastSlug": "bottlecap-breakbeat"
+  "lastSlug": "bottlecap-breakbeat",
+  "quarantineDay": {
+    "date": "2026-12-15",
+    "count": 0
+  }
 }

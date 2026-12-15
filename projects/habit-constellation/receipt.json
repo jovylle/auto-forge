@@ -1,0 +1,22 @@
+{
+  "slug": "habit-constellation",
+  "title": "Habit Constellation",
+  "stack": "vite",
+  "stackReason": null,
+  "aesthetic": "cyberpunk",
+  "theme": null,
+  "constraints": [],
+  "model": "opencode-go/deepseek-v4-flash (misdirected bgoc-tick build, verified)",
+  "modelVia": "reconstructed",
+  "attempts": [],
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "reconstructed": true
+  },
+  "elapsedMs": 0,
+  "at": "2026-09-03T20:46:08.000Z",
+  "reconstructed": true
+}

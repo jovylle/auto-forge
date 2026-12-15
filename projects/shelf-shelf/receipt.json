@@ -1,0 +1,22 @@
+{
+  "slug": "shelf-shelf",
+  "title": "Shelf Shelf",
+  "stack": "vite",
+  "stackReason": null,
+  "aesthetic": "japanese-cyberpunk",
+  "theme": null,
+  "constraints": [],
+  "model": null,
+  "modelVia": "reconstructed",
+  "attempts": [],
+  "verifyLine": null,
+  "workerResult": null,
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "reconstructed": true
+  },
+  "elapsedMs": 0,
+  "at": "2026-08-30T01:02:00Z",
+  "reconstructed": true
+}
