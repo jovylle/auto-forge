@@ -365,7 +365,7 @@ async function main() {
   const modelsTried = [...new Set(attempts.map(a => a.model))];
 
   if (buildPassed) {
-    updateProject(idea.slug, { status: "done", buildPassed: true, lastError: null, deployed: false, lastModel: result.model });
+    updateProject(idea.slug, { status: "done", buildPassed: true, lastError: null, deployed: false, lastModel: result.model, ...(v.quality ? { quality: v.quality } : {}) });
     log(`  ✓ ${idea.slug} verified — done (model ${result.model}, VERIFY ${result.verifyLine ? JSON.stringify(result.verifyLine) : "none"})`);
   } else {
     const errSnippet = (result.err || v.reason || result.out || "").slice(-1500);
@@ -378,6 +378,7 @@ async function main() {
         status: "needs-iteration", buildPassed: false,
         lastError: `provider errors on ${modelsTried.join(", ")} — retry not counted`,
         lastModel: result.model,
+        ...(v.quality ? { quality: v.quality } : {}),
       });
       log(`  ✗ ${idea.slug} failed — provider errors on ${modelsTried.join(", ")} → needs-iteration (retries NOT consumed)`);
     } else {
@@ -388,7 +389,8 @@ async function main() {
         status: capped || !shouldContinue ? "needs-human" : "needs-iteration",
         buildPassed: false,
         lastError: capped ? `retry cap (${config.limits.maxRetries}) reached, parked — ${errSnippet}` : errSnippet,
-        retries, lastModel: result.model
+        retries, lastModel: result.model,
+        ...(v.quality ? { quality: v.quality } : {}),
       });
       log(`  ✗ ${idea.slug} failed — ${v.reason || "worker exit "+result.code} after ${modelsTried.join(" → ")} → ${capped ? "needs-human (retry cap)" : shouldContinue?"needs-iteration":"needs-human"}`);
     }
@@ -411,6 +413,7 @@ async function main() {
       workerResult: result.workerResult || null,
       buildPassed,
       verify: v,
+      quality: v.quality || null,
       elapsedMs: result.elapsedMs || (Date.now()-tickStart),
       at: new Date().toISOString(),
     };
