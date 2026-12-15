@@ -36,7 +36,7 @@ async function auditOne(p) {
   }
   return {
     slug: p.slug, title: p.title, url: source === "live" ? live : `local:${p.slug}`,
-    source, ok: !!r?.ok, reason: r?.reason || null, checks: r?.checks || [],
+    source, ok: !!r?.ok, reason: r?.reason || null, warnings: r?.warnings || [], checks: r?.checks || [],
   };
 }
 
@@ -48,10 +48,10 @@ async function worker() {
     try {
       results[i] = await auditOne(p);
     } catch (e) {
-      results[i] = { slug: p.slug, title: p.title, url: `${HOST}/p/${p.slug}/`, source: "live", ok: false, reason: `audit error: ${String(e.message).slice(0, 200)}`, checks: [] };
+      results[i] = { slug: p.slug, title: p.title, url: `${HOST}/p/${p.slug}/`, source: "live", ok: false, reason: `audit error: ${String(e.message).slice(0, 200)}`, warnings: [], checks: [] };
     }
     const r = results[i];
-    process.stderr.write(`[${i + 1}/${targets.length}] ${p.slug} ${r.ok ? "PASS" : "FAIL"}${r.reason ? " — " + r.reason : ""}\n`);
+    process.stderr.write(`[${i + 1}/${targets.length}] ${p.slug} ${r.ok ? "PASS" : "FAIL"}${r.ok && r.warnings?.length ? " WARN" : ""}${r.reason ? " — " + r.reason : ""}${r.warnings?.length ? " — warns: " + r.warnings.join("; ") : ""}\n`);
   }
 }
 
@@ -73,6 +73,7 @@ const report = {
   passed,
   failed,
   fails: results.filter(r => !r.ok).map(r => ({ slug: r.slug, title: r.title, reason: r.reason, url: r.url, source: r.source })),
+  warns: results.filter(r => r.ok && r.warnings?.length).map(r => ({ slug: r.slug, title: r.title, reasons: r.warnings, url: r.url, source: r.source })),
   results,
 };
 fs.mkdirSync(path.join(ROOT, "reports"), { recursive: true });
@@ -83,10 +84,10 @@ if (APPLY) {
   for (const r of results) {
     const p = queue.projects.find(x => x.slug === r.slug);
     if (!p) continue;
-    p.quality = { status: r.ok ? "ok" : "failed", checks: r.checks, at: report.generatedAt, source: r.source };
+    p.quality = { status: r.ok ? "ok" : "failed", checks: r.checks, at: report.generatedAt, source: r.source, ...(r.warnings?.length ? { warnings: r.warnings } : {}) };
   }
   fs.writeFileSync(QUEUE_FILE + ".tmp", JSON.stringify(queue, null, 2));
   fs.renameSync(QUEUE_FILE + ".tmp", QUEUE_FILE);
 }
 
-console.log(JSON.stringify({ report: reportFile, apply: APPLY, total: results.length, passed, failed, fails: report.fails }, null, 2));
+console.log(JSON.stringify({ report: reportFile, apply: APPLY, total: results.length, passed, failed, failedCount: failed, warns: report.warns, fails: report.fails }, null, 2));
