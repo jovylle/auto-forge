@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07060b" />
+  <title>Tape Ghost Choir</title>
+  <meta name="description" content="Record one bar of your voice. Stack six pitch-shifted tape ghosts. Export the choir as a WAV." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060b'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23e3b06a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">A tape ritual in four beats</p>
+      <h1>Tape <span>Ghost</span> Choir</h1>
+      <p class="lede">Lend the machine one bar of your voice. It keeps six ghosts of it — each a little out of tune with the world.</p>
+    </header>
+
+    <main class="console">
+      <section class="stage" aria-label="Recorder">
+        <div class="stage-viz">
+          <canvas id="viz" aria-hidden="true"></canvas>
+          <div class="stage-core">
+            <button id="recordBtn" class="rec" type="button" aria-label="Record one bar">
+              <span class="rec-glyph" aria-hidden="true"></span>
+              <span class="rec-label" id="recLabel">Record</span>
+              <span class="rec-hint" id="recHint">one bar · 3.0s</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <p class="status" id="status" role="status">the choir is waiting</p>
+          <button id="retakeBtn" class="retake" type="button" hidden>↺ new take</button>
+        </div>
+      </section>
+
+      <section class="ghosts" aria-labelledby="ghostsTitle">
+        <div class="cell-head">
+          <h2 id="ghostsTitle">Ghosts</h2>
+          <span class="count" id="ghostCount">0 / 6</span>
+        </div>
+        <ul class="ghost-list" id="ghostList"></ul>
+        <p class="empty" id="ghostEmpty">No ghosts yet. Record a bar, then summon the choir.</p>
+        <button id="summonBtn" class="summon" type="button" disabled>+ Summon ghost</button>
+      </section>
+
+      <section class="tape" aria-labelledby="tapeTitle">
+        <div class="cell-head">
+          <h2 id="tapeTitle">Tape</h2>
+          <span class="count">deck 01</span>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="wobble">Wobble</label>
+            <output id="wobbleVal" for="wobble">30%</output>
+          </div>
+          <input id="wobble" type="range" min="0" max="100" value="30" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="dropout">Dropout</label>
+            <output id="dropoutVal" for="dropout">18%</output>
+          </div>
+          <input id="dropout" type="range" min="0" max="100" value="18" />
+        </div>
+
+        <button id="exportBtn" class="export" type="button" disabled>Export WAV</button>
+        <p class="fine">4 bars · 44.1 kHz · 16-bit stereo</p>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>made of static &amp; memory</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>everything stays in this tab</span>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

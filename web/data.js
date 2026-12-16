@@ -8211,6 +8211,78 @@ export const projects = [
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high"
+  },
+  {
+    "slug": "tape-ghost-choir",
+    "title": "Tape Ghost Choir",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "dark-fantasy",
+    "theme": "audio",
+    "constraints": [
+      "no external fonts — system fonts only"
+    ],
+    "description": "Stack short recorded loops into a wobbling, harmonizing tape choir.",
+    "features": [
+      "Record a one-bar vocal loop",
+      "Stack up to six pitch-shifted ghosts",
+      "Tape wobble and dropout sliders",
+      "One-tap WAV export"
+    ],
+    "tags": [
+      "audio",
+      "webaudio",
+      "looper",
+      "sampler",
+      "generative"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-16T01:01:18.070Z",
+    "updatedAt": "2026-12-16T01:16:11.188Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode-go/deepseek-v4.1-flash#high",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-16T01:16:11.181Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 243, done: 234, counts: {"done":234,"needs-human":9} };
+export const stats = { total: 244, done: 235, counts: {"done":235,"needs-human":9} };

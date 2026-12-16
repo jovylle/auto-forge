@@ -1,7 +1,7 @@
 {
   "opencode-go/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-15T01:01:20.839Z",
+    "lastFail": "2026-12-16T01:00:58.930Z",
     "lastError": "Model unavailable"
   },
   "opencode-go/deepseek-v4.1-flash#high": {
@@ -11,7 +11,22 @@
   },
   "opencode/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-15T01:01:20.842Z",
+    "lastFail": "2026-12-16T01:00:58.931Z",
     "lastError": "Model unavailable"
+  },
+  "opencode/deepseek-v4.1-flash-free": {
+    "failStreak": 1,
+    "lastFail": "2026-12-16T01:14:26.484Z",
+    "lastError": "{\"type\":\"step_start\",\"timestamp\":1797382890148,\"sessionID\":\"ses_d83a1cb48ffeZxMHC8oxmVNUfE\",\"part\":{\"id\":\"prt_27c5e62a4001DZYmAsgyjrPbeQ\",\"sessionID\":\"ses_d83a1cb48ffeZxMHC8oxmVNUfE\",\"messageID\":\"msg_27c5e5965001pPxxTTAJSUsj8F\",\"type\":\"step-start\",\"snapshot\":\"6ee842aff05fe45cec7d9883cfe764bd30544f01"
+  },
+  "opencode-go/muse-ember-1.1-free": {
+    "failStreak": 0,
+    "lastFail": null,
+    "lastError": ""
+  },
+  "opencode-go/subq-savant-1.4-free": {
+    "failStreak": 0,
+    "lastFail": null,
+    "lastError": ""
   }
 }

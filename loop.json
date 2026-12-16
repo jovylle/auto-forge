@@ -2,8 +2,8 @@
   "enabled": true,
   "schedule": "0 9 * * *",
   "timezone": "Asia/Manila",
-  "lastRun": "2026-12-15T01:14:32.961Z",
-  "lastSlug": "bottlecap-breakbeat",
+  "lastRun": "2026-12-16T01:16:33.038Z",
+  "lastSlug": "tape-ghost-choir",
   "quarantineDay": {
     "date": "2026-12-15",
     "count": 0

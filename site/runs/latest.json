@@ -1,28 +1,77 @@
 {
-  "slug": "bottlecap-breakbeat",
-  "title": "Bottlecap Breakbeat",
+  "slug": "tape-ghost-choir",
+  "title": "Tape Ghost Choir",
   "stack": "html",
-  "aesthetic": "steampunk",
+  "aesthetic": "dark-fantasy",
   "model": "opencode-go/deepseek-v4.1-flash#high",
-  "modelVia": "chain",
+  "modelVia": "next in chain",
   "modelsTried": [
+    "opencode/deepseek-v4.1-flash-free",
     "opencode-go/deepseek-v4.1-flash#high"
   ],
   "attempts": [
     {
-      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "model": "opencode/deepseek-v4.1-flash-free",
       "via": "chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 788406
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "next in chain",
       "ok": true,
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 581271
+      "elapsedMs": 104694
     }
   ],
   "buildPassed": true,
   "verify": {
-    "ok": true
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-16T01:16:11.181Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
+    }
   },
-  "elapsedMs": 581271,
-  "at": "2026-12-15T01:14:04.155Z"
+  "elapsedMs": 893100,
+  "at": "2026-12-16T01:16:11.190Z"
 }

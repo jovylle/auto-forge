@@ -1,0 +1,133 @@
+{
+  "slug": "tape-ghost-choir",
+  "title": "Tape Ghost Choir",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "dark-fantasy",
+  "theme": "audio",
+  "constraints": [
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode-go/deepseek-v4.1-flash#high",
+  "modelVia": "next in chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": false,
+      "providerError": true,
+      "noOutput": false,
+      "reason": "provider error",
+      "elapsedMs": 788406
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "via": "next in chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 104694
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Tape Ghost Choir: dark-fantasy single-page Web Audio instrument. Records a one-bar (3.0s) vocal loop via getUserMedia, stacks up to six pitch-shifted ghosts (-12 to +24 semitones, hush/banish controls), live tape wobble and dropout sliders, canvas sigil visualizer, and one-tap offline-rendered 16-bit stereo WAV export. Verified headless in Chromium: record, 6 ghosts, sliders, export (2,116,844-byte WAV, peak 0.68), 375px layout with no horizontal overflow, zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Record a one-bar vocal loop",
+      "Stack up to six pitch-shifted ghosts",
+      "Tape wobble and dropout sliders",
+      "One-tap WAV export"
+    ],
+    "constraints": [
+      "no external fonts — system fonts only",
+      "plain HTML/CSS/JS, no build, works from file:// and static host"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 6,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 422,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-16T01:16:11.181Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 6,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 422,
+        "canvas": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 6,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 422,
+        "canvas": 1
+      }
+    ],
+    "at": "2026-12-16T01:16:11.181Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
+  },
+  "elapsedMs": 893100,
+  "at": "2026-12-16T01:16:11.189Z"
+}
