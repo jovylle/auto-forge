@@ -9,10 +9,14 @@
     "deploy": "node deploy/cloudflare.mjs",
     "deploy:gh": "node deploy/ghpages.mjs",
     "build:gallery": "node scripts/build-gallery.mjs",
-    "idea": "node lib/ideas.mjs --once"
+    "idea": "node lib/ideas.mjs --once",
+    "mcp:test": "node mcp/auto-forge/test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
   }
 }
