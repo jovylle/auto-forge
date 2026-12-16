@@ -1,7 +1,12 @@
 node_modules/
+projects/*/node_modules
 dist/
 .factory/
-logs/*.log
+logs/
+.playwright-mcp/
+*.bak-*
+shot.png
+*.tsbuildinfo
 .hermes/
 .DS_Store
 site/
