@@ -1,0 +1,149 @@
+{
+  "slug": "slingshot-orbit-lab",
+  "title": "Slingshot Orbit Lab",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "sci-fi-terminal",
+  "theme": "physics",
+  "constraints": [
+    "must have an easter egg"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 639188
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Slingshot Orbit Lab: a single-page sci-fi-terminal gravity sandbox with draggable gravity wells, pluckable spring-tethered particles, drag-to-launch slingshot with trajectory preview, three sample scenes (binary stars, comet passes, elastic cluster), an in-browser looping GIF encoder plus 2x PNG snapshot export, live physics sliders, a CRT-styled responsive HUD, and a hidden 'void' easter egg that spawns a black hole.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drag gravity wells and watch particles bend into orbit",
+      "Pluck spring-tethered particles and fling them across the canvas",
+      "Sample scenes: binary stars, comet passes, elastic clusters",
+      "Export a looping GIF or PNG snapshot",
+      "Easter egg: type 'void'/'singularity' or tap the header glyph five times to open a black-hole void mode with palette shift and glitch title"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 15,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1018,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 15,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1142,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        }
+      ],
+      "at": "2026-12-17T01:11:49.632Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 15,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 1018,
+        "canvas": 1,
+        "canvasCheck": {
+          "blankBefore": null,
+          "blankAfter": null,
+          "colorsAfter": 4096,
+          "changed": true,
+          "domChanged": true
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 15,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 1142,
+        "canvas": 1,
+        "canvasCheck": {
+          "blankBefore": null,
+          "blankAfter": null,
+          "colorsAfter": 4096,
+          "changed": true,
+          "domChanged": true
+        }
+      }
+    ],
+    "at": "2026-12-17T01:11:49.632Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
+  },
+  "elapsedMs": 639188,
+  "at": "2026-12-17T01:11:49.646Z"
+}

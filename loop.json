@@ -2,10 +2,10 @@
   "enabled": true,
   "schedule": "0 9 * * *",
   "timezone": "Asia/Manila",
-  "lastRun": "2026-12-16T01:16:33.038Z",
-  "lastSlug": "tape-ghost-choir",
+  "lastRun": "2026-12-17T01:12:25.602Z",
+  "lastSlug": "slingshot-orbit-lab",
   "quarantineDay": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "count": 0
   }
 }

@@ -1,32 +1,22 @@
 {
-  "slug": "tape-ghost-choir",
-  "title": "Tape Ghost Choir",
+  "slug": "slingshot-orbit-lab",
+  "title": "Slingshot Orbit Lab",
   "stack": "html",
-  "aesthetic": "dark-fantasy",
-  "model": "opencode-go/deepseek-v4.1-flash#high",
-  "modelVia": "next in chain",
+  "aesthetic": "sci-fi-terminal",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
   "modelsTried": [
-    "opencode/deepseek-v4.1-flash-free",
-    "opencode-go/deepseek-v4.1-flash#high"
+    "opencode/deepseek-v4.1-flash-free"
   ],
   "attempts": [
     {
       "model": "opencode/deepseek-v4.1-flash-free",
       "via": "chain",
-      "ok": false,
-      "providerError": true,
-      "noOutput": false,
-      "reason": "provider error",
-      "elapsedMs": 788406
-    },
-    {
-      "model": "opencode-go/deepseek-v4.1-flash#high",
-      "via": "next in chain",
       "ok": true,
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 104694
+      "elapsedMs": 639188
     }
   ],
   "buildPassed": true,
@@ -40,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 6,
+          "interactive": 15,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -48,15 +38,22 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 422,
-          "canvas": 1
+          "textLen": 1018,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
         },
         {
           "width": 1280,
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 6,
+          "interactive": 15,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -64,14 +61,21 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 422,
-          "canvas": 1
+          "textLen": 1142,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
         }
       ],
-      "at": "2026-12-16T01:16:11.181Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
+      "at": "2026-12-17T01:11:49.632Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
     }
   },
-  "elapsedMs": 893100,
-  "at": "2026-12-16T01:16:11.190Z"
+  "elapsedMs": 639188,
+  "at": "2026-12-17T01:11:49.647Z"
 }

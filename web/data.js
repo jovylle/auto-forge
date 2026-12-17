@@ -8238,9 +8238,9 @@ export const projects = [
       "generative"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-16T01:01:18.070Z",
-    "updatedAt": "2026-12-16T01:16:11.188Z",
+    "updatedAt": "2026-12-16T01:16:23.657Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode-go/deepseek-v4.1-flash#high",
@@ -8283,6 +8283,92 @@ export const projects = [
       "at": "2026-12-16T01:16:11.181Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/tape-ghost-choir/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "slingshot-orbit-lab",
+    "title": "Slingshot Orbit Lab",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "sci-fi-terminal",
+    "theme": "physics",
+    "constraints": [
+      "must have an easter egg"
+    ],
+    "description": "Drag gravity wells and slingshot particles into looping orbits on a living sandbox canvas.",
+    "features": [
+      "Drag gravity wells and watch particles bend into orbit",
+      "Pluck spring-tethered particles and fling them across the canvas",
+      "Sample scenes: binary stars, comet passes, elastic clusters",
+      "Export a looping GIF or PNG snapshot"
+    ],
+    "tags": [
+      "gravity",
+      "particles",
+      "orbits",
+      "canvas",
+      "sandbox"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-17T01:01:10.436Z",
+    "updatedAt": "2026-12-17T01:11:49.644Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 15,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1018,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 15,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1142,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        }
+      ],
+      "at": "2026-12-17T01:11:49.632Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 244, done: 235, counts: {"done":235,"needs-human":9} };
+export const stats = { total: 245, done: 236, counts: {"done":236,"needs-human":9} };

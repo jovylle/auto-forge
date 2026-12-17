@@ -1,11 +1,11 @@
 {
-  "total": 244,
+  "total": 245,
   "counts": {
-    "done": 235,
+    "done": 236,
     "needs-human": 9
   },
   "quality": {
-    "checked": 10,
+    "checked": 11,
     "quarantined": []
   },
   "projects": [
@@ -6373,23 +6373,50 @@
       "quarantined": false,
       "quarantineReason": null,
       "qualityStatus": "ok"
+    },
+    {
+      "slug": "slingshot-orbit-lab",
+      "title": "Slingshot Orbit Lab",
+      "status": "done",
+      "stack": "html",
+      "stackReason": "keyword html (generative)",
+      "category": "generative",
+      "aesthetic": "sci-fi-terminal",
+      "theme": "physics",
+      "constraints": [
+        "must have an easter egg"
+      ],
+      "tags": [
+        "gravity",
+        "particles",
+        "orbits",
+        "canvas",
+        "sandbox"
+      ],
+      "updatedAt": "2026-12-17T01:12:17.431Z",
+      "lastError": null,
+      "lastModel": "opencode/deepseek-v4.1-flash-free",
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-16T01:16:33.038Z",
-    "lastSlug": "tape-ghost-choir",
+    "lastRun": "2026-12-17T01:12:25.602Z",
+    "lastSlug": "slingshot-orbit-lab",
     "quarantineDay": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "count": 0
     }
   },
   "health": {
     "opencode-go/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-16T01:00:58.930Z",
+      "lastFail": "2026-12-17T01:00:43.978Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
@@ -6399,18 +6426,18 @@
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-16T01:00:58.931Z",
+      "lastFail": "2026-12-17T01:00:43.979Z",
       "lastError": "Model unavailable"
     },
     "opencode/deepseek-v4.1-flash-free": {
-      "failStreak": 1,
-      "lastFail": "2026-12-16T01:14:26.484Z",
-      "lastError": "{\"type\":\"step_start\",\"timestamp\":1797382890148,\"sessionID\":\"ses_d83a1cb48ffeZxMHC8oxmVNUfE\",\"part\":{\"id\":\"prt_27c5e62a4001DZYmAsgyjrPbeQ\",\"sessionID\":\"ses_d83a1cb48ffeZxMHC8oxmVNUfE\",\"messageID\":\"msg_27c5e5965001pPxxTTAJSUsj8F\",\"type\":\"step-start\",\"snapshot\":\"6ee842aff05fe45cec7d9883cfe764bd30544f01"
-    },
-    "opencode-go/muse-ember-1.1-free": {
       "failStreak": 0,
       "lastFail": null,
       "lastError": ""
+    },
+    "opencode-go/muse-ember-1.1-free": {
+      "failStreak": 2,
+      "lastFail": "2026-12-17T01:00:43.979Z",
+      "lastError": "Model unavailable"
     },
     "opencode-go/subq-savant-1.4-free": {
       "failStreak": 0,
@@ -6433,24 +6460,23 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "ranToday": true,
     "buildPassed": true,
     "deployed": true,
-    "slug": "tape-ghost-choir",
-    "lastRun": "2026-12-16T01:16:11.190Z",
-    "lastModel": "opencode-go/deepseek-v4.1-flash#high",
+    "slug": "slingshot-orbit-lab",
+    "lastRun": "2026-12-17T01:11:49.647Z",
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
     "modelsTried": [
-      "opencode/deepseek-v4.1-flash-free",
-      "opencode-go/deepseek-v4.1-flash#high"
+      "opencode/deepseek-v4.1-flash-free"
     ],
     "lastError": null,
-    "shippedLast24h": 1,
-    "latestShippedAt": "2026-12-16T01:16:23.657Z"
+    "shippedLast24h": 2,
+    "latestShippedAt": "2026-12-17T01:12:17.431Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-16T01:16:33.051Z"
+  "updatedAt": "2026-12-17T01:12:25.613Z"
 }
