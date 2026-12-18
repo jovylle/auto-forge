@@ -1,0 +1,125 @@
+{
+  "slug": "pendulum-inkwell",
+  "title": "Pendulum Inkwell",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "pixel-art",
+  "theme": "physics",
+  "constraints": [
+    "no images — CSS/canvas only",
+    "sound on interaction (WebAudio, no assets)"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 705636
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Pendulum Inkwell: a pixel-art canvas toy where you drag the pendulum bob to set length/angle, release it to swing and paint fading RGB-cell ink trails across a starry night wall. Includes gravity and damping sliders, a six-ink palette, WebAudio chiptune interaction sounds, localStorage persistence, and 3x nearest-neighbour PNG export with a pixel-font stat strip. Verified in Playwright at desktop and 375px mobile widths with zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drag the bob to set length and release",
+      "Gravity and damping sliders",
+      "Fading ink trails with color palette",
+      "Export trail as PNG"
+    ],
+    "constraints": [
+      "no images — CSS/canvas only",
+      "sound on interaction (WebAudio, no assets)"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 13,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 372,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 13,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 396,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-18T01:12:38.662Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 13,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 372,
+        "canvas": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 13,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 396,
+        "canvas": 1
+      }
+    ],
+    "at": "2026-12-18T01:12:38.662Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
+  },
+  "elapsedMs": 705636,
+  "at": "2026-12-18T01:12:38.676Z"
+}

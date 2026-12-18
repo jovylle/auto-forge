@@ -8310,9 +8310,9 @@ export const projects = [
       "sandbox"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-17T01:01:10.436Z",
-    "updatedAt": "2026-12-17T01:11:49.644Z",
+    "updatedAt": "2026-12-17T01:12:17.431Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8369,6 +8369,79 @@ export const projects = [
       "at": "2026-12-17T01:11:49.632Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "pendulum-inkwell",
+    "title": "Pendulum Inkwell",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "pixel-art",
+    "theme": "physics",
+    "constraints": [
+      "no images — CSS/canvas only",
+      "sound on interaction (WebAudio, no assets)"
+    ],
+    "description": "Swing a physics pendulum to paint fading trails, then tweak gravity and save your pattern.",
+    "features": [
+      "Drag the bob to set length and release",
+      "Gravity and damping sliders",
+      "Fading ink trails with color palette",
+      "Export trail as PNG"
+    ],
+    "tags": [
+      "physics",
+      "pendulum",
+      "generative",
+      "canvas",
+      "art"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-18T01:00:53.018Z",
+    "updatedAt": "2026-12-18T01:12:38.674Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 13,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 372,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 13,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 396,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-18T01:12:38.662Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 245, done: 236, counts: {"done":236,"needs-human":9} };
+export const stats = { total: 246, done: 237, counts: {"done":237,"needs-human":9} };

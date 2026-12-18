@@ -1,8 +1,8 @@
 {
-  "slug": "slingshot-orbit-lab",
-  "title": "Slingshot Orbit Lab",
+  "slug": "pendulum-inkwell",
+  "title": "Pendulum Inkwell",
   "stack": "html",
-  "aesthetic": "sci-fi-terminal",
+  "aesthetic": "pixel-art",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 639188
+      "elapsedMs": 705636
     }
   ],
   "buildPassed": true,
@@ -30,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 15,
+          "interactive": 13,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -38,22 +38,15 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 1018,
-          "canvas": 1,
-          "canvasCheck": {
-            "blankBefore": null,
-            "blankAfter": null,
-            "colorsAfter": 4096,
-            "changed": true,
-            "domChanged": true
-          }
+          "textLen": 372,
+          "canvas": 1
         },
         {
           "width": 1280,
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 15,
+          "interactive": 13,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -61,21 +54,14 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 1142,
-          "canvas": 1,
-          "canvasCheck": {
-            "blankBefore": null,
-            "blankAfter": null,
-            "colorsAfter": 4096,
-            "changed": true,
-            "domChanged": true
-          }
+          "textLen": 396,
+          "canvas": 1
         }
       ],
-      "at": "2026-12-17T01:11:49.632Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/slingshot-orbit-lab/.factory/smoke.png"
+      "at": "2026-12-18T01:12:38.662Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
     }
   },
-  "elapsedMs": 639188,
-  "at": "2026-12-17T01:11:49.647Z"
+  "elapsedMs": 705636,
+  "at": "2026-12-18T01:12:38.677Z"
 }

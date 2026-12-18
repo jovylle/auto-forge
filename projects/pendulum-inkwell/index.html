@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0918">
+  <meta name="description" content="Pendulum Inkwell — swing a pixel pendulum to paint fading ink trails, tune gravity and damping, and export your pattern as a PNG.">
+  <title>Pendulum Inkwell — Pixel Pendulum Art</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true"><span class="swing"><i class="rod"></i><i class="bob"></i></span></div>
+      <div class="titles">
+        <h1><span class="t1">Pendulum</span> <span class="t2">Inkwell</span></h1>
+        <p class="tagline">Swing the bob, spill some ink, tune the universe. A tiny pixel-art physics toy.</p>
+      </div>
+      <div class="stamp" aria-hidden="true">EST. 1666<br><span>8-BIT EDITION</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card" aria-label="Ink canvas">
+        <div class="stage-top">
+          <span class="chip">INK GRID 120×90</span>
+          <span class="rec" id="status" data-state="hold">HOLDING BOB</span>
+        </div>
+        <div class="canvas-wrap">
+          <div class="screen">
+            <canvas id="stage" width="480" height="360" tabindex="0" aria-label="Pendulum canvas. Drag the bob to set its length and angle, then release to paint. Press Space to kick it."></canvas>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="hud">
+          <div class="stat"><span>ANGLE</span><b id="hudAngle">+41°</b></div>
+          <div class="stat"><span>LENGTH</span><b id="hudLen">176</b></div>
+          <div class="stat"><span>PERIOD</span><b id="hudPeriod">2.0s</b></div>
+          <p class="hint" id="hint">DRAG THE BOB · RELEASE TO INK</p>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Ink controls">
+        <section class="group">
+          <h2><span class="h-label"><span class="h-square"></span>Ink Palette</span><span class="h-note" id="inkName">Honey</span></h2>
+          <div class="swatches" id="swatches" role="group" aria-label="Ink color"></div>
+        </section>
+
+        <section class="group">
+          <h2><label class="h-label" for="gravity"><span class="h-square"></span>Gravity</label><output class="readout" id="gravityOut" for="gravity">1.00 g</output></h2>
+          <input class="pixel-range" id="gravity" type="range" min="0.2" max="2.5" step="0.05" value="1">
+          <div class="scale"><span>FLOATY</span><span>HEAVY</span></div>
+        </section>
+
+        <section class="group">
+          <h2><label class="h-label" for="damping"><span class="h-square"></span>Damping</label><output class="readout" id="dampingOut" for="damping">0.04</output></h2>
+          <input class="pixel-range" id="damping" type="range" min="0" max="0.15" step="0.01" value="0.04">
+          <div class="scale"><span>DRIFTS</span><span>BRAKES</span></div>
+        </section>
+
+        <div class="actions">
+          <button class="btn" id="kick" type="button">Kick It</button>
+          <button class="btn" id="clear" type="button">Clear Ink</button>
+          <button class="btn primary span2" id="export" type="button">Export PNG</button>
+        </div>
+
+        <div class="panel-foot">
+          <button class="btn small" id="sound" type="button" aria-pressed="true"><span class="led" aria-hidden="true"></span>Sound: On</button>
+          <span class="foot-note">SPACE = KICK</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="colophon">ONE PENDULUM · TWO SLIDERS · ZERO IMAGES · <span>MAKE A MESS</span></footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
