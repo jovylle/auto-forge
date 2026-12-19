@@ -8397,9 +8397,9 @@ export const projects = [
       "art"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-18T01:00:53.018Z",
-    "updatedAt": "2026-12-18T01:12:38.674Z",
+    "updatedAt": "2026-12-18T01:13:04.480Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8442,6 +8442,79 @@ export const projects = [
       "at": "2026-12-18T01:12:38.662Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "gravity-well-golf",
+    "title": "Gravity Well Golf",
+    "category": "game",
+    "stack": "html",
+    "stackReason": "keyword html (game)",
+    "aesthetic": "memphis",
+    "theme": "physics",
+    "constraints": [
+      "must be playable in 30 seconds",
+      "3 colors max (plus black/white)"
+    ],
+    "description": "Mini-golf through warped spacetime where gravity wells bend your ball's path.",
+    "features": [
+      "Drag-to-aim slingshot shots",
+      "Gravity wells curve the ball's path",
+      "Procedural nine-hole courses",
+      "Star ratings and shareable hole seeds"
+    ],
+    "tags": [
+      "gravity",
+      "physics",
+      "puzzle",
+      "canvas",
+      "mini-golf"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-19T01:01:41.079Z",
+    "updatedAt": "2026-12-19T01:22:57.596Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 5,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 682,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 5,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 682,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-19T01:22:57.565Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 246, done: 237, counts: {"done":237,"needs-human":9} };
+export const stats = { total: 247, done: 238, counts: {"done":238,"needs-human":9} };

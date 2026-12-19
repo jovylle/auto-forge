@@ -1,0 +1,124 @@
+{
+  "slug": "gravity-well-golf",
+  "title": "Gravity Well Golf",
+  "stack": "html",
+  "stackReason": "keyword html (game)",
+  "aesthetic": "memphis",
+  "theme": "physics",
+  "constraints": [
+    "must be playable in 30 seconds",
+    "3 colors max (plus black/white)"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 1276482
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Gravity Well Golf: a dependency-free Memphis-style canvas mini-golf game. Drag-back slingshot shots with a live physics preview, inverse-square gravity wells that curve shots (with +1 stroke penalty for falling into a core), procedural solvable nine-hole courses from a 6-character shareable seed stored in the URL hash and localStorage, star ratings per hole (3/2/1 by par) and a 27-star course rating with replay. Verified in headless Chromium at desktop and 375px, mouse and touch, including all nine holes, penalty/respawn, share-link copy, persistence, resume, hash navigation and final scorecard.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drag-to-aim slingshot shots (mouse, touch, pen; power by pull distance; live trajectory preview with sink/capture markers)",
+      "Gravity wells that curve the ball's path, plus bumpers and rounded wall bounces; black-core capture adds +1 penalty stroke and respawns at the shot's start",
+      "Procedural nine-hole courses per 6-character seed (par 2/2/2/2/2/3/3/3/3, escalating wells and bumpers, solvability guaranteed by simulation)",
+      "Star ratings (<= par 3 stars, par+1 2 stars, worse 1 star) with HUD stars, per-hole overlay, scorecard, 27-star course rating tiers and replay",
+      "Shareable hole seeds via #seed=XXXXXX URL hash, seed chip and COPY SHARE LINK button with clipboard fallback toast, NEW COURSE generator, per-seed progress persistence",
+      "Playable within 30 seconds: loads straight into hole 1 in aim state; one drag and release fires the first shot",
+      "Memphis aesthetic restricted to 3 colors (pink #FF3D8B, cyan #00C2D1, yellow #FFD23F) plus black #111111 and white/paper #FFFDF6; responsive from 375px to desktop; optional synthesized sound with persistent mute; reduced-motion support"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 5,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 682,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 5,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 682,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-19T01:22:57.565Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 5,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 682,
+        "canvas": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 5,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 682,
+        "canvas": 1
+      }
+    ],
+    "at": "2026-12-19T01:22:57.565Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
+  },
+  "elapsedMs": 1276482,
+  "at": "2026-12-19T01:22:57.600Z"
+}

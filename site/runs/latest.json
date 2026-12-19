@@ -1,8 +1,8 @@
 {
-  "slug": "pendulum-inkwell",
-  "title": "Pendulum Inkwell",
+  "slug": "gravity-well-golf",
+  "title": "Gravity Well Golf",
   "stack": "html",
-  "aesthetic": "pixel-art",
+  "aesthetic": "memphis",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 705636
+      "elapsedMs": 1276482
     }
   ],
   "buildPassed": true,
@@ -30,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 13,
+          "interactive": 5,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -38,7 +38,7 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 372,
+          "textLen": 682,
           "canvas": 1
         },
         {
@@ -46,7 +46,7 @@
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 13,
+          "interactive": 5,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -54,14 +54,14 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 396,
+          "textLen": 682,
           "canvas": 1
         }
       ],
-      "at": "2026-12-18T01:12:38.662Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pendulum-inkwell/.factory/smoke.png"
+      "at": "2026-12-19T01:22:57.565Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
     }
   },
-  "elapsedMs": 705636,
-  "at": "2026-12-18T01:12:38.677Z"
+  "elapsedMs": 1276482,
+  "at": "2026-12-19T01:22:57.601Z"
 }
