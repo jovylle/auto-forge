@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Elastic Chime Drop — drop marbles into a resonant chamber and play tuned chimes on every collision." />
+  <meta name="theme-color" content="#efeae0" />
+  <title>Elastic Chime Drop — Resonant Marble Instrument</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110f'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23e63d22'/%3E%3Ccircle cx='13' cy='14' r='2' fill='%23efeae0'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="masthead">
+      <div class="topbar">
+        <span>№ 01 / Generative study</span>
+        <span class="topbar-mid">Elastic collision · Tuned chime</span>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" title="Toggle live audio">
+          Sound <i class="dot" aria-hidden="true"></i><span id="sound-state">On</span>
+        </button>
+      </div>
+
+      <div class="hero">
+        <h1 aria-label="Elastic Chime Drop">
+          <span class="h-line">Elastic</span>
+          <span class="h-line">Chime <span class="h-drop">Drop</span></span>
+        </h1>
+        <div class="hero-aside">
+          <p class="kicker">An instrument for falling things</p>
+          <p class="lede">Drop sampled marbles into a resonant chamber where collisions play tuned chimes.</p>
+          <p class="hero-spec"><span>06 samples</span><span>03 forces</span><span>01 chamber</span></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="work">
+      <section class="stage" aria-labelledby="chamber-title">
+        <div class="section-bar">
+          <div class="bar-title">
+            <span class="idx">02</span>
+            <h2 id="chamber-title">Resonant chamber</h2>
+          </div>
+          <div class="live">
+            <span id="status-line" class="live-text">Drag a sample in</span>
+            <span class="signal" id="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <div class="chamber" id="chamber-wrap">
+          <canvas id="chamber" role="img" aria-label="Resonant chamber. Marbles dropped here bounce off the walls and each other, playing a chime on every strong impact."></canvas>
+          <div class="empty" id="empty" aria-hidden="true">
+            <span class="empty-key">Drag a marble</span>
+            <span class="empty-sub">or tap a sample to drop</span>
+          </div>
+        </div>
+
+        <div class="readouts">
+          <div class="readout">
+            <span>Marbles</span>
+            <strong id="stat-count">00</strong>
+          </div>
+          <div class="readout">
+            <span>Last chime</span>
+            <strong id="stat-note">—</strong>
+          </div>
+          <div class="readout">
+            <span>Chimes</span>
+            <strong id="stat-chimes">000</strong>
+          </div>
+          <div class="readout readout-action">
+            <button id="clear-btn" type="button" disabled>Clear chamber</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Instrument controls">
+        <section class="block" aria-labelledby="samples-title">
+          <div class="block-head">
+            <span class="idx">03</span>
+            <h2 id="samples-title">Sample marbles</h2>
+          </div>
+          <p class="micro">Drag into the chamber. Tap to drop. Six notes, D minor pentatonic.</p>
+          <div id="samples" class="samples"></div>
+        </section>
+
+        <section class="block" aria-labelledby="physics-title">
+          <div class="block-head">
+            <span class="idx">04</span>
+            <h2 id="physics-title">Physics</h2>
+            <span class="tag">Live</span>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="gravity">Gravity</label>
+              <output id="gravity-out" for="gravity">1.00 g</output>
+            </div>
+            <input id="gravity" type="range" min="0" max="2" step="0.02" value="1" />
+            <div class="ticks" aria-hidden="true"><span>0 g</span><span>1 g</span><span>2 g</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="bounce">Bounce</label>
+              <output id="bounce-out" for="bounce">0.72</output>
+            </div>
+            <input id="bounce" type="range" min="0.2" max="1" step="0.01" value="0.72" />
+            <div class="ticks" aria-hidden="true"><span>0.20 soft</span><span>0.60</span><span>1.00 full</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="damping">Damping</label>
+              <output id="damping-out" for="damping">0.12</output>
+            </div>
+            <input id="damping" type="range" min="0" max="1" step="0.01" value="0.12" />
+            <div class="ticks" aria-hidden="true"><span>0.00 free</span><span>0.50</span><span>1.00 heavy</span></div>
+          </div>
+        </section>
+
+        <section class="block recorder" id="recorder" aria-labelledby="rec-title">
+          <div class="block-head">
+            <span class="idx">05</span>
+            <h2 id="rec-title">Recorder</h2>
+            <span class="tag" id="rec-tag">WAV / 44.1K</span>
+          </div>
+          <p class="micro">Capture every impact while the tape runs. Takes stop at 60 s and export as 16-bit stereo WAV.</p>
+          <div class="transport">
+            <button id="rec-btn" class="rec-btn" type="button" aria-pressed="false">
+              <i class="rec-icon" aria-hidden="true"></i><span id="rec-label">Record jam</span>
+            </button>
+            <output id="rec-time" class="rec-time" for="rec-btn" aria-label="Recording time">00:00.0</output>
+          </div>
+          <div class="export-row">
+            <button id="export-btn" class="export-btn" type="button" disabled>
+              <span id="export-label">Export WAV</span><span aria-hidden="true">↓</span>
+            </button>
+            <p id="rec-status" class="rec-status" role="status" aria-live="polite">No take yet</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Elastic Chime Drop</span>
+      <span>Canvas 2D / Web Audio / No build</span>
+      <span>System sans and mono only</span>
+    </footer>
+  </div>
+
+  <div id="drag-ghost" class="drag-ghost" aria-hidden="true"></div>
+  <noscript><p style="padding:16px;font-family:sans-serif">Elastic Chime Drop needs JavaScript to run the chamber and play its chimes.</p></noscript>
+</body>
+</html>

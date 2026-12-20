@@ -1,0 +1,152 @@
+{
+  "slug": "elastic-chime-drop",
+  "title": "Elastic Chime Drop",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "swiss",
+  "theme": "physics",
+  "constraints": [
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 937275
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Elastic Chime Drop is a self-contained Swiss-style marble-chamber instrument: drag or tap sampled marbles into a resonant canvas chamber, hear Web Audio chimes on elastic collisions, tune gravity/bounce/damping live, and record a jam that renders offline to an exportable 16-bit stereo 44.1 kHz WAV. Verified from file:// in Chromium at desktop and mobile widths with zero console errors.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drag in sample marbles",
+      "Real-time elastic collision chimes",
+      "Adjustable gravity, bounce, and damping",
+      "Record and export your jam"
+    ],
+    "constraints": [
+      "no external fonts — system fonts only"
+    ],
+    "stack": "Plain HTML + CSS + JS, no build step",
+    "verification": {
+      "method": "Playwright + Chromium loading index.html over file://",
+      "viewports": [
+        "1440x1000",
+        "375x812 touch",
+        "320",
+        "600",
+        "820",
+        "1024",
+        "1041",
+        "1280",
+        "1920"
+      ],
+      "checks": [
+        "No horizontal overflow at any tested width",
+        "Mouse drag from sample tray into chamber adds a marble",
+        "Tap-to-drop adds exactly one marble on touch",
+        "Keyboard Enter/Space on a sample drops one marble",
+        "Collisions increment chimes and schedule Web Audio voices (console clean)",
+        "Gravity, bounce and damping sliders update readouts and persist via localStorage",
+        "Record then Stop renders a WAV; export downloads elastic-chime-drop-take-01.wav",
+        "Exported WAV: RIFF/WAVE, PCM format 1, 2 channels, 44100 Hz, 16-bit, non-silent PCM data",
+        "Muted recording still captures events and exports audio",
+        "Chamber caps at 24 marbles; Clear resets marbles and counters",
+        "Escape cancels drag; drop outside chamber is rejected",
+        "Record auto-stops at the 60 s cap (timer shortened in test)"
+      ]
+    }
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 14,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 871,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 14,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 903,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-20T01:17:34.812Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/elastic-chime-drop/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 14,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 871,
+        "canvas": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 14,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 903,
+        "canvas": 1
+      }
+    ],
+    "at": "2026-12-20T01:17:34.812Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/elastic-chime-drop/.factory/smoke.png"
+  },
+  "elapsedMs": 937275,
+  "at": "2026-12-20T01:17:34.830Z"
+}

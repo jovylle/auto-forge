@@ -1,8 +1,8 @@
 {
-  "slug": "gravity-well-golf",
-  "title": "Gravity Well Golf",
+  "slug": "elastic-chime-drop",
+  "title": "Elastic Chime Drop",
   "stack": "html",
-  "aesthetic": "memphis",
+  "aesthetic": "swiss",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 1276482
+      "elapsedMs": 937275
     }
   ],
   "buildPassed": true,
@@ -30,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 5,
+          "interactive": 14,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -38,7 +38,7 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 682,
+          "textLen": 871,
           "canvas": 1
         },
         {
@@ -46,7 +46,7 @@
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 5,
+          "interactive": 14,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -54,14 +54,14 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 682,
+          "textLen": 903,
           "canvas": 1
         }
       ],
-      "at": "2026-12-19T01:22:57.565Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
+      "at": "2026-12-20T01:17:34.812Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/elastic-chime-drop/.factory/smoke.png"
     }
   },
-  "elapsedMs": 1276482,
-  "at": "2026-12-19T01:22:57.601Z"
+  "elapsedMs": 937275,
+  "at": "2026-12-20T01:17:34.831Z"
 }

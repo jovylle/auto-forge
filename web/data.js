@@ -8470,9 +8470,9 @@ export const projects = [
       "mini-golf"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-19T01:01:41.079Z",
-    "updatedAt": "2026-12-19T01:22:57.596Z",
+    "updatedAt": "2026-12-19T01:23:16.825Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8515,6 +8515,78 @@ export const projects = [
       "at": "2026-12-19T01:22:57.565Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/gravity-well-golf/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "elastic-chime-drop",
+    "title": "Elastic Chime Drop",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "swiss",
+    "theme": "physics",
+    "constraints": [
+      "no external fonts — system fonts only"
+    ],
+    "description": "Drop sampled marbles into a resonant chamber where collisions play tuned chimes.",
+    "features": [
+      "Drag in sample marbles",
+      "Real-time elastic collision chimes",
+      "Adjustable gravity, bounce, and damping",
+      "Record and export your jam"
+    ],
+    "tags": [
+      "physics",
+      "audio",
+      "generative",
+      "samples",
+      "canvas"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-20T01:01:57.526Z",
+    "updatedAt": "2026-12-20T01:17:34.828Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 14,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 871,
+          "canvas": 1
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 14,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 903,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-20T01:17:34.812Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/elastic-chime-drop/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 247, done: 238, counts: {"done":238,"needs-human":9} };
+export const stats = { total: 248, done: 239, counts: {"done":239,"needs-human":9} };

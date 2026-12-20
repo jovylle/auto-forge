@@ -2,10 +2,10 @@
   "enabled": true,
   "schedule": "0 9 * * *",
   "timezone": "Asia/Manila",
-  "lastRun": "2026-12-19T01:23:30.749Z",
-  "lastSlug": "gravity-well-golf",
+  "lastRun": "2026-12-20T01:18:06.581Z",
+  "lastSlug": "elastic-chime-drop",
   "quarantineDay": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "count": 0
   }
 }
