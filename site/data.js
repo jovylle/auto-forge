@@ -8542,9 +8542,9 @@ export const projects = [
       "canvas"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-20T01:01:57.526Z",
-    "updatedAt": "2026-12-20T01:17:34.828Z",
+    "updatedAt": "2026-12-20T01:17:52.022Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8587,6 +8587,93 @@ export const projects = [
       "at": "2026-12-20T01:17:34.812Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/elastic-chime-drop/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "ragdoll-typesetter",
+    "title": "Ragdoll Typesetter",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "bauhaus",
+    "theme": "physics",
+    "constraints": [
+      "3 colors max (plus black/white)",
+      "uses only one interaction type (click OR drag OR type)"
+    ],
+    "description": "Type a word and watch its letters drop as jointed ragdolls that flop and pile up.",
+    "features": [
+      "Type any word to spawn jointed letter bodies",
+      "Spring-jointed limbs wobble, crumple, and stack",
+      "Drag and fling letters to rearrange the pile",
+      "Export a still of your collapsed sentence"
+    ],
+    "tags": [
+      "ragdoll",
+      "springs",
+      "typography",
+      "simulation",
+      "toy"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-21T01:01:39.786Z",
+    "updatedAt": "2026-12-21T01:09:59.355Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 2,
+          "action": {
+            "clicked": "input",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 94,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 87,
+            "changed": true,
+            "domChanged": false
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 2,
+          "action": {
+            "clicked": "input",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 113,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 89,
+            "changed": true,
+            "domChanged": false
+          }
+        }
+      ],
+      "at": "2026-12-21T01:09:59.308Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ragdoll-typesetter/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 248, done: 239, counts: {"done":239,"needs-human":9} };
+export const stats = { total: 249, done: 240, counts: {"done":240,"needs-human":9} };
