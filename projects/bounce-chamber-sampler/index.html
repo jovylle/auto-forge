@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f3eee3" />
+  <meta name="description" content="Bounce Chamber Sampler — drop bouncy balls into a resonant chamber where every collision plays a tuned koto-like note. Record the collisions, loop the groove, share a seeded preset." />
+  <title>Bounce Chamber Sampler — 跳ね箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="vertical" aria-hidden="true">跳ね箱 ・ 衝突を音に編む</div>
+
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">跳</span>
+        <div class="brand-text">
+          <h1>Bounce Chamber <em>Sampler</em></h1>
+          <p class="kicker">跳ね箱 <span class="dot">・</span> collisions, tuned to a groove</p>
+        </div>
+      </div>
+      <div class="seedbar">
+        <span class="seed-label" title="Current chamber seed">種 <b id="seedName">kaze-00</b></span>
+        <button id="btnShare" class="btn btn-ink" type="button">Share preset</button>
+        <button id="btnSeed" class="btn btn-ghost" type="button">New seed</button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Chamber and controls">
+      <div class="chamber-card">
+        <div class="chamber-wrap" id="chamberWrap">
+          <canvas id="chamber" aria-label="Resonant chamber. Tap or drag inside to drop balls and hear collisions."></canvas>
+          <div class="hint" id="hint" aria-hidden="true">
+            <span class="hint-ring"></span>
+            <span class="hint-text">Tap or drag inside to drop</span>
+            <span class="hint-sub">ball falls <span>・</span> wall sings <span>・</span> 音</span>
+          </div>
+          <div class="hud" aria-hidden="true">
+            <span id="hudBalls">0 balls</span>
+            <span id="hudNotes">0 notes</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="timeline" id="timeline" aria-hidden="true">
+            <div class="rec-progress" id="recProgress"></div>
+            <div class="ticks" id="ticks"></div>
+            <div class="playhead" id="playhead"></div>
+            <span class="tl-label tl-a">1</span>
+            <span class="tl-label tl-b">2</span>
+            <span class="tl-label tl-c">3</span>
+            <span class="tl-label tl-d">4</span>
+          </div>
+          <div class="transport-row">
+            <button id="btnRecord" class="btn btn-rec" type="button" aria-pressed="false">
+              <span class="rec-dot" aria-hidden="true"></span><span id="recLabel">Record</span>
+            </button>
+            <button id="btnLoop" class="btn btn-loop" type="button" aria-pressed="false">
+              <span class="glyph" aria-hidden="true">∞</span><span id="loopLabel">Loop</span>
+            </button>
+            <button id="btnDrop" class="btn btn-ghost" type="button">Drop ball</button>
+            <span class="status" id="status" role="status" aria-live="polite">Tap the chamber to begin</span>
+          </div>
+          <div class="share-row" id="shareRow" hidden>
+            <label for="shareUrl">Preset link</label>
+            <input id="shareUrl" type="text" readonly value="" />
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Tuning">
+        <div class="group">
+          <label class="ctl-label" for="gravity">
+            <span class="jp">重力</span><span class="en">Gravity</span>
+            <output id="gravityOut" for="gravity">1.00×</output>
+          </label>
+          <input id="gravity" class="range" type="range" min="0.30" max="2.40" step="0.01" value="1.00" />
+          <p class="scale-hint"><span>float</span><span>heavy</span></p>
+        </div>
+
+        <div class="group">
+          <label class="ctl-label" for="bounce">
+            <span class="jp">反発</span><span class="en">Bounciness</span>
+            <output id="bounceOut" for="bounce">0.82</output>
+          </label>
+          <input id="bounce" class="range" type="range" min="0.30" max="0.95" step="0.01" value="0.82" />
+          <p class="scale-hint"><span>dead</span><span>lively</span></p>
+        </div>
+
+        <div class="group">
+          <div class="ctl-label static"><span class="jp">音階</span><span class="en">Scale</span></div>
+          <div class="chips" id="scaleChips" role="group" aria-label="Musical scale">
+            <button class="chip" type="button" data-scale="hirajoshi" aria-pressed="true"><b>平調子</b><span>Hirajoshi</span></button>
+            <button class="chip" type="button" data-scale="insen" aria-pressed="false"><b>陰旋</b><span>In-sen</span></button>
+            <button class="chip" type="button" data-scale="yo" aria-pressed="false"><b>陽旋</b><span>Yō</span></button>
+          </div>
+          <div class="note-strip" id="noteStrip" aria-hidden="true"></div>
+          <p class="micro" id="scaleInfo">11 tuned notes · G3 – G5</p>
+        </div>
+
+        <div class="group steps">
+          <ol>
+            <li><span class="num">一</span><div><b>Drop</b><span>Tap or drag in the chamber. Each ball carries its own pitch offset.</span></div></li>
+            <li><span class="num">二</span><div><b>Record</b><span>Collisions are captured for one four-count loop, then played back.</span></div></li>
+            <li><span class="num">三</span><div><b>Share</b><span>Seed, gravity, bounce and scale travel in one link.</span></div></li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <span>音はすべてその場で合成しています — no samples, no images, just physics.</span>
+      <span class="foot-mark">跳ね箱 ・ 2026</span>
+    </footer>
+  </main>
+
+  <!-- classic script (not type="module") so it also runs straight from file:// -->
+  <script src="./app.js" defer></script>
+</body>
+</html>

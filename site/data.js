@@ -8615,9 +8615,9 @@ export const projects = [
       "toy"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-21T01:01:39.786Z",
-    "updatedAt": "2026-12-21T01:09:59.355Z",
+    "updatedAt": "2026-12-21T01:10:15.728Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8674,6 +8674,86 @@ export const projects = [
       "at": "2026-12-21T01:09:59.308Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ragdoll-typesetter/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "bounce-chamber-sampler",
+    "title": "Bounce Chamber Sampler",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "japanese-minimal",
+    "theme": "physics",
+    "constraints": [
+      "no images — CSS/canvas only"
+    ],
+    "description": "Drop bouncy particles into a resonant chamber that turns collisions into a looping sample groove.",
+    "features": [
+      "Drop balls into a resonant chamber",
+      "Collisions trigger pitched samples",
+      "Tune gravity and bounciness",
+      "Record and loop a pattern",
+      "Share a seeded preset"
+    ],
+    "tags": [
+      "physics",
+      "audio",
+      "sampler",
+      "particles",
+      "loop"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-22T01:01:24.699Z",
+    "updatedAt": "2026-12-22T01:11:55.264Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 11,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 631,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 626,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 11,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 644,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-22T01:11:55.256Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/bounce-chamber-sampler/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 249, done: 240, counts: {"done":240,"needs-human":9} };
+export const stats = { total: 250, done: 241, counts: {"done":241,"needs-human":9} };

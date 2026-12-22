@@ -1,0 +1,135 @@
+{
+  "slug": "bounce-chamber-sampler",
+  "title": "Bounce Chamber Sampler",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "japanese-minimal",
+  "theme": "physics",
+  "constraints": [
+    "no images — CSS/canvas only"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 630549
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Bounce Chamber Sampler: a washi-and-sumi Japanese-minimal chamber where dropped balls bounce with tunable gravity and restitution, each collision synthesizes a pitched koto/marimba-like note in a selectable scale through a resonant feedback delay, collisions can be recorded into a 4-count loop with timeline ticks and a playhead, and seed + gravity + bounce + scale travel in a shareable URL preset. Verified headlessly in Chrome from file:// with zero console errors at desktop and 375px widths.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Drop balls into a resonant chamber",
+      "Collisions trigger pitched samples",
+      "Tune gravity and bounciness",
+      "Record and loop a pattern",
+      "Share a seeded preset"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 11,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 631,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 626,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 11,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 644,
+          "canvas": 1
+        }
+      ],
+      "at": "2026-12-22T01:11:55.256Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/bounce-chamber-sampler/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 11,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 631,
+        "canvas": 1,
+        "canvasCheck": {
+          "blankBefore": null,
+          "blankAfter": null,
+          "colorsAfter": 626,
+          "changed": true,
+          "domChanged": true
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 11,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 644,
+        "canvas": 1
+      }
+    ],
+    "at": "2026-12-22T01:11:55.256Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/bounce-chamber-sampler/.factory/smoke.png"
+  },
+  "elapsedMs": 630549,
+  "at": "2026-12-22T01:11:55.266Z"
+}
