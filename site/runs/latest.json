@@ -1,8 +1,8 @@
 {
-  "slug": "bounce-chamber-sampler",
-  "title": "Bounce Chamber Sampler",
+  "slug": "pocket-plinko-sampler",
+  "title": "Pocket Plinko Sampler",
   "stack": "html",
-  "aesthetic": "japanese-minimal",
+  "aesthetic": "cottagecore",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 630549
+      "elapsedMs": 1010742
     }
   ],
   "buildPassed": true,
@@ -30,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 11,
+          "interactive": 21,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -38,12 +38,12 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 631,
+          "textLen": 1075,
           "canvas": 1,
           "canvasCheck": {
             "blankBefore": null,
             "blankAfter": null,
-            "colorsAfter": 626,
+            "colorsAfter": 4096,
             "changed": true,
             "domChanged": true
           }
@@ -53,7 +53,7 @@
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 11,
+          "interactive": 21,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -61,14 +61,21 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 644,
-          "canvas": 1
+          "textLen": 1098,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
         }
       ],
-      "at": "2026-12-22T01:11:55.256Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/bounce-chamber-sampler/.factory/smoke.png"
+      "at": "2026-12-23T01:18:17.514Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pocket-plinko-sampler/.factory/smoke.png"
     }
   },
-  "elapsedMs": 630549,
-  "at": "2026-12-22T01:11:55.267Z"
+  "elapsedMs": 1010742,
+  "at": "2026-12-23T01:18:17.529Z"
 }

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4ecd9" />
+  <meta name="description" content="Pocket Plinko Sampler — drop berries through a cottage-garden plinko board where every peg plays a pitched percussion sample." />
+  <title>Pocket Plinko Sampler · a cottage garden of little beats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <svg class="corner-sprig corner-left" viewBox="0 0 260 320" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 312 C 64 246 122 158 224 40" stroke-width="2.2" />
+      <path d="M64 256 C 40 238 30 212 36 192 C 58 204 70 230 64 256Z" fill="currentColor" stroke="none" opacity=".5" />
+      <path d="M82 228 C 106 220 128 228 142 246 C 118 254 94 248 82 228Z" fill="currentColor" stroke="none" opacity=".42" />
+      <path d="M106 190 C 82 172 72 148 78 128 C 100 138 112 164 106 190Z" fill="currentColor" stroke="none" opacity=".48" />
+      <path d="M126 162 C 148 150 172 156 188 172 C 164 182 140 178 126 162Z" fill="currentColor" stroke="none" opacity=".4" />
+      <path d="M150 126 C 130 106 122 82 130 64 C 150 76 158 100 150 126Z" fill="currentColor" stroke="none" opacity=".46" />
+      <path d="M172 98 C 194 88 214 92 228 106 C 206 116 186 112 172 98Z" fill="currentColor" stroke="none" opacity=".38" />
+      <path d="M192 66 C 176 48 172 28 180 12 C 196 24 202 44 192 66Z" fill="currentColor" stroke="none" opacity=".44" />
+      <g fill="#d98b8b" stroke="none" opacity=".7">
+        <ellipse cx="226" cy="34" rx="6" ry="9" />
+        <ellipse cx="235" cy="43" rx="9" ry="6" />
+        <ellipse cx="222" cy="46" rx="5" ry="8" transform="rotate(48 222 46)" />
+        <circle cx="230" cy="42" r="3.5" fill="#e9c46a" />
+      </g>
+    </g>
+  </svg>
+  <svg class="corner-sprig corner-right" viewBox="0 0 260 320" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 312 C 64 246 122 158 224 40" stroke-width="2.2" />
+      <path d="M64 256 C 40 238 30 212 36 192 C 58 204 70 230 64 256Z" fill="currentColor" stroke="none" opacity=".5" />
+      <path d="M82 228 C 106 220 128 228 142 246 C 118 254 94 248 82 228Z" fill="currentColor" stroke="none" opacity=".42" />
+      <path d="M106 190 C 82 172 72 148 78 128 C 100 138 112 164 106 190Z" fill="currentColor" stroke="none" opacity=".48" />
+      <path d="M126 162 C 148 150 172 156 188 172 C 164 182 140 178 126 162Z" fill="currentColor" stroke="none" opacity=".4" />
+      <path d="M150 126 C 130 106 122 82 130 64 C 150 76 158 100 150 126Z" fill="currentColor" stroke="none" opacity=".46" />
+      <path d="M172 98 C 194 88 214 92 228 106 C 206 116 186 112 172 98Z" fill="currentColor" stroke="none" opacity=".38" />
+      <path d="M192 66 C 176 48 172 28 180 12 C 196 24 202 44 192 66Z" fill="currentColor" stroke="none" opacity=".44" />
+      <g fill="#d98b8b" stroke="none" opacity=".7">
+        <ellipse cx="226" cy="34" rx="6" ry="9" />
+        <ellipse cx="235" cy="43" rx="9" ry="6" />
+        <ellipse cx="222" cy="46" rx="5" ry="8" transform="rotate(48 222 46)" />
+        <circle cx="230" cy="42" r="3.5" fill="#e9c46a" />
+      </g>
+    </g>
+  </svg>
+
+  <a class="skip-link" href="#board">Skip to the board</a>
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 72 72" focusable="false">
+          <circle cx="36" cy="36" r="33" fill="#fbf3e2" />
+          <circle cx="36" cy="36" r="33" fill="none" stroke="#b18258" stroke-width="4.6" />
+          <circle cx="36" cy="36" r="27" fill="none" stroke="#d8b992" stroke-width="1.4" stroke-dasharray="2 4" />
+          <g transform="translate(36 34)">
+            <g transform="rotate(-3)">
+              <ellipse cx="0" cy="-11" rx="6.2" ry="9" fill="#d98b8b" transform="rotate(0)" />
+              <ellipse cx="0" cy="-11" rx="6.2" ry="9" fill="#e5a5a0" transform="rotate(72)" />
+              <ellipse cx="0" cy="-11" rx="6.2" ry="9" fill="#d98b8b" transform="rotate(144)" />
+              <ellipse cx="0" cy="-11" rx="6.2" ry="9" fill="#e5a5a0" transform="rotate(216)" />
+              <ellipse cx="0" cy="-11" rx="6.2" ry="9" fill="#d98b8b" transform="rotate(288)" />
+            </g>
+            <path d="M-4 15 C -14 17 -20 23 -21 31 C -11 29 -4 24 0 18 Z" fill="#7f9c68" />
+            <path d="M4 15 C 14 17 20 23 21 31 C 11 29 4 24 0 18 Z" fill="#6f8f5d" />
+            <circle cx="0" cy="0" r="7.6" fill="#e9c46a" stroke="#a9783f" stroke-width="1.6" />
+            <circle cx="-2.2" cy="-2.2" r="2" fill="#f8e2a8" opacity=".8" />
+          </g>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <p class="eyebrow">A little garden of percussion</p>
+        <h1>Pocket Plinko <em>Sampler</em></h1>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="status-chip" id="statusChip"><span class="status-dot" aria-hidden="true"></span><span id="statusText">12 built-ins in bloom</span></span>
+      <button class="pill-btn" id="muteBtn" type="button" aria-label="Sound is on — mute sound" title="Toggle sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9.2h3.6L13 5v14l-5.4-4.2H4z" fill="currentColor" />
+          <path class="wave" d="M16 9.2a4 4 0 0 1 0 5.6M18.7 6.6a7.8 7.8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path class="mute-x" d="M16 9.2l5 5.6M21 9.2l-5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+        <span id="muteLabel">Sound on</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="board-card paper-card" aria-labelledby="boardTitle">
+      <header class="board-head">
+        <div>
+          <p class="kicker">The threshing floor</p>
+          <h2 id="boardTitle">Harvest Board</h2>
+        </div>
+        <div class="ball-tally" id="ballTally" title="Berries currently tumbling (max 40)">
+          <span class="tally-number" id="ballCount">0</span>
+          <span class="tally-slash">/</span><span class="tally-max">40</span>
+          <span class="tally-label">berries<br />tumbling</span>
+        </div>
+      </header>
+
+      <div class="board-frame">
+        <span class="nail nail-tl" aria-hidden="true"></span>
+        <span class="nail nail-tr" aria-hidden="true"></span>
+        <span class="nail nail-bl" aria-hidden="true"></span>
+        <span class="nail nail-br" aria-hidden="true"></span>
+        <div class="canvas-wrap">
+          <canvas id="board" tabindex="0" role="application"
+            aria-label="Harvest board. A plinko garden with 38 flower-button pegs. Move the spout with Left and Right arrows, press Space or Enter to drop a berry, B to scatter ten, F to fill to forty berries."
+            aria-describedby="boardHelp"
+            aria-keyshortcuts="ArrowLeft ArrowRight Space Enter B F Home End"></canvas>
+        </div>
+      </div>
+
+      <div class="board-foot">
+        <div class="drop-row" role="group" aria-label="Drop berries">
+          <button class="btn btn-primary" id="dropOne" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="16" height="16">
+              <path d="M12 21c4.4 0 7.5-3.3 7.5-8.2 0-4-3.3-7.1-7.5-10.8-4.2 3.7-7.5 6.8-7.5 10.8C4.5 17.7 7.6 21 12 21Z" fill="currentColor" />
+              <path d="M12 6.3c-.6-2.2.2-3.8 2.4-4.8.1 2.1-.5 3.7-2.4 4.8Z" fill="#b7cd9f" />
+              <ellipse cx="9.2" cy="13" rx="1.5" ry="2.4" fill="#fffaf0" opacity=".4" transform="rotate(18 9.2 13)" />
+            </svg>
+            Drop a berry
+          </button>
+          <button class="btn btn-soft" id="dropTen" type="button">Scatter ten</button>
+          <button class="btn btn-ghost" id="fillForty" type="button">Fill the basket <span class="tiny">to 40</span></button>
+        </div>
+        <p class="key-help" id="boardHelp">
+          <span><kbd>←</kbd><kbd>→</kbd> aim</span>
+          <span><kbd>Space</kbd> drop</span>
+          <span><kbd>B</kbd> scatter 10</span>
+          <span><kbd>F</kbd> fill</span>
+          <span class="mouse-tip">or click &amp; drag across the board</span>
+        </p>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="Sampler and garden controls">
+      <section class="paper-card sampler-card" aria-labelledby="samplerTitle">
+        <header class="card-head">
+          <div>
+            <p class="kicker">Twelve seed packets</p>
+            <h2 id="samplerTitle">Percussion Sampler</h2>
+          </div>
+          <button class="mini-btn" id="resetSamples" type="button" title="Reload all 12 built-in percussion samples">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="13" height="13">
+              <path d="M19.5 5.5C15.2 9 12.7 13.3 12 19c4.7-1 8.2-4.8 8.5-10.2 0-1.2-.3-2.3-1-3.3ZM5 5c2.9 1.5 5.2 4 6.5 7.3C8 12.6 5 10.4 4.2 6.7 4.5 6 4.7 5.5 5 5Z" fill="currentColor" />
+            </svg>
+            Replant built-ins
+          </button>
+        </header>
+        <div class="pad-grid" id="padGrid" role="group" aria-label="Percussion sample packets"></div>
+        <div class="record-row">
+          <button class="btn btn-record" id="recordBtn" type="button">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="recordLabel">Record into 01 · Dew Drop</span>
+          </button>
+          <p class="hint" id="recordHint">Pick a packet, then record up to 2.5 seconds of your own sound into its slot. Esc cancels while recording.</p>
+        </div>
+      </section>
+
+      <section class="paper-card dials-card" aria-labelledby="dialsTitle">
+        <header class="card-head">
+          <div>
+            <p class="kicker">Bend them while they fall</p>
+            <h2 id="dialsTitle">Garden Dials</h2>
+          </div>
+        </header>
+
+        <div class="dial">
+          <div class="dial-top">
+            <label for="gravity">Gravity</label>
+            <output id="gravityOut" for="gravity">1,100 <small>px/s²</small></output>
+          </div>
+          <input type="range" id="gravity" min="350" max="2200" step="50" value="1100" />
+          <div class="dial-ends"><span>drifting</span><span id="gravityMood">steady tumble</span><span>falling fast</span></div>
+        </div>
+
+        <div class="dial">
+          <div class="dial-top">
+            <label for="bounce">Bounciness</label>
+            <output id="bounceOut" for="bounce">0.72</output>
+          </div>
+          <input type="range" id="bounce" min="0.30" max="0.95" step="0.01" value="0.72" />
+          <div class="dial-ends"><span>soft moss</span><span id="bounceMood">lively</span><span>hare-springy</span></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="page-foot">
+    <p><span class="foot-mark" aria-hidden="true">✿</span> Every peg is a tiny drum: the higher the bounce, the brighter its pitch. <span class="foot-sep">·</span> <kbd>M</kbd> toggles sound.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

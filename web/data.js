@@ -8702,9 +8702,9 @@ export const projects = [
       "loop"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-22T01:01:24.699Z",
-    "updatedAt": "2026-12-22T01:11:55.264Z",
+    "updatedAt": "2026-12-22T01:12:25.060Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8754,6 +8754,92 @@ export const projects = [
       "at": "2026-12-22T01:11:55.256Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/bounce-chamber-sampler/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "pocket-plinko-sampler",
+    "title": "Pocket Plinko Sampler",
+    "category": "game",
+    "stack": "html",
+    "stackReason": "keyword html (game)",
+    "aesthetic": "cottagecore",
+    "theme": "physics",
+    "constraints": [
+      "must work with keyboard only"
+    ],
+    "description": "Drop balls through a plinko board of sampled pegs that pitch-shift on every bounce.",
+    "features": [
+      "Load 12 built-in percussion samples or record your own",
+      "Each peg retriggers its sample, pitched by bounce height",
+      "Drag gravity and bounciness sliders live",
+      "Drop up to 40 balls at once with mouse trails"
+    ],
+    "tags": [
+      "physics",
+      "plinko",
+      "sampler",
+      "audio",
+      "canvas"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-23T01:01:26.712Z",
+    "updatedAt": "2026-12-23T01:18:17.526Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 21,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1075,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 21,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1098,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 4096,
+            "changed": true,
+            "domChanged": true
+          }
+        }
+      ],
+      "at": "2026-12-23T01:18:17.514Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pocket-plinko-sampler/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 250, done: 241, counts: {"done":241,"needs-human":9} };
+export const stats = { total: 251, done: 242, counts: {"done":242,"needs-human":9} };
