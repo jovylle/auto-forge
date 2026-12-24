@@ -1,7 +1,7 @@
 {
   "opencode-go/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-23T01:01:15.088Z",
+    "lastFail": "2026-12-24T01:00:54.266Z",
     "lastError": "Model unavailable"
   },
   "opencode-go/deepseek-v4.1-flash#high": {
@@ -11,7 +11,7 @@
   },
   "opencode/beam-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-23T01:01:15.090Z",
+    "lastFail": "2026-12-24T01:00:54.267Z",
     "lastError": "Model unavailable"
   },
   "opencode/deepseek-v4.1-flash-free": {
@@ -21,12 +21,12 @@
   },
   "opencode-go/muse-ember-1.1-free": {
     "failStreak": 2,
-    "lastFail": "2026-12-23T01:01:15.090Z",
+    "lastFail": "2026-12-24T01:00:54.267Z",
     "lastError": "Model unavailable"
   },
   "opencode-go/subq-savant-1.4-free": {
-    "failStreak": 0,
-    "lastFail": null,
-    "lastError": ""
+    "failStreak": 2,
+    "lastFail": "2026-12-24T01:00:54.267Z",
+    "lastError": "Model unavailable"
   }
 }

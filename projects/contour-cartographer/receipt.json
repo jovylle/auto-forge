@@ -1,0 +1,121 @@
+{
+  "slug": "contour-cartographer",
+  "title": "Contour Cartographer",
+  "stack": "html",
+  "stackReason": "keyword html (generative)",
+  "aesthetic": "extreme-minimal",
+  "theme": "maps",
+  "constraints": [
+    "single HTML file if html stack, single component if vite",
+    "sound on interaction (WebAudio, no assets)"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 680460
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Contour Cartographer is a self-contained single-file generative map instrument: seeded SVG terrain with pencil hachures, ridge/basin drawing directly on the sheet, marching-squares contour lines with an adjustable 50-200 m interval, a live 0-600 m sea-level slider that floods valleys and redraws coastlines, a downloadable 1440x1600 SVG poster, and synthesized WebAudio feedback. Verified in Chromium at 1440x900 and 375x812 with no console errors and valid exported SVG.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Pencil-sketch elevation ridges and basins (seeded hachure terrain, drag to raise a ridge or carve a basin, Shift inverts)",
+      "Live contour lines with adjustable interval (marching squares, 50-200 m slider, index contours, summit spot heights)",
+      "Sea-level slider floods valleys in real time (0-600 m, flood polygons, live coastline, submerged-percentage readout)",
+      "Export the finished map as SVG (self-contained 1440x1600 poster with title, seed, settings, coordinates and legend)"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 391,
+          "canvas": 0
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 391,
+          "canvas": 0
+        }
+      ],
+      "at": "2026-12-24T01:12:28.743Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 7,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": false,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 391,
+        "canvas": 0
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 7,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": false,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 391,
+        "canvas": 0
+      }
+    ],
+    "at": "2026-12-24T01:12:28.743Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
+  },
+  "elapsedMs": 680460,
+  "at": "2026-12-24T01:12:28.775Z"
+}

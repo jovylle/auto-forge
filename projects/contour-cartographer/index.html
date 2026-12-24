@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e5db">
+<title>Contour Cartographer — Relief &amp; Tidal Datum</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2efe7'/%3E%3Cpath d='M5 22c4-9 8-13 11-13s7 4 11 13' fill='none' stroke='%231c1f19' stroke-width='2'/%3E%3Cpath d='M9 26c3-6 4-8 7-8s4 2 7 8' fill='none' stroke='%23d7482c' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="description" content="Sketch pencil ridges and basins, then watch contour lines, coastlines and flood zones redraw live. Export the finished map as SVG.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root{
+  --paper:#e9e5db;
+  --sheet:#f2efe7;
+  --ink:#1c1f19;
+  --ink-soft:#4d5047;
+  --ink-mute:#8b897d;
+  --line:rgba(28,31,25,.15);
+  --line-strong:rgba(28,31,25,.32);
+  --accent:#d7482c;
+  --water:#22535a;
+  --serif:'Instrument Serif','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,56px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  position:relative;
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:radial-gradient(1100px 700px at 76% 14%,#f0ede4 0%,rgba(240,237,228,0) 62%),var(--paper);
+  color:var(--ink);
+  font-family:var(--mono);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:100;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .39 0 0 0 0 .32 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:var(--sheet)}
+
+.app{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(300px,360px) minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"head stage" "controls stage";
+  column-gap:clamp(32px,5.5vw,96px);
+  width:100%;
+  max-width:1460px;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0 auto;
+  padding:var(--pad);
+}
+
+/* ---------- masthead ---------- */
+.masthead{grid-area:head;padding-top:4px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.masthead-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.eyebrow{
+  margin:0;
+  display:flex;align-items:center;
+  font:500 9.5px/1.2 var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+.eyebrow .mark{width:7px;height:7px;background:var(--accent);margin-right:9px;flex:none}
+.sound{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 0;border:0;background:none;
+  font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);cursor:pointer;white-space:nowrap;
+  transition:color .2s;
+}
+.sound:hover{color:var(--ink)}
+.sound:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sound-bars{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.sound-bars i{display:block;width:2px;height:4px;background:var(--ink);transition:height .22s ease,background .22s ease}
+.sound-bars i:nth-child(2){height:9px}
+.sound-bars i:nth-child(3){height:6px}
+.sound[aria-pressed="false"] .sound-bars i{height:2px;background:var(--ink-mute)}
+
+.masthead h1{
+  margin:clamp(28px,5vh,56px) 0 0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(50px,4.7vw,72px);
+  line-height:.9;
+  letter-spacing:-.028em;
+}
+.masthead h1 span{display:block}
+.masthead h1 em{font-style:italic;color:var(--accent);letter-spacing:-.035em;padding-right:.08em}
+.lede{
+  margin:22px 0 0;
+  max-width:30ch;
+  font-family:var(--serif);
+  font-size:clamp(19px,1.5vw,22px);
+  line-height:1.3;
+  color:var(--ink-soft);
+}
+
+/* ---------- controls ---------- */
+.controls{
+  grid-area:controls;
+  align-self:end;
+  border-top:1px solid var(--line-strong);
+  animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+.control{padding:17px 0 13px;border-bottom:1px solid var(--line)}
+.control-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.controls label,.controls .label{
+  display:block;
+  font:500 9.5px/1.2 var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding-bottom:3px;
+}
+.readout{
+  display:inline-flex;align-items:baseline;gap:5px;
+  font-family:var(--serif);font-weight:400;
+  font-size:48px;line-height:.78;letter-spacing:-.02em;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.readout span{font:400 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase}
+.readout-sm{font-size:31px;line-height:1;color:var(--ink)}
+.control-foot{
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:7px;
+  font:400 9px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.control-foot .dim{color:var(--ink-mute)}
+
+.range{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;height:24px;
+  margin:10px 0 2px;padding:0;
+  background:transparent;
+  cursor:pointer;touch-action:pan-y;
+  --pct:50%;
+}
+.range:focus{outline:none}
+.range::-webkit-slider-runnable-track{
+  height:2px;border-radius:2px;
+  background:linear-gradient(to right,var(--ink) 0 var(--pct),var(--line-strong) var(--pct) 100%);
+}
+.range::-moz-range-track{height:2px;border-radius:2px;background:var(--line-strong)}
+.range::-moz-range-progress{height:2px;border-radius:2px;background:var(--ink)}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:18px;height:18px;margin-top:-8px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--paper);
+  box-shadow:0 0 0 1px var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.range::-moz-range-thumb{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--paper);
+  box-shadow:0 0 0 1px var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.range:hover::-webkit-slider-thumb{transform:scale(1.14)}
+.range:hover::-moz-range-thumb{transform:scale(1.14)}
+.range:active::-webkit-slider-thumb{transform:scale(1.24)}
+.range:active::-moz-range-thumb{transform:scale(1.24)}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.range-sea::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) 0 var(--pct),var(--line-strong) var(--pct) 100%)}
+.range-sea::-moz-range-progress{background:var(--accent)}
+.range-sea::-webkit-slider-thumb{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.range-sea::-moz-range-thumb{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.range-sea:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+.range-sea:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
+
+.control-tool{padding-bottom:17px}
+.segmented{display:inline-flex;border:1px solid var(--line-strong);background:transparent}
+.tool{
+  border:0;background:transparent;cursor:pointer;
+  padding:8px 16px 7px;
+  font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.tool + .tool{border-left:1px solid var(--line-strong)}
+.tool:hover{color:var(--ink);background:rgba(28,31,25,.05)}
+.tool.is-active{background:var(--ink);color:var(--sheet)}
+.tool:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{margin:12px 0 0;font:400 10.5px/1.5 var(--mono);letter-spacing:.015em;color:var(--ink-soft)}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:46px;padding:0 12px;
+  border:1px solid var(--ink);
+  font:500 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease;
+}
+.btn svg{width:13px;height:13px;flex:none}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--sheet)}
+.btn-solid{background:var(--ink);color:var(--sheet)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+
+/* ---------- map stage ---------- */
+.stage{
+  grid-area:stage;
+  display:flex;align-items:center;justify-content:center;
+  min-width:0;
+  animation:rise .9s .06s cubic-bezier(.2,.7,.2,1) both;
+}
+.sheet{width:min(100%,calc(100dvh - 2*var(--pad) - 54px));min-width:0}
+.meta{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font:400 9px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-soft);white-space:nowrap;
+}
+.meta-top{margin-bottom:11px}
+.meta-bottom{margin-top:11px}
+.meta .dim{color:var(--ink-mute)}
+.meta .rule{display:inline-block;width:18px;height:1px;background:var(--line-strong);vertical-align:middle;margin:0 7px 2px}
+
+.frame{
+  position:relative;
+  aspect-ratio:1/1;
+  background:var(--sheet);
+  box-shadow:0 32px 64px -44px rgba(20,23,18,.55),0 2px 10px -4px rgba(20,23,18,.14);
+}
+.frame svg{
+  display:block;width:100%;height:100%;
+  cursor:none;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.frame svg text{user-select:none;pointer-events:none}
+#mapSheet text{font-family:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:120;
+  max-width:calc(100vw - 32px);
+  padding:11px 16px 10px;
+  background:var(--ink);color:var(--sheet);
+  font:500 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translate(-50%,10px);
+  transition:opacity .25s ease,transform .25s ease;
+  pointer-events:none;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media (max-width:900px){
+  .app{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    grid-template-areas:"head" "stage" "controls";
+    row-gap:26px;
+    min-height:0;
+    padding:20px 18px 36px;
+  }
+  .masthead{padding-top:2px}
+  .masthead h1{margin-top:22px;font-size:clamp(48px,12vw,74px)}
+  .lede{margin-top:14px;max-width:34ch;font-size:19px}
+  .sheet{width:100%;max-width:660px;margin:0 auto}
+  .stage{display:block}
+  .controls{align-self:stretch;margin-top:2px}
+  .actions{margin-top:18px}
+  .meta{font-size:8.5px;letter-spacing:.13em}
+  .btn{letter-spacing:.12em}
+}
+@media (max-width:380px){
+  .app{padding:16px 14px 30px;row-gap:22px}
+  .meta{font-size:8px;letter-spacing:.1em;gap:8px}
+  .eyebrow{font-size:9px;letter-spacing:.12em}
+  .sound{font-size:8.5px;letter-spacing:.1em}
+  .readout{font-size:44px}
+  .actions{gap:8px}
+  .btn{font-size:9px;letter-spacing:.08em;gap:7px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div class="masthead-top">
+      <p class="eyebrow"><span class="mark" aria-hidden="true"></span>Field instrument · Nº 01</p>
+      <button class="sound" id="soundToggle" type="button" aria-pressed="true" title="Toggle interaction sound">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="soundLabel">Sound on</span>
+      </button>
+    </div>
+    <h1><span>Contour</span><span><em>Cartographer</em></span></h1>
+    <p class="lede">Sketch a ridge, carve a basin — then let the tide redraw the map contour by contour.</p>
+  </header>
+
+  <section class="stage" aria-label="Map sheet">
+    <div class="sheet">
+      <div class="meta meta-top">
+        <span>Sheet 01 <span class="rule" aria-hidden="true"></span> Seed <span id="seedLabel">4821</span></span>
+        <span id="geoLabel" class="dim">N 46°12′ · E 008°03′</span>
+      </div>
+      <div class="frame" id="frame">
+        <svg id="map" viewBox="0 0 720 720" role="img" aria-label="Interactive contour map. Drag on the sheet to raise a ridge. Use the Basin tool or hold Shift to carve valleys." xmlns="http://www.w3.org/2000/svg">
+          <g id="mapSheet">
+            <defs>
+              <clipPath id="sheetClip"><rect x="24" y="24" width="672" height="672"/></clipPath>
+              <filter id="pencil" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.45" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <rect x="0" y="0" width="720" height="720" fill="#f2efe7"/>
+            <g clip-path="url(#sheetClip)">
+              <g id="pencilLayer" filter="url(#pencil)" fill="none" stroke="#1c1f19" stroke-linecap="round"></g>
+              <g id="contourLayer" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+              <path id="waterFill" fill="#22535a" stroke="#22535a" stroke-width="0.8" stroke-linejoin="round"></path>
+              <path id="coastline" fill="none" stroke="#d7482c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <g id="annotations" clip-path="url(#sheetClip)"></g>
+            </g>
+            <g id="neatline" fill="none" stroke="#1c1f19"></g>
+          </g>
+          <g id="brushCursor" aria-hidden="true" style="display:none" pointer-events="none">
+            <circle id="brushRing" cx="0" cy="0" r="64" fill="none" stroke="#1c1f19" stroke-width="1.1" stroke-dasharray="3 5"/>
+            <circle id="brushDot" cx="0" cy="0" r="2.1" fill="#1c1f19"/>
+          </g>
+        </svg>
+      </div>
+      <div class="meta meta-bottom">
+        <span>Fig. 1 <span class="rule" aria-hidden="true"></span> <span id="statusLabel">Ridge brush</span></span>
+        <span class="dim">Drag on map · Shift inverts</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Map controls">
+    <div class="control control-sea">
+      <div class="control-head">
+        <label for="sea">Sea level</label>
+        <output class="readout" id="seaOut" for="sea">180<span>m</span></output>
+      </div>
+      <input id="sea" class="range range-sea" type="range" min="0" max="600" step="5" value="180" aria-label="Sea level in metres">
+      <div class="control-foot"><span id="submerged">0% submerged</span><span class="dim">0 — 600 m</span></div>
+    </div>
+
+    <div class="control control-interval">
+      <div class="control-head">
+        <label for="interval">Contour interval</label>
+        <output class="readout readout-sm" id="intOut" for="interval">100<span>m</span></output>
+      </div>
+      <input id="interval" class="range" type="range" min="50" max="200" step="25" value="100" aria-label="Contour interval in metres">
+      <div class="control-foot"><span class="dim">50</span><span class="dim">200</span></div>
+    </div>
+
+    <div class="control control-tool">
+      <div class="control-head">
+        <span class="label" id="toolLabel">Pencil</span>
+        <div class="segmented" role="group" aria-labelledby="toolLabel">
+          <button type="button" class="tool is-active" data-tool="ridge" aria-pressed="true">Ridge</button>
+          <button type="button" class="tool" data-tool="basin" aria-pressed="false">Basin</button>
+        </div>
+      </div>
+      <p class="hint" id="toolHint">Drag across the map to lift the land.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="reshape">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 5.4A5 5 0 1 0 12 8.2"/><path d="M12 2.2v3.4H8.6"/></svg>
+        <span>New terrain</span>
+      </button>
+      <button type="button" class="btn btn-solid" id="export">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.6v7.2"/><path d="M4.2 6.2 7 9l2.8-2.8"/><path d="M2 11.4h10"/></svg>
+        <span>Export SVG</span>
+      </button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+
+  const SIZE = 720, X0 = 24, SPAN = 672;
+  const N = 112, CELL = SPAN / (N - 1);
+  const MAX_ELEV = 1000, SEA_MAX = 600;
+  const PAPER = '#f2efe7', INK = '#1c1f19', ACCENT = '#d7482c', WATER = '#22535a';
+  const BRUSH_R = 64;
+  const R_PENCIL = 1, R_LINES = 2, R_PEAKS = 4, R_STATS = 8, R_ALL = 15;
+
+  const $ = (id) => document.getElementById(id);
+  const svg = $('map'), pencilLayer = $('pencilLayer'), contourLayer = $('contourLayer');
+  const waterFill = $('waterFill'), coastline = $('coastline'), annotations = $('annotations');
+  const neatline = $('neatline'), brushCursor = $('brushCursor'), brushRing = $('brushRing'), brushDot = $('brushDot');
+  const seaInput = $('sea'), intInput = $('interval'), seaOut = $('seaOut'), intOut = $('intOut');
+  const submergedEl = $('submerged'), seedLabel = $('seedLabel'), geoLabel = $('geoLabel');
+  const statusLabel = $('statusLabel'), toolHint = $('toolHint'), soundToggle = $('soundToggle'), soundLabel = $('soundLabel');
+  const toastEl = $('toast'), reshapeBtn = $('reshape'), exportBtn = $('export');
+  const toolButtons = [...document.querySelectorAll('.tool')];
+
+  const HGT = new Float32Array(N * N);
+  const state = { seed: 4821, tool: 'ridge', sea: 180, interval: 100 };
+
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const f1 = (v) => Math.round(v * 10) / 10;
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- terrain ---------- */
+  function generateTerrain(seed) {
+    const rng = mulberry32((Math.imul(seed, 2654435761) ^ 0x9e3779b9) >>> 0);
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t; }
+    const perm = new Uint8Array(512);
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const val = (ix, iy) => perm[(perm[ix & 255] + (iy & 255)) & 255] / 127.5 - 1;
+    function vnoise(x, y) {
+      const xi = Math.floor(x), yi = Math.floor(y);
+      const xf = x - xi, yf = y - yi;
+      const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
+      const v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
+      const a = val(xi, yi), b = val(xi + 1, yi), c = val(xi, yi + 1), d = val(xi + 1, yi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function fbm(x, y, oct) {
+      let amp = 1, f = 1, sum = 0, norm = 0;
+      for (let o = 0; o < oct; o++) { sum += amp * vnoise(x * f, y * f); norm += amp; amp *= 0.5; f *= 2.07; }
+      return sum / norm;
+    }
+
+    const hills = [];
+    hills.push({ x: .36 + rng() * .28, y: .34 + rng() * .28, a: .44 + rng() * .13, sx: .16 + rng() * .07, sy: .11 + rng() * .06, th: rng() * Math.PI });
+    hills.push({ x: .22 + rng() * .56, y: .22 + rng() * .56, a: .24 + rng() * .14, sx: .12 + rng() * .08, sy: .08 + rng() * .05, th: rng() * Math.PI });
+    for (let k = 0; k < 2; k++) hills.push({ x: .18 + rng() * .64, y: .2 + rng() * .6, a: .25 + rng() * .12, sx: .2 + rng() * .11, sy: .045 + rng() * .025, th: rng() * Math.PI });
+    for (let k = 0; k < 2; k++) hills.push({ x: .16 + rng() * .68, y: .16 + rng() * .68, a: .18 + rng() * .12, sx: .08 + rng() * .07, sy: .06 + rng() * .05, th: rng() * Math.PI });
+    const basins = [];
+    for (let k = 0; k < 2; k++) basins.push({ x: .2 + rng() * .6, y: .2 + rng() * .6, a: .14 + rng() * .13, sx: .1 + rng() * .1, sy: .07 + rng() * .07, th: rng() * Math.PI });
+    for (const q of hills) { q.c = Math.cos(q.th); q.s = Math.sin(q.th); }
+    for (const q of basins) { q.c = Math.cos(q.th); q.s = Math.sin(q.th); }
+
+    const tiltX = (rng() - .5) * .12, tiltY = (rng() - .5) * .12;
+    const ox = rng() * 50 + 3, oy = rng() * 50 + 7;
+    const gauss = (q, dx, dy) => {
+      const rx = dx * q.c + dy * q.s, ry = -dx * q.s + dy * q.c;
+      return q.a * Math.exp(-.5 * (rx * rx / (q.sx * q.sx) + ry * ry / (q.sy * q.sy)));
+    };
+
+    for (let j = 0; j < N; j++) {
+      const v = j / (N - 1);
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        const wu = u + .028 * fbm(u * 2.5 + ox, v * 2.5 + oy, 3);
+        const wv = v + .028 * fbm(u * 2.5 + ox + 9.1, v * 2.5 + oy + 4.2, 3);
+        let h = .135 + (wu - .5) * tiltX + (wv - .5) * tiltY;
+        for (const q of hills) h += gauss(q, wu - q.x, wv - q.y);
+        for (const q of basins) h -= gauss(q, wu - q.x, wv - q.y);
+        h += .055 * fbm(wu * 3.0 + ox + 2.3, wv * 3.0 + oy + 8.8, 3);
+        if (h < .018) h = .018;
+        h += (.045 * fbm(wu * 6.2 + ox + 31.4, wv * 6.2 + oy + 17.9, 4) + .022 * fbm(wu * 13 + ox + 7.7, wv * 13 + oy + 3.3, 3)) * (.35 + .9 * clamp(h, 0, 1));
+        HGT[j * N + i] = clamp(h, .008, 1);
+      }
+    }
+  }
+
+  function terrainStats() {
+    let land = 0, max = 0;
+    for (let i = 0; i < HGT.length; i++) { const h = HGT[i]; if (h > .18) land++; if (h > max) max = h; }
+    return { land: land / HGT.length, max };
+  }
+
+  function pickTerrain(startSeed) {
+    let seed = startSeed;
+    for (let tries = 0; tries < 14; tries++) {
+      generateTerrain(seed);
+      const s = terrainStats();
+      if (s.land > .52 && s.land < .93 && s.max > .72 && s.max < .999) break;
+      seed++;
+    }
+    state.seed = seed;
+    return seed;
+  }
+
+  function geoForSeed(seed) {
+    const lat = 42 + (seed % 17), latM = (seed * 7) % 60;
+    const lon = 6 + ((seed * 3) % 12), lonM = (seed * 11) % 60;
+    return 'N ' + lat + '°' + String(latM).padStart(2, '0') + '′ · E ' + String(lon).padStart(3, '0') + '°' + String(lonM).padStart(2, '0') + '′';
+  }
+
+  /* ---------- sound (WebAudio, no assets) ---------- */
+  let actx = null, master = null, noiseBuf = null, scratch = null, soundOn = true;
+
+  function initAudio() {
+    if (actx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = .55;
+    master.connect(actx.destination);
+    const len = Math.floor(actx.sampleRate * 1.5);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+
+  function audioReady() {
+    if (!soundOn) return false;
+    initAudio();
+    if (!actx) return false;
+    if (actx.state === 'suspended') actx.resume();
+    return true;
+  }
+
+  function tone(freq, dur, type, gain, when, slideTo) {
+    if (!audioReady()) return;
+    const t = actx.currentTime + (when || 0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + Math.min(.012, dur * .25));
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + .04);
+  }
+
+  function tickSea(v) { tone(150 + v * 230, .075, 'sine', .06, 0, 110 + v * 250); }
+  function tickInterval(v) { tone(390 + v * 260, .05, 'triangle', .038); }
+  function uiClick(pitch) { tone(pitch || 250, .075, 'triangle', .055, 0, (pitch || 250) * .6); }
+  function chimeShuffle() { [392, 523.25, 659.25].forEach((f, i) => tone(f, .24, 'sine', .05, i * .075)); }
+  function chimeExport() { [783.99, 1046.5].forEach((f, i) => tone(f, .3, 'sine', .05, i * .095)); }
+
+  function startScratch() {
+    if (!audioReady() || scratch) return;
+    const src = actx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 650;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = .55;
+    const g = actx.createGain(); g.gain.value = .0001;
+    src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
+    src.start();
+    g.gain.setTargetAtTime(.08, actx.currentTime, .02);
+    scratch = { src, g, bp };
+  }
+
+  function scratchScrape(speed) {
+    if (!scratch || !actx) return;
+    const t = actx.currentTime;
+    scratch.bp.frequency.setTargetAtTime(1500 + Math.min(speed * 45, 1800), t, .04);
+    scratch.g.gain.setTargetAtTime(.035 + Math.random() * .065, t, .025);
+  }
+
+  function stopScratch() {
+    if (!scratch || !actx) return;
+    const s = scratch; scratch = null;
+    const t = actx.currentTime;
+    s.g.gain.cancelScheduledValues(t);
+    s.g.gain.setTargetAtTime(.0001, t, .035);
+    try { s.src.stop(t + .18); } catch (e) {}
+    setTimeout(() => { try { s.src.disconnect(); s.g.disconnect(); s.bp.disconnect(); } catch (e) {} }, 420);
+  }
+  /* ---------- pencil hachures ---------- */
+  function renderPencil() {
+    const rng = mulberry32((Math.imul(state.seed, 7919) + 101) >>> 0);
+    const S = 10;
+    const a = [], b = [], c = [], x = [];
+    for (let gy = X0 + 3; gy < X0 + SPAN - 2; gy += S) {
+      for (let gx = X0 + 3; gx < X0 + SPAN - 2; gx += S) {
+        const px = gx + (rng() - .5) * S * .72;
+        const py = gy + (rng() - .5) * S * .72;
+        const fx = clamp((px - X0) / SPAN * (N - 1), 1, N - 2.0001);
+        const fy = clamp((py - X0) / SPAN * (N - 1), 1, N - 2.0001);
+        const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
+        const h00 = HGT[j * N + i], h10 = HGT[j * N + i + 1], h01 = HGT[(j + 1) * N + i], h11 = HGT[(j + 1) * N + i + 1];
+        const dU = ((h10 - h00) * (1 - ty) + (h11 - h01) * ty) * (N - 1);
+        const dV = ((h01 - h00) * (1 - tx) + (h11 - h10) * tx) * (N - 1);
+        const mag = Math.hypot(dU, dV);
+        if (mag < .2) continue;
+        const tx1 = -dV / mag, ty1 = dU / mag;
+        const nx = dU / mag, ny = dV / mag;
+        const len = Math.min(S * (.5 + mag * 1.65), 15) * (.7 + .5 * rng());
+        const bend = (rng() - .5) * len * .42;
+        const cx = px + tx1 * len * .5 + nx * bend, cy = py + ty1 * len * .5 + ny * bend;
+        const x1 = px - tx1 * len * .5, y1 = py - ty1 * len * .5;
+        const x2 = px + tx1 * len * .5, y2 = py + ty1 * len * .5;
+        const seg = 'M' + f1(x1) + ' ' + f1(y1) + 'Q' + f1(cx) + ' ' + f1(cy) + ' ' + f1(x2) + ' ' + f1(y2);
+        if (mag < .38) a.push(seg);
+        else if (mag < .8) b.push(seg);
+        else c.push(seg);
+        if (mag > .95 && rng() < .4) {
+          const ang = (rng() < .5 ? 1 : -1) * (.72 + rng() * .42);
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const ux = tx1 * ca - ty1 * sa, uy = tx1 * sa + ty1 * ca;
+          const ll = len * (.62 + rng() * .28);
+          const mx = px + (rng() - .5) * S * .8, my = py + (rng() - .5) * S * .8;
+          const qx = mx + ux * ll * .5 - uy * (rng() - .5) * ll * .3;
+          const qy = my + uy * ll * .5 + ux * (rng() - .5) * ll * .3;
+          x.push('M' + f1(mx - ux * ll * .5) + ' ' + f1(my - uy * ll * .5) + 'Q' + f1(qx) + ' ' + f1(qy) + ' ' + f1(mx + ux * ll * .5) + ' ' + f1(my + uy * ll * .5));
+        }
+      }
+    }
+    pencilLayer.innerHTML =
+      '<path d="' + a.join('') + '" stroke-opacity=".16" stroke-width=".6"/>' +
+      '<path d="' + b.join('') + '" stroke-opacity=".23" stroke-width=".7"/>' +
+      '<path d="' + c.join('') + '" stroke-opacity=".32" stroke-width=".78"/>' +
+      '<path d="' + x.join('') + '" stroke-opacity=".16" stroke-width=".6"/>';
+  }
+
+  /* ---------- marching squares ---------- */
+  function buildContour(t) {
+    const pts = new Map(), segs = [];
+    const hEdge = (j, i) => {
+      const key = (j * N + i) * 2;
+      let p = pts.get(key);
+      if (p === undefined) {
+        const a = HGT[j * N + i], b = HGT[j * N + i + 1];
+        const f = (t - a) / (b - a);
+        p = [X0 + (i + f) * CELL, X0 + j * CELL];
+        pts.set(key, p);
+      }
+      return key;
+    };
+    const vEdge = (j, i) => {
+      const key = (j * N + i) * 2 + 1;
+      let p = pts.get(key);
+      if (p === undefined) {
+        const a = HGT[j * N + i], b = HGT[(j + 1) * N + i];
+        const f = (t - a) / (b - a);
+        p = [X0 + i * CELL, X0 + (j + f) * CELL];
+        pts.set(key, p);
+      }
+      return key;
+    };
+    for (let j = 0; j < N - 1; j++) {
+      const row = j * N, row2 = row + N;
+      for (let i = 0; i < N - 1; i++) {
+        const a = HGT[row + i], b = HGT[row + i + 1], c = HGT[row2 + i + 1], d = HGT[row2 + i];
+        const code = (a >= t ? 1 : 0) | (b >= t ? 2 : 0) | (c >= t ? 4 : 0) | (d >= t ? 8 : 0);
+        if (code === 0 || code === 15) continue;
+        const T = hEdge(j, i), R = vEdge(j, i + 1), B = hEdge(j + 1, i), L = vEdge(j, i);
+        if (code === 5) {
+          if ((a + b + c + d) * .25 >= t) { segs.push(T, R, L, B); } else { segs.push(L, T, R, B); }
+        } else if (code === 10) {
+          if ((a + b + c + d) * .25 >= t) { segs.push(T, L, R, B); } else { segs.push(T, R, L, B); }
+        } else {
+          switch (code) {
+            case 1: segs.push(L, T); break;
+            case 2: segs.push(T, R); break;
+            case 3: segs.push(L, R); break;
+            case 4: segs.push(R, B); break;
+            case 6: segs.push(T, B); break;
+            case 7: segs.push(L, B); break;
+            case 8: segs.push(L, B); break;
+            case 9: segs.push(T, B); break;
+            case 11: segs.push(R, B); break;
+            case 12: segs.push(L, R); break;
+            case 13: segs.push(T, R); break;
+            case 14: segs.push(L, T); break;
+          }
+        }
+      }
+    }
+    const nseg = segs.length / 2;
+    if (!nseg) return '';
+    const adj = new Map();
+    for (let s = 0; s < nseg; s++) {
+      const a = segs[s * 2], b = segs[s * 2 + 1];
+      let la = adj.get(a); if (!la) { la = []; adj.set(a, la); } la.push(s);
+      let lb = adj.get(b); if (!lb) { lb = []; adj.set(b, lb); } lb.push(s);
+    }
+    function emit(keys, closed) {
+      const n = keys.length;
+      const p0 = pts.get(keys[0]);
+      let s = 'M' + f1(p0[0]) + ' ' + f1(p0[1]);
+      const count = closed ? n : n - 1;
+      for (let i = 0; i < count; i++) {
+        const a = pts.get(keys[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)]);
+        const b = pts.get(keys[i % n]);
+        const c = pts.get(keys[closed ? (i + 1) % n : Math.min(i + 1, n - 1)]);
+        const d = pts.get(keys[closed ? (i + 2) % n : Math.min(i + 2, n - 1)]);
+        s += 'C' + f1(b[0] + (c[0] - a[0]) / 6) + ' ' + f1(b[1] + (c[1] - a[1]) / 6) +
+          ' ' + f1(c[0] - (d[0] - b[0]) / 6) + ' ' + f1(c[1] - (d[1] - b[1]) / 6) +
+          ' ' + f1(c[0]) + ' ' + f1(c[1]);
+      }
+      return s + (closed ? 'Z' : '');
+    }
+    const used = new Uint8Array(nseg), keys = [];
+    let d = '';
+    // open chains start at degree-one nodes on the sheet edge
+    for (const [key, list] of adj) {
+      if (list.length !== 1) continue;
+      let si = list[0];
+      if (used[si]) continue;
+      used[si] = 1; keys.length = 0; keys.push(key);
+      let cur = key;
+      for (;;) {
+        const A = segs[si * 2], B = segs[si * 2 + 1];
+        const next = A === cur ? B : A;
+        keys.push(next); cur = next;
+        const l = adj.get(cur);
+        if (l.length === 1) break;
+        let ns = -1;
+        for (let q = 0; q < l.length; q++) if (!used[l[q]]) { ns = l[q]; break; }
+        if (ns < 0) break;
+        used[ns] = 1; si = ns;
+      }
+      d += emit(keys, false);
+    }
+    // remaining chains are closed loops
+    for (let s = 0; s < nseg; s++) {
+      if (used[s]) continue;
+      const start = segs[s * 2];
+      used[s] = 1; keys.length = 0; keys.push(start);
+      let cur = start, si = s;
+      for (;;) {
+        const A = segs[si * 2], B = segs[si * 2 + 1];
+        const next = A === cur ? B : A;
+        cur = next;
+        if (cur === start) break;
+        keys.push(cur);
+        const l = adj.get(cur);
+        let ns = -1;
+        for (let q = 0; q < l.length; q++) if (!used[l[q]]) { ns = l[q]; break; }
+        if (ns < 0) break;
+        used[ns] = 1; si = ns;
+      }
+      if (keys.length >= 3) d += emit(keys, true);
+    }
+    return d;
+  }
+
+  /* ---------- flood polygons ---------- */
+  function buildWater(t) {
+    const parts = [];
+    for (let j = 0; j < N - 1; j++) {
+      const row = j * N, row2 = row + N;
+      const y0 = X0 + j * CELL, y1 = y0 + CELL;
+      for (let i = 0; i < N - 1; i++) {
+        const a = HGT[row + i], b = HGT[row + i + 1], c = HGT[row2 + i + 1], d = HGT[row2 + i];
+        if (a > t && b > t && c > t && d > t) continue;
+        const x0 = X0 + i * CELL, x1 = x0 + CELL;
+        if (a <= t && b <= t && c <= t && d <= t) {
+          parts.push('M' + f1(x0) + ' ' + f1(y0) + 'H' + f1(x1) + 'V' + f1(y1) + 'H' + f1(x0) + 'Z');
+          continue;
+        }
+        const poly = [[x0, y0, a], [x1, y0, b], [x1, y1, c], [x0, y1, d]], out = [];
+        for (let k = 0; k < 4; k++) {
+          const S = poly[k], E = poly[(k + 1) & 3];
+          const Sin = S[2] <= t, Ein = E[2] <= t;
+          if (Sin && Ein) { out.push(E); }
+          else if (Sin !== Ein) {
+            const kf = (t - S[2]) / (E[2] - S[2]);
+            out.push([S[0] + (E[0] - S[0]) * kf, S[1] + (E[1] - S[1]) * kf, t]);
+            if (Ein) out.push(E);
+          }
+        }
+        if (out.length >= 3) {
+          let s = 'M' + f1(out[0][0]) + ' ' + f1(out[0][1]);
+          for (let k = 1; k < out.length; k++) s += 'L' + f1(out[k][0]) + ' ' + f1(out[k][1]);
+          parts.push(s + 'Z');
+        }
+      }
+    }
+    return parts.join('');
+  }
+
+  /* ---------- contour + tide layers ---------- */
+  function renderContourLayers() {
+    const seaN = state.sea / MAX_ELEV;
+    waterFill.setAttribute('d', buildWater(seaN));
+    coastline.setAttribute('d', buildContour(seaN));
+    const step = state.interval;
+    let html = '';
+    for (let n = 1; n * step < MAX_ELEV; n++) {
+      const L = n * step;
+      if (L <= state.sea + 2) continue;
+      const d = buildContour(L / MAX_ELEV);
+      if (!d) continue;
+      if (n % 5 === 0) html += '<path d="' + d + '" stroke="' + INK + '" stroke-opacity=".95" stroke-width="1.6"/>';
+      else html += '<path d="' + d + '" stroke="' + INK + '" stroke-opacity=".64" stroke-width="1"/>';
+    }
+    contourLayer.innerHTML = html;
+  }
+
+  /* ---------- summits ---------- */
+  function findPeaks() {
+    const minH = state.sea / MAX_ELEV + .035;
+    const out = [];
+    for (let j = 2; j < N - 2; j++) {
+      for (let i = 2; i < N - 2; i++) {
+        const h = HGT[j * N + i];
+        if (h < minH) continue;
+        let top = true;
+        for (let dj = -2; dj <= 2 && top; dj++) {
+          const row = (j + dj) * N;
+          for (let di = -2; di <= 2; di++) {
+            const v = HGT[row + i + di];
+            if (v > h || (v === h && (dj < 0 || (dj === 0 && di < 0)))) { top = false; break; }
+          }
+        }
+        if (top) out.push({ x: X0 + i * CELL, y: X0 + j * CELL, h });
+      }
+    }
+    out.sort((a, b) => b.h - a.h);
+    const chosen = [];
+    for (const p of out) {
+      if (chosen.length >= 3) break;
+      if (chosen.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > SPAN * .22)) chosen.push(p);
+    }
+    return chosen;
+  }
+
+  function renderPeaks() {
+    let html = '';
+    for (const p of findPeaks()) {
+      const elev = Math.round(p.h * MAX_ELEV);
+      const right = p.x > X0 + SPAN - 62;
+      const tx = right ? -8 : 8, anchor = right ? 'end' : 'start';
+      html += '<g transform="translate(' + f1(p.x) + ' ' + f1(p.y) + ')">' +
+        '<path d="M-3.6 0H3.6M0 -3.6V3.6" stroke="' + INK + '" stroke-width="1"/>' +
+        '<circle r="2.5" fill="' + PAPER + '"/><circle r="1" fill="' + ACCENT + '"/>' +
+        '<text x="' + tx + '" y="-6" text-anchor="' + anchor + '" font-size="8.6" letter-spacing=".04em" fill="' + INK + '" stroke="' + PAPER + '" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke">' + elev + '</text></g>';
+    }
+    annotations.innerHTML = html;
+  }
+
+  function updateStats() {
+    const seaN = state.sea / MAX_ELEV;
+    let wet = 0;
+    for (let i = 0; i < HGT.length; i++) if (HGT[i] <= seaN) wet++;
+    const pct = Math.round(wet / HGT.length * 100);
+    submergedEl.textContent = pct + '% submerged';
+    seaInput.setAttribute('aria-valuetext', state.sea + ' metres, ' + pct + ' percent submerged');
+    intInput.setAttribute('aria-valuetext', state.interval + ' metre contour interval');
+  }
+
+  function paint(mask) {
+    if (mask & R_PENCIL) renderPencil();
+    if (mask & R_LINES) renderContourLayers();
+    if (mask & R_PEAKS) renderPeaks();
+    if (mask & R_STATS) updateStats();
+  }
+
+  let rafId = 0, pendingMask = 0;
+  function requestRender(mask) {
+    pendingMask |= mask;
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      const m = pendingMask; pendingMask = 0; rafId = 0;
+      paint(m);
+    });
+  }
+
+  function buildNeatline() {
+    const lo = X0, hi = X0 + SPAN;
+    let s = '<rect x="' + lo + '" y="' + lo + '" width="' + SPAN + '" height="' + SPAN + '" stroke-opacity=".6" stroke-width="1"/>';
+    let d = '';
+    for (let k = 0; k <= 28; k++) {
+      const p = lo + SPAN * k / 28, t = k % 4 === 0 ? 7 : 4;
+      d += 'M' + f1(p) + ' ' + f1(lo - t) + 'V' + lo + 'M' + f1(p) + ' ' + hi + 'V' + f1(hi + t) +
+        'M' + f1(lo - t) + ' ' + f1(p) + 'H' + lo + 'M' + hi + ' ' + f1(p) + 'H' + f1(hi + t);
+    }
+    s += '<path d="' + d + '" stroke-opacity=".42" stroke-width="1"/>';
+    neatline.innerHTML = s;
+  }
+  /* ---------- labelling + brush ---------- */
+  function updateLabels() {
+    seedLabel.textContent = state.seed;
+    geoLabel.textContent = geoForSeed(state.seed);
+  }
+
+  function setRangeFill(el) {
+    const min = +el.min, max = +el.max;
+    el.style.setProperty('--pct', ((+el.value - min) / (max - min) * 100) + '%');
+  }
+
+  function updateToolUI() {
+    const basin = state.tool === 'basin';
+    toolButtons.forEach((btn) => {
+      const on = btn.dataset.tool === state.tool;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    statusLabel.textContent = basin ? 'Basin brush' : 'Ridge brush';
+    toolHint.textContent = basin ? 'Drag across the map to hollow a valley.' : 'Drag across the map to lift the land.';
+    const col = basin ? ACCENT : INK;
+    brushRing.setAttribute('stroke', col);
+    brushDot.setAttribute('fill', col);
+  }
+
+  function applyBrush(x, y, amp) {
+    const fx = (x - X0) / SPAN * (N - 1), fy = (y - X0) / SPAN * (N - 1);
+    const r = BRUSH_R / SPAN * (N - 1), sigma = r * .52, cutoff = sigma * 2.7;
+    const i0 = Math.max(0, Math.floor(fx - cutoff)), i1 = Math.min(N - 1, Math.ceil(fx + cutoff));
+    const j0 = Math.max(0, Math.floor(fy - cutoff)), j1 = Math.min(N - 1, Math.ceil(fy + cutoff));
+    const inv = 1 / (2 * sigma * sigma);
+    for (let j = j0; j <= j1; j++) {
+      const dy = j - fy, row = j * N;
+      for (let i = i0; i <= i1; i++) {
+        const dx = i - fx;
+        const w = Math.exp(-(dx * dx + dy * dy) * inv);
+        HGT[row + i] = clamp(HGT[row + i] + amp * w, .008, 1);
+      }
+    }
+  }
+
+  function brushSign(e) {
+    const base = state.tool === 'ridge' ? 1 : -1;
+    return e.shiftKey ? -base : base;
+  }
+
+  let drawing = false, activeId = null, lastPt = null;
+
+  function svgPoint(e) {
+    const r = svg.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * SIZE, y: (e.clientY - r.top) / r.height * SIZE };
+  }
+
+  function inPlate(p) {
+    return p.x >= X0 && p.x <= X0 + SPAN && p.y >= X0 && p.y <= X0 + SPAN;
+  }
+
+  function setRing(p, visible) {
+    if (!visible || !p) { brushCursor.style.display = 'none'; return; }
+    brushCursor.style.display = 'block';
+    brushCursor.setAttribute('transform', 'translate(' + f1(p.x) + ' ' + f1(p.y) + ')');
+  }
+
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const p = svgPoint(e);
+    if (!inPlate(p)) return;
+    e.preventDefault();
+    drawing = true; activeId = e.pointerId; lastPt = p;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    setRing(p, true);
+    brushRing.setAttribute('stroke-dasharray', 'none');
+    startScratch();
+    applyBrush(p.x, p.y, brushSign(e) * .03);
+    scratchScrape(12);
+    requestRender(R_ALL);
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    const p = svgPoint(e);
+    if (e.pointerType === 'mouse' || drawing) setRing(p, true);
+    if (!drawing || e.pointerId !== activeId) return;
+    if (!lastPt) { lastPt = p; return; }
+    const dx = p.x - lastPt.x, dy = p.y - lastPt.y, dist = Math.hypot(dx, dy);
+    if (dist < .2) return;
+    const total = brushSign(e) * Math.min(dist, 24) * .0019;
+    const steps = Math.max(1, Math.ceil(dist / 5));
+    for (let s = 1; s <= steps; s++) applyBrush(lastPt.x + dx * s / steps, lastPt.y + dy * s / steps, total / steps);
+    lastPt = p;
+    scratchScrape(dist);
+    requestRender(R_ALL);
+  });
+
+  function endStroke(e) {
+    if (!drawing || (e && e.pointerId !== activeId)) return;
+    drawing = false; activeId = null; lastPt = null;
+    if (e) { try { svg.releasePointerCapture(e.pointerId); } catch (err) {} }
+    stopScratch();
+    brushRing.setAttribute('stroke-dasharray', '3 5');
+    if (e && e.pointerType !== 'mouse') setRing(null, false);
+    requestRender(R_ALL);
+  }
+
+  svg.addEventListener('pointerup', endStroke);
+  svg.addEventListener('pointercancel', endStroke);
+  svg.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !drawing) setRing(svgPoint(e), true); });
+  svg.addEventListener('pointerleave', () => { if (!drawing) setRing(null, false); });
+
+  window.addEventListener('blur', () => {
+    if (!drawing) return;
+    drawing = false; activeId = null; lastPt = null;
+    stopScratch();
+    brushRing.setAttribute('stroke-dasharray', '3 5');
+    setRing(null, false);
+    requestRender(R_ALL);
+  });
+
+  /* ---------- controls ---------- */
+  let lastTickAt = 0;
+  function canTick() {
+    const now = performance.now();
+    if (now - lastTickAt < 28) return false;
+    lastTickAt = now;
+    return true;
+  }
+
+  seaInput.addEventListener('input', () => {
+    state.sea = +seaInput.value;
+    seaOut.innerHTML = state.sea + '<span>m</span>';
+    setRangeFill(seaInput);
+    if (canTick()) tickSea(state.sea / SEA_MAX);
+    requestRender(R_LINES | R_PEAKS | R_STATS);
+  });
+
+  intInput.addEventListener('input', () => {
+    state.interval = +intInput.value;
+    intOut.innerHTML = state.interval + '<span>m</span>';
+    setRangeFill(intInput);
+    if (canTick()) tickInterval((state.interval - 50) / 150);
+    requestRender(R_LINES | R_STATS);
+  });
+
+  toolButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tool;
+      if (state.tool === t) { uiClick(t === 'ridge' ? 300 : 190); return; }
+      state.tool = t;
+      updateToolUI();
+      uiClick(t === 'ridge' ? 300 : 190);
+    });
+  });
+
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2600);
+  }
+
+  reshapeBtn.addEventListener('click', () => {
+    const seed = 1 + Math.floor(Math.random() * 9000);
+    pickTerrain(seed);
+    updateLabels();
+    requestRender(R_ALL);
+    chimeShuffle();
+    toast('Terrain resurveyed · Seed ' + state.seed);
+  });
+
+  soundToggle.addEventListener('click', () => {
+    if (soundOn) {
+      tone(340, .07, 'sine', .045);
+      stopScratch();
+      soundOn = false;
+    } else {
+      soundOn = true;
+      tone(680, .09, 'sine', .05);
+    }
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+    soundLabel.textContent = soundOn ? 'Sound on' : 'Sound off';
+  });
+
+  /* ---------- SVG export ---------- */
+  function exportSVG() {
+    const name = 'contour-cartographer-' + state.seed + '.svg';
+    const inner = new XMLSerializer().serializeToString($('mapSheet'));
+    const geo = geoLabel.textContent
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1600" viewBox="0 0 720 800">\n' +
+      '<style>@import url(\'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap\');text{font-family:\'DM Mono\',ui-monospace,SFMono-Regular,Menlo,monospace;}</style>\n' +
+      '<rect width="720" height="800" fill="' + PAPER + '"/>\n' +
+      '<text x="24" y="26" font-size="9" letter-spacing="1.6" fill="' + INK + '">CONTOUR CARTOGRAPHER</text>\n' +
+      '<text x="696" y="26" text-anchor="end" font-size="9" letter-spacing="1.2" fill="' + INK + '">SEA LEVEL ' + state.sea + ' M · INTERVAL ' + state.interval + ' M · SEED ' + state.seed + '</text>\n' +
+      '<g transform="translate(0,40)">' + inner + '</g>\n' +
+      '<text x="24" y="784" font-size="8.5" letter-spacing="1.3" fill="' + INK + '" opacity=".65">FIG. 1 — RELIEF &amp; TIDAL DATUM</text>\n' +
+      '<text x="696" y="784" text-anchor="end" font-size="8.5" letter-spacing="1.3" fill="' + INK + '" opacity=".65">' + geo + '</text>\n' +
+      '</svg>\n';
+    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    chimeExport();
+    toast('Exported ' + name);
+  }
+
+  exportBtn.addEventListener('click', exportSVG);
+
+  /* ---------- boot ---------- */
+  buildNeatline();
+  pickTerrain(state.seed);
+  updateLabels();
+  updateToolUI();
+  setRangeFill(seaInput);
+  setRangeFill(intInput);
+  paint(R_ALL);
+})();
+</script>
+</body>
+</html>

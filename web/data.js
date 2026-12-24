@@ -8781,9 +8781,9 @@ export const projects = [
       "canvas"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-23T01:01:26.712Z",
-    "updatedAt": "2026-12-23T01:18:17.526Z",
+    "updatedAt": "2026-12-23T01:18:29.740Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8840,6 +8840,79 @@ export const projects = [
       "at": "2026-12-23T01:18:17.514Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pocket-plinko-sampler/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "contour-cartographer",
+    "title": "Contour Cartographer",
+    "category": "generative",
+    "stack": "html",
+    "stackReason": "keyword html (generative)",
+    "aesthetic": "extreme-minimal",
+    "theme": "maps",
+    "constraints": [
+      "single HTML file if html stack, single component if vite",
+      "sound on interaction (WebAudio, no assets)"
+    ],
+    "description": "Sketch hills and valleys, then watch contour lines, coastlines and flood zones reshape live.",
+    "features": [
+      "Pencil-sketch elevation ridges and basins",
+      "Live contour lines with adjustable interval",
+      "Sea-level slider floods valleys in real time",
+      "Export the finished map as SVG"
+    ],
+    "tags": [
+      "maps",
+      "contours",
+      "elevation",
+      "generative",
+      "svg"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-24T01:01:08.272Z",
+    "updatedAt": "2026-12-24T01:12:28.771Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 391,
+          "canvas": 0
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 391,
+          "canvas": 0
+        }
+      ],
+      "at": "2026-12-24T01:12:28.743Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 251, done: 242, counts: {"done":242,"needs-human":9} };
+export const stats = { total: 252, done: 243, counts: {"done":243,"needs-human":9} };

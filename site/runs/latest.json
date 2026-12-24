@@ -1,8 +1,8 @@
 {
-  "slug": "pocket-plinko-sampler",
-  "title": "Pocket Plinko Sampler",
+  "slug": "contour-cartographer",
+  "title": "Contour Cartographer",
   "stack": "html",
-  "aesthetic": "cottagecore",
+  "aesthetic": "extreme-minimal",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 1010742
+      "elapsedMs": 680460
     }
   ],
   "buildPassed": true,
@@ -30,52 +30,38 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 21,
+          "interactive": 7,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
-            "dragged": true,
+            "dragged": false,
             "tried": []
           },
           "changed": true,
-          "textLen": 1075,
-          "canvas": 1,
-          "canvasCheck": {
-            "blankBefore": null,
-            "blankAfter": null,
-            "colorsAfter": 4096,
-            "changed": true,
-            "domChanged": true
-          }
+          "textLen": 391,
+          "canvas": 0
         },
         {
           "width": 1280,
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 21,
+          "interactive": 7,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
-            "dragged": true,
+            "dragged": false,
             "tried": []
           },
           "changed": true,
-          "textLen": 1098,
-          "canvas": 1,
-          "canvasCheck": {
-            "blankBefore": null,
-            "blankAfter": null,
-            "colorsAfter": 4096,
-            "changed": true,
-            "domChanged": true
-          }
+          "textLen": 391,
+          "canvas": 0
         }
       ],
-      "at": "2026-12-23T01:18:17.514Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/pocket-plinko-sampler/.factory/smoke.png"
+      "at": "2026-12-24T01:12:28.743Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
     }
   },
-  "elapsedMs": 1010742,
-  "at": "2026-12-23T01:18:17.529Z"
+  "elapsedMs": 680460,
+  "at": "2026-12-24T01:12:28.777Z"
 }
