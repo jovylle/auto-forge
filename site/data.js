@@ -8868,9 +8868,9 @@ export const projects = [
       "svg"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-24T01:01:08.272Z",
-    "updatedAt": "2026-12-24T01:12:28.771Z",
+    "updatedAt": "2026-12-24T01:12:47.577Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8913,6 +8913,77 @@ export const projects = [
       "at": "2026-12-24T01:12:28.743Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "ferry-lane-planner",
+    "title": "Ferry Lane Planner",
+    "category": "tool",
+    "stack": "vite",
+    "stackReason": "keyword vite (tool)",
+    "aesthetic": "japanese-cyberpunk",
+    "theme": "maps",
+    "constraints": [
+      "must work with keyboard only"
+    ],
+    "description": "Sketch ferry routes across a sample archipelago and get instant travel-time cards.",
+    "features": [
+      "Sample island archipelago map",
+      "Click-to-draw ferry routes",
+      "Auto distance and travel times",
+      "Shareable route permalink"
+    ],
+    "tags": [
+      "maps",
+      "ferry",
+      "routing",
+      "canvas"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-25T10:18:10.186Z",
+    "updatedAt": "2026-12-25T10:40:16.730Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 19,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1911,
+          "canvas": 0
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 19,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": false,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 2137,
+          "canvas": 0
+        }
+      ],
+      "at": "2026-12-25T10:40:16.719Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ferry-lane-planner/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 252, done: 243, counts: {"done":243,"needs-human":9} };
+export const stats = { total: 253, done: 244, counts: {"done":244,"needs-human":9} };

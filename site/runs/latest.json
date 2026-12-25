@@ -1,8 +1,8 @@
 {
-  "slug": "contour-cartographer",
-  "title": "Contour Cartographer",
-  "stack": "html",
-  "aesthetic": "extreme-minimal",
+  "slug": "ferry-lane-planner",
+  "title": "Ferry Lane Planner",
+  "stack": "vite",
+  "aesthetic": "japanese-cyberpunk",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 680460
+      "elapsedMs": 1308372
     }
   ],
   "buildPassed": true,
@@ -30,7 +30,7 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 7,
+          "interactive": 19,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -38,7 +38,7 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 391,
+          "textLen": 1911,
           "canvas": 0
         },
         {
@@ -46,7 +46,7 @@
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 7,
+          "interactive": 19,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
@@ -54,14 +54,14 @@
             "tried": []
           },
           "changed": true,
-          "textLen": 391,
+          "textLen": 2137,
           "canvas": 0
         }
       ],
-      "at": "2026-12-24T01:12:28.743Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/contour-cartographer/.factory/smoke.png"
+      "at": "2026-12-25T10:40:16.719Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ferry-lane-planner/.factory/smoke.png"
     }
   },
-  "elapsedMs": 680460,
-  "at": "2026-12-24T01:12:28.777Z"
+  "elapsedMs": 1308372,
+  "at": "2026-12-25T10:40:16.735Z"
 }

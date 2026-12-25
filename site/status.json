@@ -1,11 +1,11 @@
 {
-  "total": 252,
+  "total": 253,
   "counts": {
-    "done": 243,
+    "done": 244,
     "needs-human": 9
   },
   "quality": {
-    "checked": 18,
+    "checked": 19,
     "quarantined": []
   },
   "projects": [
@@ -6593,33 +6593,60 @@
       "quarantined": false,
       "quarantineReason": null,
       "qualityStatus": "ok"
+    },
+    {
+      "slug": "ferry-lane-planner",
+      "title": "Ferry Lane Planner",
+      "status": "done",
+      "stack": "vite",
+      "stackReason": "keyword vite (tool)",
+      "category": "tool",
+      "aesthetic": "japanese-cyberpunk",
+      "theme": "maps",
+      "constraints": [
+        "must work with keyboard only"
+      ],
+      "tags": [
+        "maps",
+        "ferry",
+        "routing",
+        "canvas"
+      ],
+      "updatedAt": "2026-12-25T10:40:32.266Z",
+      "lastError": null,
+      "lastModel": "opencode/deepseek-v4.1-flash-free",
+      "deployed": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "qualityStatus": "ok"
     }
   ],
   "loop": {
     "enabled": true,
     "schedule": "0 9 * * *",
     "timezone": "Asia/Manila",
-    "lastRun": "2026-12-24T01:13:01.334Z",
-    "lastSlug": "contour-cartographer",
+    "lastRun": "2026-12-25T10:40:42.682Z",
+    "lastSlug": "ferry-lane-planner",
     "quarantineDay": {
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "count": 0
-    }
+    },
+    "notifyHash": "1afbb503f9ca8890"
   },
   "health": {
     "opencode-go/beam-free": {
-      "failStreak": 2,
-      "lastFail": "2026-12-24T01:00:54.266Z",
-      "lastError": "Model unavailable"
+      "failStreak": 3,
+      "lastFail": "2026-12-25T10:17:52.289Z",
+      "lastError": "opencode ask failed (1): \u001b[91m\u001b[1mError: \u001b[0mModel unavailable: opencode-go/beam-free\n"
     },
     "opencode-go/deepseek-v4.1-flash#high": {
       "failStreak": 0,
-      "lastFail": null,
+      "lastFail": "2026-12-25T10:17:36.343Z",
       "lastError": ""
     },
     "opencode/beam-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-24T01:00:54.267Z",
+      "lastFail": "2026-12-25T10:17:29.835Z",
       "lastError": "Model unavailable"
     },
     "opencode/deepseek-v4.1-flash-free": {
@@ -6629,12 +6656,12 @@
     },
     "opencode-go/muse-ember-1.1-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-24T01:00:54.267Z",
+      "lastFail": "2026-12-25T10:17:29.835Z",
       "lastError": "Model unavailable"
     },
     "opencode-go/subq-savant-1.4-free": {
       "failStreak": 2,
-      "lastFail": "2026-12-24T01:00:54.267Z",
+      "lastFail": "2026-12-25T10:17:29.835Z",
       "lastError": "Model unavailable"
     }
   },
@@ -6653,23 +6680,23 @@
     "zephyr-zine-machine.log"
   ],
   "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "ranToday": true,
     "buildPassed": true,
     "deployed": true,
-    "slug": "contour-cartographer",
-    "lastRun": "2026-12-24T01:12:28.777Z",
+    "slug": "ferry-lane-planner",
+    "lastRun": "2026-12-25T10:40:16.735Z",
     "lastModel": "opencode/deepseek-v4.1-flash-free",
     "modelsTried": [
       "opencode/deepseek-v4.1-flash-free"
     ],
     "lastError": null,
-    "shippedLast24h": 2,
-    "latestShippedAt": "2026-12-24T01:12:47.577Z"
+    "shippedLast24h": 1,
+    "latestShippedAt": "2026-12-25T10:40:32.266Z"
   },
   "worker": "https://auto-forge.uft1.com",
   "pagesOrigin": "https://auto-forge-7dq.pages.dev",
   "af": "https://af.uft1.com",
   "todayUrl": "https://today-af.uft1.com",
-  "updatedAt": "2026-12-24T01:13:01.619Z"
+  "updatedAt": "2026-12-25T10:40:42.719Z"
 }
