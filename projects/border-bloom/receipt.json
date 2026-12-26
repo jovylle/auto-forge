@@ -1,0 +1,158 @@
+{
+  "slug": "border-bloom",
+  "title": "Border Bloom",
+  "stack": "html",
+  "stackReason": "keyword html (game)",
+  "aesthetic": "pop-art",
+  "theme": "maps",
+  "constraints": [
+    "3 colors max (plus black/white)",
+    "no external fonts — system fonts only"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelVia": "chain",
+  "attempts": [
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "via": "chain",
+      "ok": true,
+      "providerError": false,
+      "noOutput": false,
+      "reason": null,
+      "elapsedMs": 1072213
+    }
+  ],
+  "verifyLine": null,
+  "workerResult": {
+    "status": "pass",
+    "summary": "Border Bloom is a complete pop-art hex-territory game: click hexes to plant permanent towns, territories spread each tick, rival inks contest shared borders, and a speed slider tunes the tempo. Single-page HTML/CSS/JS with no dependencies or network calls.",
+    "buildPassed": true,
+    "featuresImplemented": [
+      "Click any non-town hex to plant a town for the selected ink",
+      "Territories spread into open hexes every tick",
+      "Rival inks contest and flip shared borders",
+      "Speed slider controls tick rate (1-12 ticks/sec)",
+      "Three inks (CHERRY BOMB, LEMON ZAP, BLUE STREAK) with scores, town counts and leader headline",
+      "Pause/play with intermission stamp and tick progress bar",
+      "Reset to fresh seeded board keeping ink and speed",
+      "Canvas renderer with halftone patterns, animated battle borders, town stars and plant/capture pops",
+      "Comic starburst bursts and ink-confetti particles with reduced-motion fallback",
+      "Hover tooltip and keyboard board navigation with arrow keys and Enter",
+      "Keyboard shortcuts: Space pause, 1-3 ink, R reset",
+      "localStorage persistence of board, tick, ink and speed",
+      "Responsive layout down to 375px with no horizontal overflow"
+    ]
+  },
+  "buildPassed": true,
+  "verify": {
+    "ok": true,
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 968,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3696,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1073,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3791,
+            "changed": true,
+            "domChanged": true
+          }
+        }
+      ],
+      "at": "2026-12-26T01:19:23.438Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/border-bloom/.factory/smoke.png"
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "checks": [
+      {
+        "width": 375,
+        "height": 812,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 7,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 968,
+        "canvas": 1,
+        "canvasCheck": {
+          "blankBefore": null,
+          "blankAfter": null,
+          "colorsAfter": 3696,
+          "changed": true,
+          "domChanged": true
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "errors": [],
+        "nonBlank": true,
+        "interactive": 7,
+        "action": {
+          "clicked": "button",
+          "key": "ArrowRight",
+          "dragged": true,
+          "tried": []
+        },
+        "changed": true,
+        "textLen": 1073,
+        "canvas": 1,
+        "canvasCheck": {
+          "blankBefore": null,
+          "blankAfter": null,
+          "colorsAfter": 3791,
+          "changed": true,
+          "domChanged": true
+        }
+      }
+    ],
+    "at": "2026-12-26T01:19:23.438Z",
+    "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/border-bloom/.factory/smoke.png"
+  },
+  "elapsedMs": 1072213,
+  "at": "2026-12-26T01:19:23.454Z"
+}

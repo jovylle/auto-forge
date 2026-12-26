@@ -1,8 +1,8 @@
 {
-  "slug": "ferry-lane-planner",
-  "title": "Ferry Lane Planner",
-  "stack": "vite",
-  "aesthetic": "japanese-cyberpunk",
+  "slug": "border-bloom",
+  "title": "Border Bloom",
+  "stack": "html",
+  "aesthetic": "pop-art",
   "model": "opencode/deepseek-v4.1-flash-free",
   "modelVia": "chain",
   "modelsTried": [
@@ -16,7 +16,7 @@
       "providerError": false,
       "noOutput": false,
       "reason": null,
-      "elapsedMs": 1308372
+      "elapsedMs": 1072213
     }
   ],
   "buildPassed": true,
@@ -30,38 +30,52 @@
           "height": 812,
           "errors": [],
           "nonBlank": true,
-          "interactive": 19,
+          "interactive": 7,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
-            "dragged": false,
+            "dragged": true,
             "tried": []
           },
           "changed": true,
-          "textLen": 1911,
-          "canvas": 0
+          "textLen": 968,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3696,
+            "changed": true,
+            "domChanged": true
+          }
         },
         {
           "width": 1280,
           "height": 800,
           "errors": [],
           "nonBlank": true,
-          "interactive": 19,
+          "interactive": 7,
           "action": {
             "clicked": "button",
             "key": "ArrowRight",
-            "dragged": false,
+            "dragged": true,
             "tried": []
           },
           "changed": true,
-          "textLen": 2137,
-          "canvas": 0
+          "textLen": 1073,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3791,
+            "changed": true,
+            "domChanged": true
+          }
         }
       ],
-      "at": "2026-12-25T10:40:16.719Z",
-      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ferry-lane-planner/.factory/smoke.png"
+      "at": "2026-12-26T01:19:23.438Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/border-bloom/.factory/smoke.png"
     }
   },
-  "elapsedMs": 1308372,
-  "at": "2026-12-25T10:40:16.735Z"
+  "elapsedMs": 1072213,
+  "at": "2026-12-26T01:19:23.455Z"
 }

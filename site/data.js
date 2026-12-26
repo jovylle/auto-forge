@@ -8939,9 +8939,9 @@ export const projects = [
       "canvas"
     ],
     "status": "done",
-    "deployed": false,
+    "deployed": true,
     "createdAt": "2026-12-25T10:18:10.186Z",
-    "updatedAt": "2026-12-25T10:40:16.730Z",
+    "updatedAt": "2026-12-25T10:40:32.266Z",
     "buildPassed": true,
     "lastError": null,
     "lastModel": "opencode/deepseek-v4.1-flash-free",
@@ -8984,6 +8984,93 @@ export const projects = [
       "at": "2026-12-25T10:40:16.719Z",
       "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/ferry-lane-planner/.factory/smoke.png"
     }
+  },
+  {
+    "slug": "border-bloom",
+    "title": "Border Bloom",
+    "category": "game",
+    "stack": "html",
+    "stackReason": "keyword html (game)",
+    "aesthetic": "pop-art",
+    "theme": "maps",
+    "constraints": [
+      "3 colors max (plus black/white)",
+      "no external fonts — system fonts only"
+    ],
+    "description": "Plant towns on a hex grid and watch colored territories bloom and battle for space.",
+    "features": [
+      "Click cells to plant towns",
+      "Territories spread each tick",
+      "Rival colors contest shared borders",
+      "Slider controls spread speed"
+    ],
+    "tags": [
+      "maps",
+      "territory",
+      "hex-grid",
+      "strategy",
+      "browser"
+    ],
+    "status": "done",
+    "deployed": false,
+    "createdAt": "2026-12-26T01:01:31.219Z",
+    "updatedAt": "2026-12-26T01:19:23.451Z",
+    "buildPassed": true,
+    "lastError": null,
+    "lastModel": "opencode/deepseek-v4.1-flash-free",
+    "quality": {
+      "status": "ok",
+      "checks": [
+        {
+          "width": 375,
+          "height": 812,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 968,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3696,
+            "changed": true,
+            "domChanged": true
+          }
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "errors": [],
+          "nonBlank": true,
+          "interactive": 7,
+          "action": {
+            "clicked": "button",
+            "key": "ArrowRight",
+            "dragged": true,
+            "tried": []
+          },
+          "changed": true,
+          "textLen": 1073,
+          "canvas": 1,
+          "canvasCheck": {
+            "blankBefore": null,
+            "blankAfter": null,
+            "colorsAfter": 3791,
+            "changed": true,
+            "domChanged": true
+          }
+        }
+      ],
+      "at": "2026-12-26T01:19:23.438Z",
+      "screenshot": "/Volumes/DevSSD/fore/lab/auto-forge/projects/border-bloom/.factory/smoke.png"
+    }
   }
 ];
-export const stats = { total: 253, done: 244, counts: {"done":244,"needs-human":9} };
+export const stats = { total: 254, done: 245, counts: {"done":245,"needs-human":9} };

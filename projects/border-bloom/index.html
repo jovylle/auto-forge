@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFF6E0" />
+  <meta name="description" content="Border Bloom — a pop-art hex map where three inks plant towns, bloom and scrap over every tile." />
+  <title>Border Bloom! — The Hex Pop Gazette</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="issue-strip" aria-hidden="true">
+        <span>VOL. 1 · NO. 01</span>
+        <span class="issue-star">★</span>
+        <span class="issue-mid">THE HEX POP GAZETTE</span>
+        <span class="issue-star">★</span>
+        <span>PRICE: ONE TOWN</span>
+      </div>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-flag">EXTRA! EXTRA!</span> COLOR RUNS WILD ON THE HEX BEAT</p>
+          <h1 class="logo" aria-label="Border Bloom!">
+            <span class="logo-line logo-line--a">BORDER</span>
+            <span class="logo-line logo-line--b">BLOOM<span class="logo-bang">!</span></span>
+          </h1>
+          <p class="blurb">Plant a town. Ink the map. Every tick your color <strong class="mark mark--yellow">spills</strong>, <strong class="mark mark--pink">clashes</strong> &amp; <strong class="mark mark--blue">conquers</strong> one hex at a time.</p>
+        </div>
+
+        <aside class="hero-art" aria-hidden="true">
+          <div class="speech">
+            <span class="speech-kicker">HOT OFF THE PRESS!</span>
+            <p>Three inks are scrapping over <b>81 hexes.</b> Plant a town — <em>stake a claim!</em></p>
+          </div>
+          <div class="seal">
+            <div class="seal-in">
+              <span>3 INKS<br /><b>NO MERCY</b></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel" id="boardPanel" aria-labelledby="boardTitle">
+        <div class="panel-top">
+          <h2 class="panel-title" id="boardTitle">THE BATTLEGROUND</h2>
+          <p class="headline" id="headline">Three inks. 81 hexes. Somebody’s gotta claim it.</p>
+        </div>
+
+        <div class="board-stage" id="boardStage">
+          <canvas id="board" tabindex="0" aria-describedby="hint" role="img" aria-label="Hex grid map with three rival inks. Click a hex without a town to plant one."></canvas>
+          <div class="fx" id="fx" aria-hidden="true"></div>
+          <div class="tip" id="tip" aria-hidden="true"></div>
+          <div class="pause-stamp" id="pauseStamp" aria-hidden="true">INTERMISSION! <span>map frozen · plant away</span></div>
+        </div>
+
+        <div class="tick-row" aria-hidden="true">
+          <div class="tick-meter"><span id="tickFill"></span></div>
+          <span class="tick-label">TICK <b id="tickNum">000</b></span>
+        </div>
+
+        <div class="panel-foot">
+          <p class="hint" id="hint" role="status">Pick an ink, then click any hex without a town to plant one.</p>
+        </div>
+      </section>
+
+      <aside class="deck" aria-label="Game controls">
+        <section class="card ink-card" aria-labelledby="inkTitle">
+          <div class="card-head">
+            <h2 id="inkTitle">1 · PICK YOUR INK</h2>
+            <span class="card-tag">KEYS 1–3</span>
+          </div>
+          <div class="ink-grid" id="inkGrid" role="radiogroup" aria-label="Town ink">
+            <button class="ink is-active" type="button" role="radio" aria-checked="true" data-ink="0">
+              <span class="ink-chip" aria-hidden="true">★</span>
+              <span class="ink-name">CHERRY<br />BOMB</span>
+              <span class="ink-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="ink" type="button" role="radio" aria-checked="false" data-ink="1" tabindex="-1">
+              <span class="ink-chip" aria-hidden="true">★</span>
+              <span class="ink-name">LEMON<br />ZAP</span>
+              <span class="ink-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="ink" type="button" role="radio" aria-checked="false" data-ink="2" tabindex="-1">
+              <span class="ink-chip" aria-hidden="true">★</span>
+              <span class="ink-name">BLUE<br />STREAK</span>
+              <span class="ink-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card tempo-card" aria-labelledby="tempoTitle">
+          <div class="card-head">
+            <h2 id="tempoTitle">2 · SET THE TEMPO</h2>
+            <span class="card-tag" id="speedTag">3 TICKS/SEC</span>
+          </div>
+          <label class="sr-only" for="speed">Spread speed</label>
+          <input class="speed" id="speed" type="range" min="1" max="10" step="1" value="3" autocomplete="off" />
+          <div class="speed-scale" aria-hidden="true">
+            <span>SLOW</span>
+            <span>SPREAD SPEED</span>
+            <span>FAST</span>
+          </div>
+        </section>
+
+        <section class="card score-card" aria-labelledby="scoreTitle">
+          <div class="card-head">
+            <h2 id="scoreTitle">3 · LAND GRAB</h2>
+            <span class="card-tag" id="openTag">81 OPEN</span>
+          </div>
+          <div class="bar" id="landBar" aria-hidden="true">
+            <span class="bar-seg bar-seg--open" data-seg="open"></span>
+            <span class="bar-seg bar-seg--pink" data-seg="0"></span>
+            <span class="bar-seg bar-seg--yellow" data-seg="1"></span>
+            <span class="bar-seg bar-seg--blue" data-seg="2"></span>
+          </div>
+          <ul class="scores" id="scores">
+            <li class="score" data-ink="0">
+              <span class="score-dot" aria-hidden="true"></span>
+              <span class="score-name">CHERRY BOMB</span>
+              <span class="score-cells"><b data-count>0</b> HEX</span>
+              <span class="score-towns" title="Towns"><span aria-hidden="true">★</span><b data-towns>0</b></span>
+            </li>
+            <li class="score" data-ink="1">
+              <span class="score-dot" aria-hidden="true"></span>
+              <span class="score-name">LEMON ZAP</span>
+              <span class="score-cells"><b data-count>0</b> HEX</span>
+              <span class="score-towns" title="Towns"><span aria-hidden="true">★</span><b data-towns>0</b></span>
+            </li>
+            <li class="score" data-ink="2">
+              <span class="score-dot" aria-hidden="true"></span>
+              <span class="score-name">BLUE STREAK</span>
+              <span class="score-cells"><b data-count>0</b> HEX</span>
+              <span class="score-towns" title="Towns"><span aria-hidden="true">★</span><b data-towns>0</b></span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="buttons">
+          <button class="btn btn--ink" id="pause" type="button" aria-pressed="false">
+            <span class="btn-ico" id="pauseIcon" aria-hidden="true"></span>
+            <span id="pauseText">PAUSE</span>
+          </button>
+          <button class="btn btn--paper" id="reset" type="button">RESET</button>
+        </div>
+
+        <section class="card how-card" aria-labelledby="howTitle">
+          <div class="card-head">
+            <h2 id="howTitle">FIELD NOTES</h2>
+            <span class="card-tag">HOW TO PLAY</span>
+          </div>
+          <ol class="how-list">
+            <li><span class="how-num" aria-hidden="true">1</span><span><b>Plant.</b> Click any hex without a town to drop one in your ink.</span></li>
+            <li><span class="how-num" aria-hidden="true">2</span><span><b>Bloom.</b> Every tick, ink floods into touching open hexes.</span></li>
+            <li><span class="how-num" aria-hidden="true">3</span><span><b>Battle.</b> Shared borders scrap &amp; flip. Towns are forever.</span></li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-marquee" aria-hidden="true"><span>81 HEXES</span><i>★</i><span>3 INKS</span><i>★</i><span>0 MERCY</span><i>★</i><span>ONE HEX CROWN</span></p>
+      <p class="fine">SPACE = pause · 1 / 2 / 3 = pick ink · R = reset · your map is saved in this browser.</p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
